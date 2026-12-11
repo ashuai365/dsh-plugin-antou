@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-antou",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": false,
   "description": "DSH 插件：案头 · 个人工作台——待办、备忘与长期追踪放在一页，数据存在本机。",
   "type": "module",
