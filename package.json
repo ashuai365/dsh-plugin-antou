@@ -1,0 +1,79 @@
+{
+  "name": "dsh-plugin-antou",
+  "version": "0.1.0",
+  "private": false,
+  "description": "DSH 插件：案头 · 个人工作台——待办、备忘与长期追踪放在一页，数据存在本机。",
+  "type": "module",
+  "license": "MIT",
+  "author": "ashuai365",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "workbench",
+    "todo",
+    "notes",
+    "productivity",
+    "personal"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashuai365/dsh-plugin-antou.git"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.2-rc.1+": "compatible",
+        "0.2.3-alpha.2+": "compatible"
+      }
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "assets",
+    "screenshots.json",
+    "README.md",
+    "README.en.md",
+    "DETAIL.md",
+    "LICENSE",
+    "locale/*.json",
+    "docs"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/smoke.cjs"
+  },
+  "homepage": "https://github.com/ashuai365/dsh-plugin-antou#readme",
+  "bugs": {
+    "url": "https://github.com/ashuai365/dsh-plugin-antou/issues"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>案头插件 · 本地调试</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #fff; }
+    #app { height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const params = new URLSearchParams(location.search)
+    if (params.get('theme')) localStorage.setItem('antou.theme.v1', params.get('theme'))
+  </script>
+  <script>
+    const effects = []
+    function h(type, props, ...children) {
+      if (typeof type === 'function') return type(props || {})
+      const el = document.createElement(type)
+      props = props || {}
+      for (const [key, value] of Object.entries(props)) {
+        if (key === 'ref') { if (value) value.current = el; continue }
+        if (key === 'className') { el.className = value; continue }
+        if (key === 'style') { Object.assign(el.style, value); continue }
+        if (value === true) el.setAttribute(key, '')
+        else if (value !== false && value != null) el.setAttribute(key, value)
+      }
+      for (const child of children.flat()) {
+        if (child == null || child === false) continue
+        el.append(typeof child === 'string' ? document.createTextNode(child) : child)
+      }
+      return el
+    }
+    const React = {
+      createElement: h,
+      useRef: () => ({ current: null }),
+      useEffect: fn => effects.push(fn),
+    }
+    window.__ModuleLoader__ = {
+      load(def) {
+        const mod = def.factory(name => {
+          if (name === 'react') return React
+          throw new Error('unknown module: ' + name)
+        })
+        const registry = {}
+        const ctx = {
+          slots: {
+            inject(name, cb) { cb() },
+            register(row, comp) {
+              registry[row.name + ':' + (row.key || row.id)] = comp
+              return () => {}
+            },
+          },
+        }
+        mod.apply(ctx)
+        const Panel = registry['main:antou']
+        const el = React.createElement(Panel)
+        document.getElementById('app').appendChild(el)
+        effects.splice(0).forEach(fn => fn())
+      },
+    }
+  </script>
+  <script src="../client.js"></script>
+  <script>
+    const view = new URLSearchParams(location.search).get('view')
+    if (view) {
+      const link = document.querySelector('#app > div').shadowRoot.querySelector('a[href="' + view + '.html"]')
+      if (link) link.click()
+    }
+  </script>
+</body>
+</html>

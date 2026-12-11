@@ -1,0 +1,4 @@
+- insert:
+    - id: antou
+      name: dsh-plugin-antou
+      config: {}

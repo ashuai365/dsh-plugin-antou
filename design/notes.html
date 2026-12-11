@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="minimal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("antou-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="dsh-design" content="web">
+  <meta name="dsh-states" content="default:阅读, new:新建">
+  <title>备忘 · 案头</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <c-sidebar active="notes"></c-sidebar>
+
+    <div class="main">
+      <c-topbar page="备忘" active="notes"></c-topbar>
+
+      <div class="page">
+        <header class="page-head">
+          <div class="head-default">
+            <p class="eyebrow">备忘 · 24 条 · 上次整理 12.08</p>
+            <h1 class="page-title">想到的，都先放这里。</h1>
+            <p class="page-sub">每周五花 10 分钟整理一次。能被行动的，就转成任务；不能的，就留在这里慢慢长。</p>
+          </div>
+          <div class="head-new">
+            <p class="eyebrow">备忘 · 新建</p>
+            <h1 class="page-title">先写下来，再想放在哪。</h1>
+            <p class="page-sub">不用起标题，不用选标签。写完保存，之后再整理。</p>
+          </div>
+
+          <div class="head-actions head-actions-default">
+            <button class="btn btn-line" type="button">
+              <svg class="i i-14"><use href="icons.svg#list"/></svg>
+              整理待整理
+            </button>
+            <a class="btn btn-dark" href="notes.html?state=new">
+              <svg class="i i-14"><use href="icons.svg#plus"/></svg>
+              新建备忘
+            </a>
+          </div>
+          <div class="head-actions head-actions-new">
+            <a class="btn btn-ghost" href="notes.html">
+              <svg class="i i-14"><use href="icons.svg#chevron-right"/></svg>
+              返回备忘录
+            </a>
+          </div>
+        </header>
+
+        <div class="notes-layout">
+          <section class="list-col">
+            <div class="list-tools">
+              <button class="list-search" type="button">
+                <svg class="i i-16"><use href="icons.svg#search"/></svg>
+                搜索备忘
+                <kbd>⌘K</kbd>
+              </button>
+              <button class="icon-btn list-filter" type="button" aria-label="筛选">
+                <svg class="i i-16"><use href="icons.svg#filter"/></svg>
+              </button>
+            </div>
+
+            <div class="chips notes-chips">
+              <button class="nchip is-on" type="button">全部 <span>24</span></button>
+              <button class="nchip" type="button">灵感 <span>9</span></button>
+              <button class="nchip" type="button">会议 <span>6</span></button>
+              <button class="nchip" type="button">读书 <span>5</span></button>
+              <button class="nchip" type="button">待整理 <span>4</span></button>
+            </div>
+
+            <div class="card note-list">
+              <a class="note-item is-active" href="notes.html">
+                <div class="ni-top">
+                  <span class="tag tag-soft">会议</span>
+                  <time class="ni-time">今天 09:42</time>
+                </div>
+                <p class="ni-title">12 月产品评审的三个判断</p>
+                <p class="ni-preview">先减功能，再谈视觉，最后排期。照着删，比加东西难。</p>
+              </a>
+              <a class="note-item" href="notes.html">
+                <div class="ni-top">
+                  <span class="tag tag-line">灵感</span>
+                  <time class="ni-time">今天 08:15</time>
+                </div>
+                <p class="ni-title">首页可以试试「先看一件」</p>
+                <p class="ni-preview">把「继续上次」放到最上面，其他入口收进二级页。</p>
+              </a>
+              <a class="note-item" href="notes.html">
+                <div class="ni-top">
+                  <span class="tag tag-line">待整理</span>
+                  <time class="ni-time">昨天 21:30</time>
+                </div>
+                <p class="ni-title">三件想做但还没排期的事</p>
+                <p class="ni-preview">茶几打样流程清单 / 重写首页空状态 / 录一条演示视频。</p>
+              </a>
+              <a class="note-item" href="notes.html">
+                <div class="ni-top">
+                  <span class="tag tag-line">读书</span>
+                  <time class="ni-time">12.08</time>
+                </div>
+                <p class="ni-title">《设计中的设计》摘抄</p>
+                <p class="ni-preview">留白不是没有，是让东西有地方呼吸。</p>
+              </a>
+              <a class="note-item" href="notes.html">
+                <div class="ni-top">
+                  <span class="tag tag-soft">会议</span>
+                  <time class="ni-time">12.05</time>
+                </div>
+                <p class="ni-title">和工厂聊包装：三个约束</p>
+                <p class="ni-preview">成本不超过 18 元、运输不能压坏、开箱要能慢慢拆。</p>
+              </a>
+              <a class="note-item" href="notes.html">
+                <div class="ni-top">
+                  <span class="tag tag-line">灵感</span>
+                  <time class="ni-time">12.02</time>
+                </div>
+                <p class="ni-title">关于「长期追踪」的一点想法</p>
+                <p class="ni-preview">记录本身就是反馈，连续天数比完成数更能留住人。</p>
+              </a>
+            </div>
+
+            <p class="list-foot">共 24 条 · 本周新增 7 条</p>
+          </section>
+
+          <article class="card ed ed-doc">
+            <div class="ed-head">
+              <div class="ed-crumb">
+                <svg class="i i-14"><use href="icons.svg#note"/></svg>
+                <span>备忘</span>
+                <span class="ed-slash" aria-hidden="true"></span>
+                <span class="ed-crumb-now">会议</span>
+              </div>
+              <div class="ed-head-right">
+                <span class="ed-saved">
+                  <svg class="i i-12"><use href="icons.svg#check"/></svg>
+                  已保存
+                </span>
+                <button class="icon-btn" type="button" aria-label="更多操作">
+                  <svg class="i i-16"><use href="icons.svg#more"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="ed-content">
+              <h2 class="ed-title">12 月产品评审的<br>三个判断</h2>
+              <p class="ed-meta">
+                12 月 9 日 · 09:42
+                <i class="sep-dot"></i>
+                486 字
+                <i class="sep-dot"></i>
+                关联 2 件任务
+              </p>
+
+              <p class="ed-para">评审到第三轮，大家开始争细节。我试着把问题拉回「这次到底要做什么」，最后留下三个判断，写在下面，后面照着删。</p>
+
+              <h3 class="ed-h">一、先减功能，再谈视觉</h3>
+              <p class="ed-para">首页现在有 7 个入口。这次只保留「继续上次」和「新建」，其余收进二级页。少一个入口，比多一个动效更有用。</p>
+
+              <blockquote class="ed-quote">如果一屏讲不完，就是内容还没想清楚。<br>——评审时记下的一句</blockquote>
+
+              <h3 class="ed-h">二、把「进度」放到首屏</h3>
+              <p class="ed-para">数据看板下周一要给陈默看，所以至少把「本周完成数」和「逾期数」放上去，其余先不放进首屏。</p>
+
+              <ul class="ed-checks">
+                <li>
+                  <label class="check check-sm">
+                    <input type="checkbox" checked>
+                    <span class="box"><svg class="i i-12"><use href="icons.svg#check"/></svg></span>
+                  </label>
+                  <span>主操作路径只保留一条</span>
+                </li>
+                <li>
+                  <label class="check check-sm">
+                    <input type="checkbox" checked>
+                    <span class="box"><svg class="i i-12"><use href="icons.svg#check"/></svg></span>
+                  </label>
+                  <span>首屏显示进度，而不是入口</span>
+                </li>
+                <li>
+                  <label class="check check-sm">
+                    <input type="checkbox">
+                    <span class="box"><svg class="i i-12"><use href="icons.svg#check"/></svg></span>
+                  </label>
+                  <span>空状态写清楚下一步做什么</span>
+                </li>
+              </ul>
+
+              <div class="ed-rel">
+                <p class="ed-rel-title">关联任务</p>
+                <div class="rel-chips">
+                  <a class="rel-chip" href="tasks.html">
+                    <svg class="i i-14"><use href="icons.svg#check-square"/></svg>
+                    <span class="rel-chip-text">完成「首页改版」的交互走查</span>
+                    <span class="rel-chip-when">今天 18:00</span>
+                  </a>
+                  <a class="rel-chip" href="tasks.html">
+                    <svg class="i i-14"><use href="icons.svg#check-square"/></svg>
+                    <span class="rel-chip-text">回复陈默的 6 条评审意见</span>
+                    <span class="rel-chip-when">今天 16:00</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-foot">
+              <p class="ed-foot-meta">今天 10:12 最后保存 · 草稿自动存</p>
+              <div class="ed-foot-actions">
+                <button class="btn btn-ghost btn-sm" type="button">归档</button>
+                <button class="btn btn-line btn-sm" type="button">
+                  <svg class="i i-12"><use href="icons.svg#check-square"/></svg>
+                  转为任务
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card ed ed-new">
+            <div class="ed-head">
+              <div class="ed-crumb">
+                <svg class="i i-14"><use href="icons.svg#pen"/></svg>
+                <span>新备忘</span>
+                <span class="ed-slash" aria-hidden="true"></span>
+                <span class="ed-crumb-now">未命名</span>
+              </div>
+              <span class="ed-saved">
+                <i class="ed-live"></i>
+                自动保存
+              </span>
+            </div>
+
+            <div class="ed-content">
+              <p class="ed-title ed-placeholder">未命名备忘</p>
+              <p class="ed-meta">今天 14:06 · 草稿</p>
+
+              <div class="ed-new-area">
+                <p class="ed-new-ghost">想到什么就写什么。可以从一句结论开始，也可以先记下一句原话。</p>
+              </div>
+
+              <div class="ed-tags">
+                <span class="ed-tags-label">标签</span>
+                <span class="tag tag-line">灵感</span>
+                <span class="tag tag-line">会议</span>
+                <span class="tag tag-line">读书</span>
+                <span class="tag tag-line">待整理</span>
+                <button class="tag tag-dashed" type="button">
+                  <svg class="i i-12"><use href="icons.svg#plus"/></svg>
+                  新标签
+                </button>
+              </div>
+
+              <p class="ed-hint">一句结论 → 为什么重要 → 下一步做什么。三步写完，之后再整理。</p>
+            </div>
+
+            <div class="ed-foot">
+              <p class="ed-foot-meta">草稿先留在本机，不会出现在列表里</p>
+              <div class="ed-foot-actions">
+                <a class="btn btn-ghost btn-sm" href="notes.html">取消</a>
+                <button class="btn btn-dark btn-sm" type="button">保存备忘</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* 状态切换：默认阅读 / ?state=new 新建 */
+    .head-new,
+    .head-actions-new {
+      display: none;
+    }
+
+    .ed.ed-new {
+      display: none;
+    }
+
+    html[data-state="new"] .head-default,
+    html[data-state="new"] .head-actions-default,
+    html[data-state="new"] .ed-doc {
+      display: none;
+    }
+
+    html[data-state="new"] .head-new {
+      display: block;
+    }
+
+    html[data-state="new"] .head-actions-new {
+      display: flex;
+    }
+
+    html[data-state="new"] .ed.ed-new {
+      display: flex;
+    }
+
+    /* 列表 */
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 316px minmax(0, 1fr);
+      align-items: start;
+      gap: 20px;
+    }
+
+    .list-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .list-tools {
+      display: flex;
+      gap: 8px;
+    }
+
+    .list-search {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 8px 0 11px;
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      background: var(--color-surface);
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      text-align: left;
+      transition: border-color var(--dur-fast) var(--ease);
+    }
+
+    .list-search:hover {
+      border-color: var(--color-line-strong);
+    }
+
+    .list-search kbd {
+      display: inline-flex;
+      align-items: center;
+      height: 18px;
+      margin-left: auto;
+      padding: 0 4px;
+      border: 1px solid var(--color-line);
+      border-radius: 4px;
+      background: var(--color-surface-2);
+      color: var(--color-faint);
+      font-family: var(--font-sans);
+      font-size: var(--text-2xs);
+    }
+
+    .list-filter {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      background: var(--color-surface);
+    }
+
+    .notes-chips {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .nchip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+      transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+    }
+
+    .nchip span {
+      color: var(--color-faint);
+      font-size: var(--text-2xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nchip:hover {
+      background: var(--color-surface-2);
+      color: var(--color-text);
+    }
+
+    .nchip.is-on {
+      background: var(--color-primary);
+      color: var(--color-primary-ink);
+    }
+
+    .nchip.is-on span {
+      color: var(--color-primary-ink-soft);
+    }
+
+    .note-list {
+      overflow: hidden;
+    }
+
+    .note-item {
+      display: block;
+      padding: 13px 15px;
+      transition: background var(--dur-fast) var(--ease);
+    }
+
+    .note-list .note-item + .note-item {
+      border-top: 1px solid var(--color-line);
+    }
+
+    .note-item:hover {
+      background: var(--color-hover);
+    }
+
+    .note-item.is-active {
+      background: var(--color-active);
+      box-shadow: inset 2px 0 0 var(--color-text);
+    }
+
+    html[data-state="new"] .note-item.is-active {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .ni-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ni-time {
+      color: var(--color-faint);
+      font-size: var(--text-2xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ni-title {
+      overflow: hidden;
+      margin-top: 6px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1.45;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ni-preview {
+      overflow: hidden;
+      margin-top: 3px;
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .list-foot {
+      padding: 0 2px;
+      color: var(--color-faint);
+      font-size: var(--text-2xs);
+    }
+
+    /* 编辑器 */
+    .ed {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 596px;
+    }
+
+    .ed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .ed-crumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+    }
+
+    .ed-crumb .i {
+      color: var(--color-faint);
+    }
+
+    .ed-slash {
+      width: 1px;
+      height: 11px;
+      background: var(--color-line-strong);
+    }
+
+    .ed-crumb-now {
+      color: var(--color-text-2);
+    }
+
+    .ed-head-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ed-saved {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--color-muted);
+      font-size: var(--text-2xs);
+    }
+
+    .ed-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+
+    .ed-content {
+      flex: 1;
+      padding: 30px 40px 26px;
+    }
+
+    .ed-content > * {
+      max-width: 620px;
+    }
+
+    .ed-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: var(--title-weight);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .ed-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+    }
+
+    .ed-para {
+      margin-top: 18px;
+      color: var(--color-text-2);
+      font-size: var(--text-base);
+      line-height: 1.85;
+    }
+
+    .ed-h {
+      margin-top: 26px;
+      font-size: var(--text-lg);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .ed-quote {
+      margin: 20px 0 4px;
+      padding: 2px 0 2px 16px;
+      border-left: 2px solid var(--color-text);
+      color: var(--color-text-2);
+      font-size: var(--text-base);
+      line-height: 1.8;
+    }
+
+    .ed-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 14px;
+    }
+
+    .ed-checks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 4px 0;
+      color: var(--color-text-2);
+      font-size: var(--text-base);
+      line-height: 1.6;
+    }
+
+    .ed-checks .check {
+      margin-top: 2px;
+    }
+
+    .ed-rel {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .ed-rel-title {
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+    }
+
+    .rel-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .rel-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--color-line);
+      border-radius: 7px;
+      background: var(--color-surface);
+      transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+    }
+
+    .rel-chip:hover {
+      border-color: var(--color-line-strong);
+      background: var(--color-hover);
+    }
+
+    .rel-chip .i {
+      color: var(--color-muted);
+    }
+
+    .rel-chip-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      font-size: var(--text-sm);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rel-chip-when {
+      color: var(--color-muted);
+      font-size: var(--text-2xs);
+      white-space: nowrap;
+    }
+
+    .ed-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .ed-foot-meta {
+      color: var(--color-faint);
+      font-size: var(--text-2xs);
+    }
+
+    .ed-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 新建态 */
+    .ed-new {
+      min-height: 552px;
+    }
+
+    .ed-placeholder {
+      color: var(--color-muted);
+      font-weight: 500;
+    }
+
+    .ed-new-area {
+      display: flex;
+      align-items: flex-start;
+      min-height: 210px;
+      margin: 22px 0 0;
+      padding-top: 2px;
+    }
+
+    .ed-new-ghost {
+      max-width: 40ch;
+      color: var(--color-muted);
+      font-size: var(--text-base);
+      line-height: 1.85;
+    }
+
+    .ed-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .ed-tags .tag {
+      height: 24px;
+      padding: 0 9px;
+      font-size: var(--text-xs);
+    }
+
+    .ed-tags-label {
+      margin-right: 4px;
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+    }
+
+    .tag-dashed {
+      height: 24px;
+      border: 1px dashed var(--color-line-strong);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+    }
+
+    .tag-dashed:hover {
+      border-color: var(--color-control);
+      color: var(--color-text);
+    }
+
+    .ed-hint {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      background: var(--color-surface-2);
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1020px) {
+      .notes-layout {
+        grid-template-columns: 280px minmax(0, 1fr);
+      }
+
+      .ed-content {
+        padding: 24px 24px 20px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .notes-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .ed {
+        min-height: 480px;
+      }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,411 @@
+/* 案头 · 个人工作台 — 设计变量
+   五套风格共用一套语义 token：极简白（默认）/ 专业科技 / 奶油 / 粗野主义 / 玻璃质感。
+   页面只引用 token，不写死颜色；切换 <html data-theme="..."> 即整站换肤。 */
+:root {
+  /* 颜色：按角色定义（极简白） */
+  --color-bg: #FAFAF9;
+  --color-surface: #FFFFFF;
+  --color-surface-solid: #FFFFFF;
+  --color-surface-2: #F5F5F3;
+  --color-surface-3: #EDEDEA;
+  --color-text: #18181B;
+  --color-text-2: #3F3F46;
+  --color-muted: #6B6B73;
+  --color-faint: #6B6B73;
+  --color-line: #E4E4E7;
+  --color-line-strong: #D4D4D8;
+  --color-line-subtle: rgb(24 24 27 / 0.07);
+  --color-control: #A8A8B0;
+  --color-primary: #18181B;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-ink-soft: rgb(255 255 255 / 0.6);
+  --color-primary-hover: #000000;
+  --color-primary-soft: #F0F0EE;
+  --color-accent: #2563EB;
+  --color-accent-solid: #2563EB;
+  --color-accent-soft: #EEF3FF;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B42318;
+  --color-danger-solid: #B42318;
+  --color-danger-soft: #FEF1F0;
+  --color-hover: #FBFAF9;
+  --color-active: #FCFBF9;
+  --color-well: #FDFCFB;
+
+  /* 热力图五档 */
+  --heat-0: #F4F4F1;
+  --heat-1: #E7E7E2;
+  --heat-2: #D3D3CD;
+  --heat-3: #A8A8A1;
+  --heat-4: #18181B;
+
+  /* 项目点 */
+  --dot-work: #18181B;
+  --dot-spec: #71717A;
+  --dot-side: #2563EB;
+  --dot-life: #A1A1AA;
+
+  /* 表面：卡片 / 顶栏 / 侧栏（玻璃主题会换成半透明 + 模糊） */
+  --card-bg: var(--color-surface);
+  --card-border-color: var(--color-line);
+  --card-border-width: 1px;
+  --card-blur: none;
+  --topbar-bg: rgb(255 255 255 / 0.88);
+  --topbar-blur: blur(12px);
+  --topbar-border-width: 1px;
+  --sidebar-bg: var(--color-surface);
+  --sidebar-blur: none;
+  --sidebar-border-width: 1px;
+  --bg-layer: none;
+  --btn-border-width: 1px;
+  --btn-border-color: transparent;
+  --btn-shadow: none;
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-title: var(--font-sans);
+  --font-display: var(--font-title);
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --title-weight: 600;
+
+  /* 字号阶梯 */
+  --text-2xs: 12px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 14px;
+  --text-base: 15px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+
+  /* 间距（4 / 8 的倍数） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 圆角：一套 */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* 阴影：极浅，靠细线和留白分层 */
+  --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.06);
+  --shadow-md: 0 2px 4px rgb(24 24 27 / 0.04), 0 8px 24px -8px rgb(24 24 27 / 0.12);
+  --shadow-lg: 0 4px 8px rgb(24 24 27 / 0.05), 0 24px 48px -16px rgb(24 24 27 / 0.18);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);
+
+  /* 动效三档 */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-sheet: 320ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ===== 专业科技：冷灰蓝、信息密、数字清楚 ===== */
+[data-theme="tech"] {
+  --color-bg: #F5F7FB;
+  --color-surface: #FFFFFF;
+  --color-surface-solid: #FFFFFF;
+  --color-surface-2: #EEF2F8;
+  --color-surface-3: #E2E8F0;
+  --color-text: #0F172A;
+  --color-text-2: #334155;
+  --color-muted: #55657D;
+  --color-faint: #55657D;
+  --color-line: #E2E8F0;
+  --color-line-strong: #CBD5E1;
+  --color-line-subtle: rgb(15 23 42 / 0.06);
+  --color-control: #94A3B8;
+  --color-primary: #2457F5;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-ink-soft: rgb(255 255 255 / 0.9);
+  --color-primary-hover: #1D46D0;
+  --color-primary-soft: #E8EEFE;
+  --color-accent: #2457F5;
+  --color-accent-solid: #2457F5;
+  --color-accent-soft: #E7EDFF;
+  --color-success: #0B7A79;
+  --color-warning: #B45309;
+  --color-danger: #C23B3B;
+  --color-danger-solid: #C23B3B;
+  --color-danger-soft: #FDECEC;
+  --color-hover: #F7F9FD;
+  --color-active: #F2F6FE;
+  --color-well: #F8FAFD;
+
+  --heat-0: #EEF2F8;
+  --heat-1: #DCE5F2;
+  --heat-2: #B9C9E2;
+  --heat-3: #8FA6C8;
+  --heat-4: #2457F5;
+
+  --dot-work: #0F172A;
+  --dot-spec: #55657D;
+  --dot-side: #2457F5;
+  --dot-life: #94A3B8;
+
+  --card-bg: #FFFFFF;
+  --card-border-color: var(--color-line);
+  --topbar-bg: rgb(255 255 255 / 0.92);
+  --sidebar-bg: #FFFFFF;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.08);
+  --shadow-md: 0 2px 6px rgb(15 23 42 / 0.06), 0 12px 28px -10px rgb(15 23 42 / 0.16);
+  --shadow-lg: 0 4px 12px rgb(15 23 42 / 0.08), 0 24px 48px -16px rgb(15 23 42 / 0.2);
+}
+
+/* ===== 奶油风：奶白、燕麦、焦糖，大圆角、柔光 ===== */
+[data-theme="cream"] {
+  --color-bg: #FAF5EE;
+  --color-surface: #FFFDF9;
+  --color-surface-solid: #FFFDF9;
+  --color-surface-2: #F5EDE2;
+  --color-surface-3: #EEE3D5;
+  --color-text: #3A2F28;
+  --color-text-2: #574A40;
+  --color-muted: #76675C;
+  --color-faint: #76675C;
+  --color-line: #EEE3D5;
+  --color-line-strong: #E0CDB6;
+  --color-line-subtle: rgb(58 47 40 / 0.07);
+  --color-control: #C9B39A;
+  --color-primary: #8C5E3C;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-ink-soft: rgb(255 255 255 / 0.9);
+  --color-primary-hover: #7A5032;
+  --color-primary-soft: #F3E4D3;
+  --color-accent: #8A5A36;
+  --color-accent-solid: #E7C9A6;
+  --color-accent-soft: #F6E9D8;
+  --color-success: #5F6B3E;
+  --color-warning: #8C5E3C;
+  --color-danger: #A3482A;
+  --color-danger-solid: #A3482A;
+  --color-danger-soft: #FBEBDD;
+  --color-hover: #FBF3E8;
+  --color-active: #F9EFE2;
+  --color-well: #FFFBF4;
+
+  --heat-0: #F3EADF;
+  --heat-1: #E9D8C4;
+  --heat-2: #DABF9F;
+  --heat-3: #C79F74;
+  --heat-4: #8C5E3C;
+
+  --dot-work: #3A2F28;
+  --dot-spec: #8C6F55;
+  --dot-side: #8C5E3C;
+  --dot-life: #C9A87C;
+
+  --card-bg: #FFFDF9;
+  --card-border-color: var(--color-line);
+  --topbar-bg: rgb(255 253 249 / 0.9);
+  --sidebar-bg: #FFFDF9;
+
+  --radius-xs: 999px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 2px 6px rgb(140 94 60 / 0.08);
+  --shadow-md: 0 10px 30px rgb(140 94 60 / 0.1);
+  --shadow-lg: 0 18px 44px rgb(140 94 60 / 0.14);
+
+  --title-weight: 700;
+  --font-title: "SF Pro Rounded", "PingFang SC", "HarmonyOS Sans SC", system-ui, sans-serif;
+}
+
+/* ===== 粗野主义：亮黄底、黑粗框、硬阴影、等宽字 ===== */
+[data-theme="brutal"] {
+  --color-bg: #FFEF5C;
+  --color-surface: #FFFFFF;
+  --color-surface-solid: #FFFFFF;
+  --color-surface-2: #FFF7C9;
+  --color-surface-3: #FFE94A;
+  --color-text: #000000;
+  --color-text-2: #3B3B3B;
+  --color-muted: #3B3B3B;
+  --color-faint: #3B3B3B;
+  --color-line: #000000;
+  --color-line-strong: #000000;
+  --color-line-subtle: rgb(0 0 0 / 0.1);
+  --color-control: #000000;
+  --color-primary: #000000;
+  --color-primary-ink: #FFEF5C;
+  --color-primary-ink-soft: #C9BC4A;
+  --color-primary-hover: #1A1A1A;
+  --color-primary-soft: #FFFFFF;
+  --color-accent: #1F3FD1;
+  --color-accent-solid: #FF5C39;
+  --color-accent-soft: #FFE94A;
+  --color-success: #000000;
+  --color-warning: #000000;
+  --color-danger: #000000;
+  --color-danger-solid: #FF5C39;
+  --color-danger-soft: #FF5C39;
+  --color-hover: #FFF7C9;
+  --color-active: #FFE94A;
+  --color-well: #FFFFFF;
+
+  --heat-0: #FFF7C9;
+  --heat-1: #FFE94A;
+  --heat-2: #FF9A2E;
+  --heat-3: #FF5C39;
+  --heat-4: #000000;
+
+  --dot-work: #000000;
+  --dot-spec: #3B3B3B;
+  --dot-side: #FF5C39;
+  --dot-life: #1F3FD1;
+
+  --card-bg: #FFFFFF;
+  --card-border-color: #000000;
+  --card-border-width: 3px;
+  --topbar-bg: #FFFFFF;
+  --topbar-blur: none;
+  --topbar-border-width: 3px;
+  --sidebar-bg: #FFEF5C;
+  --sidebar-border-width: 3px;
+  --btn-border-width: 3px;
+  --btn-border-color: #000000;
+  --btn-shadow: 4px 4px 0 #000000;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+
+  --shadow-sm: 5px 5px 0 #000000;
+  --shadow-md: 6px 6px 0 #000000;
+  --shadow-lg: 8px 8px 0 #000000;
+
+  --title-weight: 800;
+  --font-title: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ===== 玻璃质感：柔光底、浮层毛玻璃 ===== */
+[data-theme="glass"] {
+  --color-bg: #EAF0F6;
+  --color-surface: rgb(255 255 255 / 0.65);
+  --color-surface-solid: #F7F9FC;
+  --color-surface-2: rgb(255 255 255 / 0.45);
+  --color-surface-3: rgb(213 222 232 / 0.7);
+  --color-text: #10151C;
+  --color-text-2: #39434F;
+  --color-muted: #4F5B69;
+  --color-faint: #4F5B69;
+  --color-line: #D5DEE8;
+  --color-line-strong: #C3CFDD;
+  --color-line-subtle: rgb(16 21 28 / 0.08);
+  --color-control: #9AA8B8;
+  --color-primary: #CC4520;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-ink-soft: #FFFFFF;
+  --color-primary-hover: #B23B1B;
+  --color-primary-soft: rgb(204 69 32 / 0.1);
+  --color-accent: #2B6CB0;
+  --color-accent-solid: #2B6CB0;
+  --color-accent-soft: rgb(43 108 176 / 0.12);
+  --color-success: #1F7A5C;
+  --color-warning: #9A4A2A;
+  --color-danger: #B03A1E;
+  --color-danger-solid: #B03A1E;
+  --color-danger-soft: rgb(176 58 30 / 0.1);
+  --color-hover: rgb(16 21 28 / 0.04);
+  --color-active: rgb(204 69 32 / 0.07);
+  --color-well: rgb(255 255 255 / 0.45);
+
+  --heat-0: rgb(43 108 176 / 0.1);
+  --heat-1: rgb(43 108 176 / 0.22);
+  --heat-2: rgb(43 108 176 / 0.4);
+  --heat-3: rgb(43 108 176 / 0.62);
+  --heat-4: #2B6CB0;
+
+  --dot-work: #10151C;
+  --dot-spec: #4F5B69;
+  --dot-side: #2B6CB0;
+  --dot-life: #CC4520;
+
+  --card-bg: rgb(255 255 255 / 0.42);
+  --card-border-color: rgb(255 255 255 / 0.7);
+  --card-blur: blur(24px);
+  --topbar-bg: rgb(255 255 255 / 0.46);
+  --topbar-blur: blur(22px);
+  --sidebar-bg: rgb(255 255 255 / 0.42);
+  --sidebar-blur: blur(22px);
+  --bg-layer:
+    radial-gradient(900px 620px at 10% 2%, rgb(255 202 170 / 0.95) 0, rgb(255 202 170 / 0) 62%),
+    radial-gradient(1000px 700px at 94% 12%, rgb(168 208 255 / 0.9) 0, rgb(168 208 255 / 0) 62%),
+    radial-gradient(820px 620px at 72% 102%, rgb(214 232 255 / 0.75) 0, rgb(214 232 255 / 0) 60%);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-sm: 0 10px 30px rgb(16 21 28 / 0.1);
+  --shadow-md: 0 16px 40px rgb(16 21 28 / 0.14);
+  --shadow-lg: 0 24px 60px rgb(16 21 28 / 0.18);
+}
+
+/* 结构性差异：token 覆盖不到的地方 */
+[data-theme="brutal"] .btn {
+  border-width: 3px;
+  border-color: #000000;
+}
+
+[data-theme="brutal"] .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+[data-theme="brutal"] .prio-1 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+[data-theme="cream"] .btn {
+  border-radius: 999px;
+}
+
+[data-theme="glass"] .card {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 10px 30px rgb(16 21 28 / 0.1);
+}
+
+[data-theme="glass"] .ed {
+  background: var(--color-surface-solid);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-sheet: 0ms;
+  }
+}
