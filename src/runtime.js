@@ -1788,8 +1788,22 @@ function mount(host) {
       return
     }
     if (view === 'notes' && event.target.closest('.list-filter')) {
-      noteFilter = noteFilter === '已归档' ? 'all' : '已归档'
-      applyNoteFilter()
+      openMenu('筛选备忘', [
+        { label: '全部备忘', action: () => { noteFilter = 'all'; applyNoteFilter() } },
+        { label: '已归档', action: () => { noteFilter = '已归档'; applyNoteFilter() } },
+      ])
+      return
+    }
+    const rel = event.target.closest('.rel-list a, .ed-rel .rel-chip')
+    if (rel) {
+      event.preventDefault()
+      const title = rel.textContent.trim()
+      if (st.notes && st.notes[title]) {
+        navigate('notes.html')
+        setTimeout(() => selectPaper(title), 30)
+      } else {
+        toast('这条备忘还没建立关联')
+      }
       return
     }
 
