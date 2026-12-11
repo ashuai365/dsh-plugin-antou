@@ -19,16 +19,16 @@
 需要 DSH **0.2.2-rc.1** 或更新版本。
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.2.1
+dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.2.2
 ```
 
 也可以直接装 release 里的压缩包（不依赖 git）：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.2.1/dsh-plugin-antou-0.2.1.tgz
+dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.2.2/dsh-plugin-antou-0.2.2.tgz
 ```
 
-装完左侧栏会出现「案头」入口。想换版本就把 `v0.2.1` 换成别的 tag。
+装完左侧栏会出现「案头」入口。想换版本就把 `v0.2.2` 换成别的 tag。
 
 ## 数据在哪
 

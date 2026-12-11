@@ -295,6 +295,9 @@ const OVERRIDES = `
 .tag-line.is-on { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-primary-ink); }
 .dt-note { margin: 8px 0 0; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-muted); font-size: var(--text-xs); line-height: 1.6; }
 .dt-title[contenteditable="true"] { border-radius: 4px; }
+.detail-foot .dt-del { margin-right: auto; color: var(--color-danger); border-color: var(--color-line-strong); }
+.ed-foot-actions .ed-del { color: var(--color-danger); }
+.user { cursor: pointer; }
 .dt-title[contenteditable="true"]:focus { outline: 2px solid var(--color-primary-soft); outline-offset: 2px; }
 `
 

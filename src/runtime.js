@@ -50,6 +50,7 @@ function defaultState() {
     compact: false,
     noteFilter: 'all',
     archivedOnly: false,
+    profile: { name: '杨舒', role: '产品设计', color: '#18181b' },
   }
 }
 
@@ -66,6 +67,7 @@ function loadState() {
   if (!Array.isArray(merged.tasks)) merged.tasks = []
   if (!Array.isArray(merged.customNotes)) merged.customNotes = []
   if (!Array.isArray(merged.memos)) merged.memos = []
+  merged.profile = Object.assign({ name: '杨舒', role: '产品设计', color: '#18181b' }, merged.profile || {})
   return merged
 }
 
@@ -147,6 +149,7 @@ function mount(host) {
 
   function hydrate() {
     paintThemeDots()
+    renderProfile()
     if (view === 'today') {
       applyTaskOverlays()
       applyDone()
@@ -439,7 +442,8 @@ function mount(host) {
       '<button class="am-menu-item" type="button" data-set="export">导出全部数据<span class="am-menu-desc">JSON 备份</span></button>' +
       '<button class="am-menu-item" type="button" data-set="import">导入数据<span class="am-menu-desc">从备份恢复</span></button>' +
       '<button class="am-menu-item" type="button" data-set="reset">恢复示例数据<span class="am-menu-desc">清空这台设备上的改动</span></button>' +
-      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.2.0 · 案头</span></button>' +
+      '<button class="am-menu-item" type="button" data-set="profile">编辑资料<span class="am-menu-desc">名字、角色和头像</span></button>' +
+      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.2.2 · 案头</span></button>' +
       '</div></div>'
     root.appendChild(wrap)
     const fileInput = document.createElement('input')
@@ -464,9 +468,10 @@ function mount(host) {
         toast('已恢复示例数据')
       })
     })
+    wrap.querySelector('[data-set="profile"]').addEventListener('click', openProfileEditor)
     wrap.querySelector('[data-set="about"]').addEventListener('click', () => {
       closeModal()
-      toast('案头 0.2.0 · 本地优先的个人工作台')
+      toast('案头 0.2.2 · 本地优先的个人工作台')
     })
     wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
@@ -834,6 +839,43 @@ function mount(host) {
     applyTaskFilter()
     refreshSidebar()
     if (view === 'today') refreshToday()
+  }
+
+  function renderProfile() {
+    const p = st.profile || {}
+    const name = (p.name || '我').trim() || '我'
+    const role = (p.role || '').trim()
+    const color = p.color || '#18181b'
+    qa('.user').forEach(user => {
+      const av = user.querySelector('.avatar')
+      const nm = user.querySelector('.user-text strong')
+      const rl = user.querySelector('.user-text span')
+      if (av) { av.textContent = name.slice(0, 1); av.style.background = color; av.style.color = '#fff' }
+      if (nm) nm.textContent = name
+      if (rl) rl.textContent = role || '个人工作台'
+    })
+  }
+
+  function openProfileEditor() {
+    closeModal()
+    const p = st.profile || {}
+    const colors = [['#18181b', '墨黑'], ['#8C5E3C', '咖啡'], ['#2457F5', '蓝'], ['#0F8F8E', '青'], ['#D64545', '红']]
+    const wrap = document.createElement('div')
+    wrap.className = 'antou-modal'
+    wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true"><h3>编辑资料</h3>' +
+      '<label>名字<input class="pf-name" value="' + esc(p.name || '杨舒') + '" maxlength="12" placeholder="你的名字"></label>' +
+      '<label>角色 / 一句话<input class="pf-role" value="' + esc(p.role || '产品设计') + '" maxlength="20" placeholder="产品设计"></label>' +
+      '<label>头像颜色<select class="pf-color">' + colors.map(c => '<option value="' + c[0] + '"' + ((p.color || '#18181b') === c[0] ? ' selected' : '') + '>' + c[1] + '</option>').join('') + '</select></label>' +
+      '<div class="am-foot am-foot-wrap"><button class="antou-btn" data-cancel>取消</button><button class="antou-btn antou-btn-dark" data-save-profile>保存资料</button></div></div>'
+    root.appendChild(wrap)
+    wrap.querySelector('[data-cancel]').addEventListener('click', closeModal)
+    wrap.querySelector('[data-save-profile]').addEventListener('click', () => {
+      const name = (wrap.querySelector('.pf-name').value || '').trim() || '我'
+      const role = (wrap.querySelector('.pf-role').value || '').trim()
+      st.profile = { name, role, color: wrap.querySelector('.pf-color').value }
+      save(); renderProfile(); closeModal(); toast('资料已更新')
+    })
+    wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
 
   function refreshSidebar() {
@@ -1425,7 +1467,7 @@ function mount(host) {
       const relCount = article.querySelectorAll('.ed-rel .rel-chip').length
       meta.textContent = note.time + ' · ' + charCount(st.notes[note.title]) + ' 字' + (relCount ? ' · 关联 ' + relCount + ' 件任务' : '')
     }
-    const archBtn = article.querySelector('.ed-foot-actions .btn-ghost')
+    const archBtn = article.querySelector('.ed-foot-actions .ed-archive')
     if (archBtn) archBtn.textContent = noteIsArchived(note.el) ? '恢复' : '归档'
   }
 
@@ -1817,6 +1859,16 @@ function mount(host) {
       openMemoModal()
       return
     }
+    if (event.target.closest('.dt-del')) {
+      if (selectedTask) {
+        const titleEl = q('.dt-title, .detail-title')
+        const title = titleEl ? titleEl.textContent.trim() : '这件任务'
+        openConfirm('删除任务', '「' + title + '」会被删除，可以撤销。', '删除', () => deleteTask(selectedTask))
+      }
+      return
+    }
+    if (event.target.closest('.ed-del')) { deleteCurrentNote(); return }
+    if (event.target.closest('.user')) { openProfileEditor(); return }
     if (event.target.closest('.dt-focus')) { startFocus(); return }
     if (event.target.closest('.detail-foot .btn-line')) { toggleSelectedTask(); return }
     if (event.target.closest('.ed-new .btn-dark')) { saveNewNote(); return }
