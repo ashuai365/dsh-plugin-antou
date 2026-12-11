@@ -525,3 +525,95 @@ button {
     font-size: var(--text-sm);
   }
 }
+
+.proj-dot[data-proj="none"] { background: var(--color-faint); }
+.proj-dot.is-custom { background: var(--color-text-2); }
+
+.am-proj-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  margin: 4px 0 14px;
+  overflow: hidden;
+}
+.am-proj-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-md);
+}
+.am-proj-row:first-child { border-top: 0; }
+.am-proj-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  color: var(--color-text);
+}
+.am-proj-count { color: var(--color-muted); font-size: var(--text-sm); }
+.am-proj-del { flex: 0 0 auto; }
+.antou-btn-sm { height: 30px; padding: 0 10px; font-size: var(--text-sm); }
+
+.am-goal-rows { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 10px; }
+.am-goal-edit {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--color-surface);
+}
+.am-goal-edit .am-goal-name {
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  color: var(--color-text);
+  padding: 0;
+}
+.am-goal-nums { display: flex; align-items: center; gap: 8px; color: var(--color-faint); }
+.am-goal-nums input {
+  width: 74px;
+  height: 30px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  padding: 0 8px;
+}
+.am-goal-nums .antou-btn { margin-left: auto; }
+.am-goal-add { margin-bottom: 12px; }
+.goal-empty { color: var(--color-muted); font-size: var(--text-md); line-height: 1.7; padding: 6px 0; }
+
+.sub-empty { color: var(--color-faint); font-size: var(--text-sm); padding: 4px 0; }
+.sub-del {
+  margin-left: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--color-faint);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-xs);
+}
+.sub-del:hover { color: var(--color-danger); background: var(--color-danger-soft); }
+.sub-add-row { margin-top: 8px; }
+.sub-add-row .sub-add-input {
+  width: 100%;
+  height: 32px;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  padding: 0 10px;
+}
+.sub-add-row .sub-add-input:focus { border-style: solid; border-color: var(--color-primary); outline: none; }

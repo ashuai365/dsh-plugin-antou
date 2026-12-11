@@ -51,6 +51,10 @@ function defaultState() {
     noteFilter: 'all',
     archivedOnly: false,
     profile: { name: '杨舒', role: '产品设计', color: '#18181b' },
+    hiddenProjects: [],
+    customProjects: [],
+    removedTaskTitles: [],
+    removedNoteTitles: [],
   }
 }
 
@@ -68,6 +72,11 @@ function loadState() {
   if (!Array.isArray(merged.customNotes)) merged.customNotes = []
   if (!Array.isArray(merged.memos)) merged.memos = []
   merged.profile = Object.assign({ name: '杨舒', role: '产品设计', color: '#18181b' }, merged.profile || {})
+  if (!Array.isArray(merged.hiddenProjects)) merged.hiddenProjects = []
+  if (!Array.isArray(merged.customProjects)) merged.customProjects = []
+  if (!Array.isArray(merged.removedTaskTitles)) merged.removedTaskTitles = []
+  if (!Array.isArray(merged.removedNoteTitles)) merged.removedNoteTitles = []
+  if (!merged.subNames || typeof merged.subNames !== 'object') merged.subNames = {}
   return merged
 }
 
@@ -117,6 +126,7 @@ function mount(host) {
   let view = 'today'
   let notesNew = false
   let selectedTask = null
+  let demoTemplateSubs = null
   let selectedNote = st.selectedNote || null
   let toastTimer = null
   let saveTimer = null
@@ -149,6 +159,8 @@ function mount(host) {
 
   function hydrate() {
     paintThemeDots()
+    syncProjectNav()
+    applyRelationOverlays()
     renderProfile()
     if (view === 'today') {
       applyTaskOverlays()
@@ -443,7 +455,8 @@ function mount(host) {
       '<button class="am-menu-item" type="button" data-set="import">导入数据<span class="am-menu-desc">从备份恢复</span></button>' +
       '<button class="am-menu-item" type="button" data-set="reset">恢复示例数据<span class="am-menu-desc">清空这台设备上的改动</span></button>' +
       '<button class="am-menu-item" type="button" data-set="profile">编辑资料<span class="am-menu-desc">名字、角色和头像</span></button>' +
-      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.2.2 · 案头</span></button>' +
+      '<button class="am-menu-item" type="button" data-set="projects">项目管理<span class="am-menu-desc">新建、删除、转移任务</span></button>' +
+      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.3.0 · 案头</span></button>' +
       '</div></div>'
     root.appendChild(wrap)
     const fileInput = document.createElement('input')
@@ -469,9 +482,10 @@ function mount(host) {
       })
     })
     wrap.querySelector('[data-set="profile"]').addEventListener('click', openProfileEditor)
+    wrap.querySelector('[data-set="projects"]').addEventListener('click', openProjectManager)
     wrap.querySelector('[data-set="about"]').addEventListener('click', () => {
       closeModal()
-      toast('案头 0.2.2 · 本地优先的个人工作台')
+      toast('案头 0.3.0 · 本地优先的个人工作台')
     })
     wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
@@ -519,6 +533,7 @@ function mount(host) {
   function renderTrack() {
     if (view !== 'track') return
     seedTrack()
+    renderGoalList()
     const cells = qa('.hm-cell')
     cells.forEach((cell, i) => {
       const d = new Date()
@@ -597,23 +612,58 @@ function mount(host) {
     if (foot && !foot.querySelector('[data-export]')) foot.innerHTML = '从 2024 年 3 月开始记录 · <button class="link" type="button" data-export>导出完整记录</button>'
   }
 
+  function renderGoalList() {
+    const list = q('.goal-list')
+    if (!list) return
+    if (!st.goals || !st.goals.length) {
+      list.innerHTML = '<li class="goal goal-empty">还没有长期目标。点右上角「调整」加一个，慢慢来。</li>'
+      return
+    }
+    list.innerHTML = st.goals.map(g => {
+      const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100))
+      return '<li class="goal"><div class="goal-head"><p class="goal-name">' + esc(g.name) + '</p>' +
+        '<p class="goal-num">' + g.current + ' <span>/ ' + g.target + '</span></p></div>' +
+        '<div class="bar goal-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="goal-note">' + esc(g.note || '') + '</p></li>'
+    }).join('')
+  }
+
   function openGoalEditor() {
     seedTrack()
     closeModal()
+    const before = JSON.parse(JSON.stringify(st.goals || []))
     const wrap = document.createElement('div')
     wrap.className = 'antou-modal'
+    const rowHtml = (g) => '<div class="am-goal-edit">' +
+      '<input class="am-goal-name" maxlength="24" placeholder="目标名，如 读完 30 本书" value="' + esc(g ? g.name : '') + '">' +
+      '<div class="am-goal-nums"><input type="number" class="am-goal-cur" value="' + (g ? g.current : 0) + '" min="0" aria-label="当前"><span>/</span>' +
+      '<input type="number" class="am-goal-tgt" value="' + (g ? g.target : 1) + '" min="1" aria-label="目标"><button type="button" class="antou-btn antou-btn-sm am-goal-del">移除</button></div></div>'
     wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true"><h3>调整长期目标</h3>' +
-      st.goals.map((g, i) => '<label>' + esc(g.name) + '<span style="display:flex;gap:8px"><input type="number" class="am-goal-cur" data-i="' + i + '" value="' + g.current + '" min="0"><span style="align-self:center;color:var(--color-faint)">/</span><input type="number" class="am-goal-tgt" data-i="' + i + '" value="' + g.target + '" min="1"></span></label>').join('') +
-      '<div class="am-foot am-foot-wrap"><button class="antou-btn" data-cancel>取消</button><button class="antou-btn antou-btn-dark" data-save-goals>保存目标</button></div></div>'
+      '<p class="am-message">目标说明方向，不设每天的量。删掉一个目标不会影响任何任务。</p>' +
+      '<div class="am-goal-rows">' + (st.goals || []).map(rowHtml).join('') + '</div>' +
+      '<button type="button" class="antou-btn antou-btn-sm am-goal-add">再加一个目标</button>' +
+      '<div class="am-foot am-foot-wrap"><button class="antou-btn" data-modal-close>取消</button><button class="antou-btn antou-btn-dark" data-save-goals>保存目标</button></div></div>'
     root.appendChild(wrap)
-    wrap.querySelector('[data-cancel]').addEventListener('click', closeModal)
+    const rows = wrap.querySelector('.am-goal-rows')
+    const bindRemove = () => {
+      qa('.am-goal-del', wrap).forEach(btn => { btn.onclick = () => { const r = btn.closest('.am-goal-edit'); if (r) r.remove() } })
+    }
+    bindRemove()
+    wrap.querySelector('.am-goal-add').addEventListener('click', () => { rows.insertAdjacentHTML('beforeend', rowHtml(null)); bindRemove() })
+    wrap.querySelector('[data-modal-close]').addEventListener('click', closeModal)
     wrap.querySelector('[data-save-goals]').addEventListener('click', () => {
-      qa('.am-goal-cur').forEach(inp => { const i = Number(inp.getAttribute('data-i')); if (st.goals[i]) st.goals[i].current = Math.max(0, Number(inp.value) || 0) })
-      qa('.am-goal-tgt').forEach(inp => { const i = Number(inp.getAttribute('data-i')); if (st.goals[i]) st.goals[i].target = Math.max(1, Number(inp.value) || 1) })
+      const next = []
+      qa('.am-goal-edit', wrap).forEach(row => {
+        const name = (row.querySelector('.am-goal-name').value || '').trim()
+        const current = Math.max(0, Number(row.querySelector('.am-goal-cur').value) || 0)
+        const target = Math.max(1, Number(row.querySelector('.am-goal-tgt').value) || 1)
+        if (name) next.push({ name, current, target, note: '' })
+      })
+      st.goals = next
       save()
       closeModal()
       renderTrack()
-      toast('目标已更新')
+      toast('目标已更新', '撤销', () => { st.goals = before; save(); renderTrack() })
     })
     wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
@@ -671,7 +721,7 @@ function mount(host) {
         const dot = row.querySelector('.proj-dot')
         if (dot) dot.setAttribute('data-proj', ov.proj)
         const span = row.querySelector('.task-meta .proj')
-        if (span) span.innerHTML = '<i class="proj-dot" data-proj="' + esc(ov.proj) + '"></i>' + esc(PROJECTS[ov.proj] || '工作日常')
+        if (span) span.innerHTML = '<i class="proj-dot" data-proj="' + esc(ov.proj) + '"></i>' + esc(projectLabel(ov.proj))
       }
       if (ov.prio) {
         const p = row.querySelector('.prio')
@@ -701,6 +751,140 @@ function mount(host) {
 
   function taskInfoRows() {
     return qa('.task-row').filter(r => !r.classList.contains('is-removed'))
+  }
+
+  const PROJECT_LABELS = { work: '澜图 3.0 改版', spec: '设计规范手册', side: '花间茶事', life: '学习与生活', none: '未分类' }
+
+  function projectLabel(key) {
+    if (PROJECT_LABELS[key]) return PROJECT_LABELS[key]
+    const custom = (st.customProjects || []).find(p => p.key === key)
+    return custom ? custom.label : '工作日常'
+  }
+
+  function rowProjectKey(row) {
+    const dot = row.querySelector('.proj-dot')
+    return dot ? dot.getAttribute('data-proj') : ''
+  }
+
+  function setRowProject(row, key) {
+    const dot = row.querySelector('.proj-dot')
+    if (dot) dot.setAttribute('data-proj', key)
+    const span = row.querySelector('.task-meta .proj, .dt-meta .proj')
+    if (span) span.innerHTML = '<i class="proj-dot" data-proj="' + esc(key) + '"></i>' + esc(projectLabel(key))
+    const detail = q('.detail .dt-meta .proj')
+    if (detail && key === 'none' && selectedTask && keyOf(row) === selectedTask) {
+      detail.innerHTML = '<i class="proj-dot" data-proj="none"></i>' + esc(projectLabel('none'))
+    }
+  }
+
+  function allProjectDefs() {
+    const defs = Object.keys(PROJECTS).map(k => ({ key: k, label: PROJECTS[k] }))
+    ;(st.customProjects || []).forEach(p => { if (p && p.key) defs.push({ key: p.key, label: p.label || p.key }) })
+    defs.push({ key: 'none', label: '未分类' })
+    const hidden = st.hiddenProjects || []
+    return defs.filter(d => hidden.indexOf(d.key) < 0)
+  }
+
+  function projectOptionsHtml(selected) {
+    return allProjectDefs().map(d => '<option value="' + esc(d.key) + '"' + (d.key === selected ? ' selected' : '') + '>' + esc(d.label) + '</option>').join('')
+  }
+
+  function projectCount(key) {
+    return qa('.task-row').filter(r => !r.classList.contains('is-removed') && rowProjectKey(r) === key).length
+  }
+
+  function syncProjectNav() {
+    const box = q('aside .projects')
+    if (!box) return
+    qa('aside .project[data-custom="1"]').forEach(n => n.remove())
+    const defs = allProjectDefs().filter(d => d.key !== 'none' || projectCount('none') > 0)
+    defs.forEach(d => {
+      const base = qa('aside .project').find(row => rowProjectKey(row) === d.key)
+      if (base) { base.style.display = (st.hiddenProjects || []).indexOf(d.key) >= 0 ? 'none' : ''; return }
+      const a = document.createElement('a')
+      a.className = 'project'
+      a.setAttribute('href', '#')
+      a.setAttribute('data-custom', '1')
+      a.innerHTML = '<i class="proj-dot" data-proj="' + esc(d.key) + '"></i><span>' + esc(d.label) + '</span><span class="project-count">0</span>'
+      box.appendChild(a)
+    })
+    qa('aside .project').forEach(row => {
+      const key = rowProjectKey(row)
+      row.style.display = (st.hiddenProjects || []).indexOf(key) >= 0 ? 'none' : ''
+    })
+  }
+
+  function openProjectManager() {
+    if (view !== 'tasks') { navigate('tasks.html'); setTimeout(openProjectManager, 60); return }
+    closeModal()
+    const wrap = document.createElement('div')
+    wrap.className = 'antou-modal'
+    const rows = allProjectDefs().filter(d => d.key !== 'none' || projectCount('none') > 0).map(d =>
+      '<div class="am-proj-row" data-proj-row="' + esc(d.key) + '"><span class="am-proj-name"><i class="proj-dot" data-proj="' + esc(d.key) + '"></i>' + esc(d.label) + '</span>' +
+      '<span class="am-proj-count">' + projectCount(d.key) + ' 件</span>' +
+      '<button class="antou-btn antou-btn-sm am-proj-del" type="button" data-del="' + esc(d.key) + '">删除</button></div>').join('')
+    wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true"><h3>项目管理</h3>' +
+      '<p class="am-message">删除项目不会删除任务：项目下的任务会移到「未分类」，可以撤销。</p>' +
+      '<div class="am-proj-list">' + rows + '</div>' +
+      '<label>新建项目<input class="am-new-proj" placeholder="项目名，最多 12 个字" maxlength="12"></label>' +
+      '<div class="am-foot"><button class="antou-btn" data-modal-close>关闭</button><button class="antou-btn antou-btn-dark" data-add-proj>新建</button></div></div>'
+    root.appendChild(wrap)
+    wrap.querySelector('[data-modal-close]').addEventListener('click', closeModal)
+    wrap.querySelector('[data-add-proj]').addEventListener('click', () => {
+      const input = wrap.querySelector('.am-new-proj')
+      const name = input ? input.value.trim() : ''
+      if (!name) { toast('先给项目起个名字'); return }
+      const key = 'p' + Date.now().toString(36)
+      st.customProjects = st.customProjects || []
+      st.customProjects.push({ key, label: name })
+      save(); syncProjectNav(); openProjectManager(); toast('已新建项目「' + name + '」')
+    })
+    qa('.am-proj-del', wrap).forEach(btn => btn.addEventListener('click', () => deleteProject(btn.getAttribute('data-del'))))
+    wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+  }
+
+  function deleteProject(key) {
+    if (key === 'none') { toast('「未分类」是系统项目，不能删除'); return }
+    const label = projectLabel(key)
+    const rows = qa('.task-row').filter(r => !r.classList.contains('is-removed') && rowProjectKey(r) === key)
+    const message = rows.length
+      ? '「' + label + '」下的 ' + rows.length + ' 件任务会移到「未分类」，任务本身不会删除。'
+      : '「' + label + '」下没有任务，可以直接删除。'
+    openConfirm('删除项目', message, '删除项目', () => {
+      const moves = rows.map(row => {
+        const k = keyOf(row)
+        const ov = Object.assign({}, st.taskOv[k] || {})
+        return { row, key: k, had: Object.prototype.hasOwnProperty.call(ov, 'proj'), prev: ov.proj, prevDom: rowProjectKey(row) }
+      })
+      moves.forEach(m => {
+        st.taskOv[m.key] = Object.assign({}, st.taskOv[m.key] || {}, { proj: 'none' })
+        setRowProject(m.row, 'none')
+      })
+      st.hiddenProjects = st.hiddenProjects || []
+      st.hiddenProjects.push(key)
+      if (st.advFilter && st.advFilter.project === key) st.advFilter.project = 'all'
+      save(); syncProjectNav(); refreshTaskUI(); closeModal(); openProjectManager()
+      toast('已删除项目「' + label + '」，任务移到未分类', '撤销', () => {
+        st.hiddenProjects = (st.hiddenProjects || []).filter(k => k !== key)
+        moves.forEach(m => {
+          if (m.had) st.taskOv[m.key] = Object.assign({}, st.taskOv[m.key] || {}, { proj: m.prev })
+          else { const ov = Object.assign({}, st.taskOv[m.key] || {}); delete ov.proj; st.taskOv[m.key] = ov }
+          setRowProject(m.row, m.prevDom)
+        })
+        save(); syncProjectNav(); refreshTaskUI(); openProjectManager()
+      })
+    })
+  }
+
+  function applyRelationOverlays() {
+    const deadTasks = st.removedTaskTitles || []
+    const deadNotes = st.removedNoteTitles || []
+    qa('.rel-list a').forEach(a => {
+      if (deadNotes.some(t => t && a.textContent.indexOf(t) >= 0)) a.style.display = 'none'
+    })
+    qa('.ed-rel .rel-chip').forEach(a => {
+      if (deadTasks.some(t => t && a.textContent.indexOf(t) >= 0)) a.style.display = 'none'
+    })
   }
 
   function refreshTaskCounts() {
@@ -925,7 +1109,18 @@ function mount(host) {
 
   function deleteTask(key) {
     const row = qa('.task-row').find(r => keyOf(r) === key)
-    const title = row ? titleOfTaskRow(row) : ''
+    const title = row ? titleOfTaskRow(row) : ((q('.detail .dt-title') || {}).textContent || '')
+    st.removedTaskTitles = st.removedTaskTitles || []
+    if (title && st.removedTaskTitles.indexOf(title) < 0) st.removedTaskTitles.push(title)
+    const subsBefore = st.subs[key] ? st.subs[key].slice() : null
+    const subNamesBefore = st.subNames && st.subNames[key] ? st.subNames[key].slice() : null
+    delete st.subs[key]
+    if (st.subNames) delete st.subNames[key]
+    if (focusTimer) stopFocus()
+    const relNodes = []
+    qa('.rel-list a, .ed-rel .rel-chip').forEach(a => {
+      if (title && a.textContent.indexOf(title) >= 0) { a.style.display = 'none'; relNodes.push(a) }
+    })
     const ov = Object.assign({}, st.taskOv[key] || {}, { removed: true })
     st.taskOv[key] = ov
     if (st.done[key]) { delete st.done[key]; st.weekDone = Math.max(0, st.weekDone - 1) }
@@ -934,13 +1129,22 @@ function mount(host) {
     if (selectedTask === key) {
       const next = taskInfoRows().find(r => !r.classList.contains('is-done'))
       if (next) selectTaskRow(next)
+      else {
+        selectedTask = null
+        const dt = q('.detail .dt-title')
+        if (dt) dt.textContent = '选一个任务看详情'
+      }
     }
     refreshTaskUI()
-    toast('已删除「' + title + '」', '撤销', () => {
+    toast('已删除「' + title + '」，子任务与关联已一并处理', '撤销', () => {
       const back = Object.assign({}, st.taskOv[key] || {})
       delete back.removed
       if (Object.keys(back).length) st.taskOv[key] = back
       else delete st.taskOv[key]
+      if (subsBefore) st.subs[key] = subsBefore
+      if (subNamesBefore) { st.subNames = st.subNames || {}; st.subNames[key] = subNamesBefore }
+      st.removedTaskTitles = (st.removedTaskTitles || []).filter(t => t !== title)
+      relNodes.forEach(a => { a.style.display = '' })
       save()
       qa('.task-row, .focus-item, .next-item').forEach(r => { if (keyOf(r) === key) r.classList.remove('is-removed') })
       refreshTaskUI()
@@ -995,7 +1199,7 @@ function mount(host) {
     li.innerHTML =
       '<label class="check"><input type="checkbox"><span class="box"><svg class="i i-14"><use href="#check"/></svg></span></label>' +
       '<div class="task-main"><p class="task-title">' + esc(task.title) + '</p>' +
-      '<p class="task-meta"><span class="proj"><i class="proj-dot" data-proj="' + esc(task.proj) + '"></i>' + esc(PROJECTS[task.proj] || '工作日常') + '</span>' +
+      '<p class="task-meta"><span class="proj"><i class="proj-dot" data-proj="' + esc(task.proj) + '"></i>' + esc(projectLabel(task.proj)) + '</span>' +
       '<i class="sep-dot"></i><span>' + esc(task.note || '今天') + '</span></p></div>' +
       '<span class="prio prio-' + esc(task.prio) + '">P' + esc(task.prio) + '</span>' +
       '<span class="task-due">' + esc(task.due) + '</span>'
@@ -1069,11 +1273,66 @@ function mount(host) {
     } else if (noteEl) noteEl.remove()
     detailBlocks(title)
     bindDetailTitle(key)
-    qa('.dt-block input[type="checkbox"]').forEach((input, i) => {
-      input.checked = !!(st.subs[key] && st.subs[key][i])
-    })
+    renderSubtasks(key)
     const more = detail.querySelector('.card-head .icon-btn')
     if (more) more.classList.add('dt-more')
+  }
+
+  function ensureSubtasks(key) {
+    if (!st.subNames) st.subNames = {}
+    if (!st.subs) st.subs = {}
+    if (Array.isArray(st.subNames[key])) {
+      if (!Array.isArray(st.subs[key])) st.subs[key] = st.subNames[key].map(() => false)
+      return
+    }
+    const row = qa('.task-row').find(r => keyOf(r) === key)
+    const title = row ? titleOfRowText(row) : ''
+    if (!demoTemplateSubs) {
+      const list = q('.sub-list')
+      demoTemplateSubs = {
+        names: list ? [...list.querySelectorAll('li')].map(li => { const n = li.querySelector('span:not(.box)'); return n ? n.textContent.trim() : '' }).filter(Boolean) : [],
+        checks: list ? [...list.querySelectorAll('input[type="checkbox"]')].map(i => !!i.checked) : []
+      }
+    }
+    const demo = title.indexOf('首页改版') >= 0
+    const oldChecks = Array.isArray(st.subs[key]) ? st.subs[key] : null
+    let names = demo ? demoTemplateSubs.names.slice() : []
+    let checks = oldChecks || (demo ? demoTemplateSubs.checks.slice() : [])
+    if (!names.length && checks.length) names = checks.map((_, i) => '子任务 ' + (i + 1))
+    if (names.length && checks.length !== names.length) checks = names.map((_, i) => !!checks[i])
+    st.subNames[key] = names
+    st.subs[key] = checks
+  }
+
+  function updateSubCount(key) {
+    const names = st.subNames[key] || []
+    const checks = st.subs[key] || []
+    const done = checks.filter(Boolean).length
+    const count = q('.dt-block-count')
+    if (count) count.textContent = done + ' / ' + names.length
+    const bar = q('.dt-bar i')
+    if (bar) bar.style.width = (names.length ? Math.round(done / names.length * 100) : 0) + '%'
+  }
+
+  function renderSubtasks(key) {
+    ensureSubtasks(key)
+    const list = q('.sub-list')
+    if (!list) return
+    const names = st.subNames[key] || []
+    const checks = st.subs[key] || []
+    list.innerHTML = names.length
+      ? names.map((name, i) => '<li class="' + (checks[i] ? 'is-done' : '') + '">' +
+          '<label class="check check-sm"><input type="checkbox" ' + (checks[i] ? 'checked' : '') + '><span class="box"><svg class="i i-12"><use href="icons.svg#check"/></svg></span></label>' +
+          '<span>' + esc(name) + '</span><button type="button" class="sub-del" title="删除子任务" aria-label="删除子任务">×</button></li>').join('')
+      : '<li class="sub-empty">还没有子任务</li>'
+    let add = q('.sub-add-row')
+    if (!add) {
+      add = document.createElement('div')
+      add.className = 'sub-add-row'
+      add.innerHTML = '<input class="sub-add-input" maxlength="40" placeholder="加一个子任务，回车保存">'
+      list.after(add)
+    }
+    updateSubCount(key)
   }
 
   function titleOfRowText(row) {
@@ -1106,7 +1365,7 @@ function mount(host) {
       '<h3>新建任务</h3>' +
       '<label>任务<input class="am-title" placeholder="要做什么？" maxlength="80" autofocus></label>' +
       '<label>项目<select class="am-proj">' +
-      Object.keys(PROJECTS).map(k => '<option value="' + k + '">' + PROJECTS[k] + '</option>').join('') +
+      projectOptionsHtml() +
       '</select></label>' +
       '<label>优先级<select class="am-prio"><option value="1">P1 · 今天必须做完</option><option value="2" selected>P2 · 这周要做</option><option value="3">P3 · 有空再说</option></select></label>' +
       '<label>截止<select class="am-due"><option value="today" selected>今天</option><option value="tomorrow">明天</option><option value="week">本周内</option><option value="later">以后</option></select></label>' +
@@ -1285,6 +1544,10 @@ function mount(host) {
       if (!item) return
       const key = noteKey(item)
       st.noteOv[key] = Object.assign({}, st.noteOv[key] || {}, { removed: true })
+      st.removedNoteTitles = st.removedNoteTitles || []
+      if (st.removedNoteTitles.indexOf(title) < 0) st.removedNoteTitles.push(title)
+      const relNodes = []
+      qa('.rel-list a').forEach(a => { if (a.textContent.indexOf(title) >= 0) { a.style.display = 'none'; relNodes.push(a) } })
       save()
       item.classList.add('is-removed')
       refreshNoteCounts()
@@ -1296,6 +1559,8 @@ function mount(host) {
         delete ov.removed
         if (Object.keys(ov).length) st.noteOv[key] = ov
         else delete st.noteOv[key]
+        relNodes.forEach(a => { a.style.display = '' })
+        st.removedNoteTitles = (st.removedNoteTitles || []).filter(t => t !== title)
         save()
         item.classList.remove('is-removed')
         refreshNoteCounts()
@@ -1631,7 +1896,7 @@ function mount(host) {
     wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
       '<h3>筛选任务</h3>' +
       '<label>项目<select class="am-fproj"><option value="all">全部项目</option>' +
-      Object.keys(PROJECTS).map(k => '<option value="' + k + '">' + esc(PROJECTS[k]) + '</option>').join('') + '</select></label>' +
+      projectOptionsHtml() + '</select></label>' +
       '<label>优先级<select class="am-fprio"><option value="all">全部优先级</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option></select></label>' +
       '<label class="am-check"><input type="checkbox" class="am-fundone"> 只看未完成</label>' +
       '<div class="am-foot"><button class="antou-btn" data-clear-filter>清除</button><button class="antou-btn antou-btn-dark" data-apply-filter>应用</button></div></div>'
@@ -1707,6 +1972,26 @@ function mount(host) {
       return
     }
     if (event.target.closest('[data-modal-close]')) { closeModal(); return }
+    if (event.target.closest('.sub-del')) {
+      if (!selectedTask) return
+      const li = event.target.closest('.sub-list li')
+      const list = li && li.parentElement
+      const idx = list ? [...list.children].indexOf(li) : -1
+      if (idx >= 0) {
+        const before = { names: (st.subNames[selectedTask] || []).slice(), checks: (st.subs[selectedTask] || []).slice() }
+        st.subNames[selectedTask].splice(idx, 1)
+        st.subs[selectedTask].splice(idx, 1)
+        save()
+        renderSubtasks(selectedTask)
+        toast('已删除子任务', '撤销', () => {
+          st.subNames[selectedTask] = before.names
+          st.subs[selectedTask] = before.checks
+          save()
+          renderSubtasks(selectedTask)
+        })
+      }
+      return
+    }
 
     const projLink = event.target.closest('aside .project')
     if (projLink) {
@@ -1922,6 +2207,7 @@ function mount(host) {
       const boxes = qa('.dt-block input[type="checkbox"]')
       st.subs[selectedTask] = boxes.map(b => !!b.checked)
       save()
+      updateSubCount(selectedTask)
       return
     }
     if (input.closest('.dt-title-row')) {
@@ -1959,6 +2245,20 @@ function mount(host) {
   }
 
   function onKeydown(event) {
+    const subInput = event.target.closest('.sub-add-input')
+    if (subInput && event.key === 'Enter' && selectedTask) {
+      event.preventDefault()
+      const name = (subInput.value || '').trim()
+      if (!name) return
+      ensureSubtasks(selectedTask)
+      if (st.subNames[selectedTask].length >= 20) { toast('一个任务最多 20 条子任务'); return }
+      st.subNames[selectedTask].push(name)
+      st.subs[selectedTask].push(false)
+      subInput.value = ''
+      save()
+      renderSubtasks(selectedTask)
+      return
+    }
     if ((event.metaKey || event.ctrlKey) && String(event.key).toLowerCase() === 'k') {
       event.preventDefault()
       openSearch()

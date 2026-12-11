@@ -7,28 +7,38 @@
 ## 它能做什么
 
 - **今日**：今天的三件焦点、今日日程、快速勾选；勾选后本周完成数、任务计数、追踪热力图一起更新；速记可以直接写、编辑、转成备忘。
-- **任务**：按截止日期分组，筛选全部 / 今天 / 本周 / 已逾期，点「筛选」还能按项目、优先级、只看未完成过滤，并切换舒适 / 紧凑视图；任务可以新建、改标题、勾选完成、删除（可撤销）、写备注、拆子任务；详情里能「开始专注」（25 分钟计时）。
+- **任务**：按截止日期分组，筛选全部 / 今天 / 本周 / 已逾期，点「筛选」还能按项目、优先级、只看未完成过滤，并切换舒适 / 紧凑视图；任务可以新建、改标题、勾选完成、删除（可撤销）、写备注、增删子任务；详情里能「开始专注」（25 分钟计时）。
 - **备忘**：左侧列表 + 右侧正文，标签筛选、搜索、新建、编辑标题和正文；支持归档、删除（可撤销）、把一条备忘「转为任务」。
 - **追踪**：年度完成度、最长连续记录、四个长期目标（可调整目标值和文案）、最近 12 周热力图和月度回顾；完成度、日均完成、热力图都按真实勾选计算。
 - **全局搜索**：顶栏搜索或 ⌘K，同时搜任务、备忘和速记，点结果直接跳过去。
-- **设置**：点左下角头像导出全部数据为 JSON、导入备份、恢复示例数据。
+- **设置**：点左下角头像导出全部数据为 JSON、导入备份、恢复示例数据；「项目管理」里可新建项目，删除项目时任务移到「未分类」并支持撤销。
 - **五种风格**，点顶栏的小圆点一键切换，选择会记住：极简白、专业科技、奶油风、粗野主义、玻璃质感。
+
+## 删除与撤销的规则
+
+删除不是“从列表里消失”就完了，得说清连带关系和后悔药。完整矩阵在 [docs/CLOSURE.md](docs/CLOSURE.md)，最短版本：
+
+- 删任务 → 子任务名字、勾选、完成比例一起删；专注计时停止；相关备忘链接隐藏。提示条可撤销。
+- 删项目 → 项目下任务进「未分类」，项目从侧栏隐藏；「未分类」不能删。撤销后项目和归属一起回来。
+- 删备忘 → 任务详情里指向它的链接隐藏；刷新后仍然隐藏。撤销恢复。
+- 删目标 → 只影响目标平均进度，不碰任何任务。撤销恢复。
+- 所有删除都只保留最近一次撤销；刷新后撤销入口消失，删除结果保留（数据在本机）。
 
 ## 安装
 
 需要 DSH **0.2.2-rc.1** 或更新版本。
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.2.2
+dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.3.0
 ```
 
 也可以直接装 release 里的压缩包（不依赖 git）：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.2.2/dsh-plugin-antou-0.2.2.tgz
+dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.3.0/dsh-plugin-antou-0.3.0.tgz
 ```
 
-装完左侧栏会出现「案头」入口。想换版本就把 `v0.2.2` 换成别的 tag。
+装完左侧栏会出现「案头」入口。想换版本就把 `v0.3.0` 换成别的 tag。
 
 ## 数据在哪
 
@@ -51,13 +61,14 @@ dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/r
 ```sh
 npm i             # 安装开发依赖（Playwright）
 npm run build     # 由 design/ 生成 client.js（打包后的面板）
-npm test          # 冒烟测试，用本机 Chrome 跑 test/harness.html
+npm test          # smoke.cjs（主流程）+ closure.cjs（删除/撤销/级联）
 ```
 
 - `design/` 是界面源文件（HTML 分屏、`tokens.css`、`app.css`、组件、`theme.js`），改这里再 build。
 - `src/runtime.js` 是面板行为：页面切换、勾选、新建/编辑/删除任务和备忘、搜索、设置与导入导出、专注计时、主题记忆、localStorage。
 - `client.js` 是生成物，不要手改。
 - `test/harness.html` 用桩 React 在浏览器里单开面板调试。
+- `docs/CLOSURE.md` 是对象生命周期矩阵；改了删除/撤销规则要同步它和 `test/closure.cjs`。
 
 ## 边界
 
