@@ -20,7 +20,13 @@
 dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.1.1
 ```
 
-装完左侧栏会出现「案头」入口。想换版本就把 `v0.1.0` 换成别的 tag。
+也可以直接装 release 里的压缩包（不依赖 git）：
+
+```sh
+dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.1.1/dsh-plugin-antou-0.1.1.tgz
+```
+
+装完左侧栏会出现「案头」入口。想换版本就把 `v0.1.1` 换成别的 tag。
 
 ## 数据在哪
 
