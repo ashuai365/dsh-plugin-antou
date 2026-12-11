@@ -110,6 +110,41 @@ function mount(host) {
       else { setupPaper(); if (selectedNote) selectPaper(selectedNote) }
       applyNoteFilter()
     }
+    syncCalendar()
+  }
+
+  function syncCalendar() {
+    const now = new Date()
+    const days = ['日', '一', '二', '三', '四', '五', '六']
+    const isoWeek = (d) => {
+      const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
+      const day = t.getUTCDay() || 7
+      t.setUTCDate(t.getUTCDate() + 4 - day)
+      const first = new Date(Date.UTC(t.getUTCFullYear(), 0, 1))
+      return Math.ceil((((t - first) / 86400000) + 1) / 7)
+    }
+    const md = (d) => (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日'
+    const eyebrow = q('.eyebrow')
+    if (eyebrow && /^\d{4} 年/.test(eyebrow.textContent.trim())) {
+      eyebrow.textContent = now.getFullYear() + ' 年 ' + md(now) + ' · 周' + days[now.getDay()] + ' · 第 ' + isoWeek(now) + ' 周'
+    }
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+    qa('.group-title').forEach((el) => {
+      const text = el.textContent
+      if (text.indexOf('今天 · ') === 0) el.textContent = text.replace(/今天 · .*/, '今天 · ' + md(now))
+      else if (text.indexOf('明天 · ') === 0) el.textContent = text.replace(/明天 · .*/, '明天 · ' + md(tomorrow))
+    })
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7))
+    const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6)
+    const range = q('.wb-range')
+    if (range) range.textContent = (monday.getMonth() + 1) + '.' + monday.getDate() + ' — ' + (sunday.getMonth() + 1) + '.' + sunday.getDate()
+    const index = (now.getDay() + 6) % 7
+    qa('.wb-day').forEach((el, i) => {
+      el.classList.toggle('is-today', i === index)
+      el.classList.toggle('is-done', i < index)
+    })
+    const note = q('.wb-note')
+    if (note) note.textContent = '本周记录 ' + index + ' 天 · 连续 27 天'
   }
 
   function paintThemeDots() {

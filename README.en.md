@@ -17,7 +17,7 @@ A personal task workbench that lives inside DeepSeek Harness (DSH). Four surface
 Requires DSH **0.2.2-rc.1** or newer.
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.1.0
+dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.1.1
 ```
 
 An "Antou" entry appears in the sidebar after install. Change `v0.1.0` to any other tag to pin a different version.

@@ -17,7 +17,7 @@
 需要 DSH **0.2.2-rc.1** 或更新版本。
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.1.0
+dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.1.1
 ```
 
 装完左侧栏会出现「案头」入口。想换版本就把 `v0.1.0` 换成别的 tag。
