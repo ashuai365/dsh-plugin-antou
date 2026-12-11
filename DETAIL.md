@@ -38,43 +38,50 @@ test/smoke.cjs       冒烟测试（Playwright）
 
 ## 数据
 
-两个 localStorage 键：
+三个 localStorage 键：
 
-- `antou.workbench.v1`：整个工作台状态。
+- `antou.workbench.v2`：整个工作台状态；旧版 `antou.workbench.v1` 首次读取时自动迁移。
 - `antou.theme.v1`：主题（单独存，方便首屏直接读）。
+- 导入/导出使用同一份 JSON，格式是 `{ app: "antou-workbench", version: 2, exportedAt, state }`。
 
-状态形状：
+状态形状（只列主要的）：
 
 ```json
 {
   "theme": "minimal",
   "done": { "任务标题": true },
-  "tasks": [{ "title": "…", "proj": "work", "note": "…", "prio": 2, "due": "今天", "done": false }],
+  "tasks": [{ "title": "…", "proj": "work", "prio": 2, "due": "今天", "done": false }],
+  "taskOv": { "task:任务标题": { "note": "备注", "title": "改过的标题" } },
+  "subs": { "task:任务标题": [true, false, false, false] },
   "notes": { "文章标题": "<p>正文 HTML</p>" },
-  "customNotes": [{ "title": "…", "tag": "灵感", "time": "刚刚", "preview": "…" }],
-  "memos": [{ "text": "…", "tag": "灵感", "when": "刚刚" }],
+  "customNotes": [{ "id": "n:…", "title": "…", "tag": "灵感", "time": "刚刚", "preview": "…" }],
+  "memos": [{ "id": "m:…", "text": "…", "tag": "灵感", "when": "刚刚" }],
+  "noteOv": { "文章标题": { "tag": "会议", "archived": false, "title": "" } },
+  "history": { "2026-12-11": 3 },
+  "goals": [{ "id": "value", "title": "…", "cur": 24, "total": 52, "unit": "本", "note": "…" }],
+  "advFilter": { "project": "all", "prio": "all", "undone": false },
   "selectedNote": "…"
 }
 ```
 
-首次运行写入演示数据；之后读同一份。勾选状态按任务标题存（演示数据没有 id），新建任务用标题判重。没有迁移逻辑——改结构时在 `loadState()` 里加版本号。
+首次运行写入演示数据；之后读同一份。勾选状态、备注、子任务都按任务标题的 key 存（演示数据没有 id）；新建任务用标题判重，删除任务会记到 `deleted` 里，撤销时恢复。搜索索引在 build 时从 `design/*.html` 抽出来写进 `client.js`（任务、备忘、速记），运行时再叠加本机修改。
 
 ## 页面与交互
 
 | 位置 | 行为 | 代码 |
 | --- | --- | --- |
-| 侧栏 | 今日/任务/备忘/追踪切换 | `navigate()` |
-| 顶栏 | 主题圆点、快捷记录 | `paintThemeDots()`、`openMemoModal()`；搜索/铃铛是展示位 |
-| 今日 | 勾选焦点、开始专注、速记 | `onChange()`、`startFocus()`、`.cm-send` |
-| 任务 | 筛选 chip、点行看详情、勾选、新建 | `applyTaskFilter()`、`selectTaskRow()`、`openTaskModal()` |
-| 任务详情 | 子任务勾选、标记完成、开始专注 | `toggleSelectedTask()`、`startFocus()` |
-| 备忘 | 列表切换、标签筛选、正文编辑、新建、转为任务 | `applyNoteFilter()`、`selectPaper()`、`saveNewNote()`、`convertNoteToTask()` |
-| 追踪 | 年度统计、长期目标、热力图、回顾 | 演示数据 + 静态 HTML；「调整」是展示位 |
-| 主题 | 五个圆点 | `data-theme-pick` 写 `st.theme` 并重绘 host 的 `data-theme` |
+| 侧栏 | 今日/任务/备忘/追踪切换；项目名筛选任务 | `navigate()`、`.project` 点击 |
+| 顶栏 | 主题圆点、搜索、铃铛、快捷记录 | `paintThemeDots()`、`openSearch()`、通知菜单、`openMemoModal()` |
+| 今日 | 勾选焦点、开始专注、写速记、速记编辑/转备忘 | `onChange()`、`startFocus()`、`openMemoModal()`、`openMemoDetail()` |
+| 任务 | chip 筛选、筛选弹层、排序、舒适/紧凑、点行看详情、新建 | `applyTaskFilter()`、`openFilterModal()`、`openSortMenu()`、`selectTaskRow()`、`openTaskModal()` |
+| 任务详情 | 改标题、备注、子任务、标记完成、删除/撤销、开始专注 | `bindDetailTitle()`、`openTaskNoteEditor()`、`toggleSelectedTask()`、`deleteTask()` |
+| 备忘 | 列表切换、标签/归档筛选、搜索、正文编辑、归档、删除、新建、转为任务 | `applyNoteFilter()`、`selectPaper()`、`archiveCurrentNote()`、`deleteCurrentNote()`、`saveNewNote()`、`convertNoteToTask()` |
+| 追踪 | 年度统计、长期目标编辑、热力图、月度回顾、导出 | `renderTrack()`、`openGoalEditor()`、`exportData()` |
+| 设置 | 导出/导入/恢复示例 | 头像 `.user-more`、`[data-set]` 按钮 |
 
-新建任务/备忘共用一个模态框骨架（`.antou-modal`），`data-add-task` / `data-add-memo` 区分提交。专注计时在页面底部生成 `.antou-focus` pill，`setInterval` 每秒刷新，归零自动消失；**刷新页面不会恢复进行中的计时**（只存勾选和内容）。
+新建任务/备忘/目标共用一个模态框骨架（`.antou-modal`）。专注计时在页面底部生成 `.antou-focus` pill，`setInterval` 每秒刷新，归零自动消失；**刷新页面不会恢复进行中的计时**（只存勾选和内容）。
 
-筛选是纯前端显隐：任务按 `.group-title` 文本（已逾期/今天/明天/本周剩余）切 `.task-group`；备忘按 `.ni-top .tag` 切 `.note-item`，不重渲染页面。
+筛选是纯前端显隐：任务按 `.task-group` 的 key（已逾期/今天/明天/本周剩余）切显隐，再叠加项目、优先级、未完成条件；备忘按 `.ni-top .tag` 和 `noteOv[title].archived` 切 `.note-item`，不重渲染页面。
 
 ## 主题
 
@@ -96,7 +103,7 @@ npm test
 
 ```sh
 npm run build
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.2.0 && git push origin v0.2.0
 ```
 
 市场条目在 awesome-dsh-plugin 仓库的 `data/plugins/ashuai365__dsh-plugin-antou.yml`，安装走 git tag。该仓库要求被收录的仓库创建满 1 天，CI 会自动检查。

@@ -4,19 +4,23 @@ window.__ModuleLoader__.load({
     const React = require('react')
     const h = React.createElement
 
-    const BASE_CSS = "/* 案头 · 个人工作台 — 设计变量\n   五套风格共用一套语义 token：极简白（默认）/ 专业科技 / 奶油 / 粗野主义 / 玻璃质感。\n   页面只引用 token，不写死颜色；切换 <html data-theme=\"...\"> 即整站换肤。 */\n:host {\n  /* 颜色：按角色定义（极简白） */\n  --color-bg: #FAFAF9;\n  --color-surface: #FFFFFF;\n  --color-surface-solid: #FFFFFF;\n  --color-surface-2: #F5F5F3;\n  --color-surface-3: #EDEDEA;\n  --color-text: #18181B;\n  --color-text-2: #3F3F46;\n  --color-muted: #6B6B73;\n  --color-faint: #6B6B73;\n  --color-line: #E4E4E7;\n  --color-line-strong: #D4D4D8;\n  --color-line-subtle: rgb(24 24 27 / 0.07);\n  --color-control: #A8A8B0;\n  --color-primary: #18181B;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: rgb(255 255 255 / 0.6);\n  --color-primary-hover: #000000;\n  --color-primary-soft: #F0F0EE;\n  --color-accent: #2563EB;\n  --color-accent-solid: #2563EB;\n  --color-accent-soft: #EEF3FF;\n  --color-success: #15803D;\n  --color-warning: #B45309;\n  --color-danger: #B42318;\n  --color-danger-solid: #B42318;\n  --color-danger-soft: #FEF1F0;\n  --color-hover: #FBFAF9;\n  --color-active: #FCFBF9;\n  --color-well: #FDFCFB;\n\n  /* 热力图五档 */\n  --heat-0: #F4F4F1;\n  --heat-1: #E7E7E2;\n  --heat-2: #D3D3CD;\n  --heat-3: #A8A8A1;\n  --heat-4: #18181B;\n\n  /* 项目点 */\n  --dot-work: #18181B;\n  --dot-spec: #71717A;\n  --dot-side: #2563EB;\n  --dot-life: #A1A1AA;\n\n  /* 表面：卡片 / 顶栏 / 侧栏（玻璃主题会换成半透明 + 模糊） */\n  --card-bg: var(--color-surface);\n  --card-border-color: var(--color-line);\n  --card-border-width: 1px;\n  --card-blur: none;\n  --topbar-bg: rgb(255 255 255 / 0.88);\n  --topbar-blur: blur(12px);\n  --topbar-border-width: 1px;\n  --sidebar-bg: var(--color-surface);\n  --sidebar-blur: none;\n  --sidebar-border-width: 1px;\n  --bg-layer: none;\n  --btn-border-width: 1px;\n  --btn-border-color: transparent;\n  --btn-shadow: none;\n\n  /* 字体 */\n  --font-sans: \"PingFang SC\", \"HarmonyOS Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif;\n  --font-title: var(--font-sans);\n  --font-display: var(--font-title);\n  --font-mono: \"SF Mono\", ui-monospace, Menlo, Consolas, monospace;\n  --title-weight: 600;\n\n  /* 字号阶梯 */\n  --text-2xs: 12px;\n  --text-xs: 12px;\n  --text-sm: 14px;\n  --text-md: 14px;\n  --text-base: 15px;\n  --text-lg: 16px;\n  --text-xl: 20px;\n  --text-2xl: 24px;\n  --text-3xl: 32px;\n  --text-4xl: 40px;\n\n  /* 间距（4 / 8 的倍数） */\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n\n  /* 圆角：一套 */\n  --radius-xs: 4px;\n  --radius-sm: 6px;\n  --radius-md: 10px;\n  --radius-lg: 14px;\n  --radius-xl: 20px;\n  --radius-full: 999px;\n\n  /* 阴影：极浅，靠细线和留白分层 */\n  --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.06);\n  --shadow-md: 0 2px 4px rgb(24 24 27 / 0.04), 0 8px 24px -8px rgb(24 24 27 / 0.12);\n  --shadow-lg: 0 4px 8px rgb(24 24 27 / 0.05), 0 24px 48px -16px rgb(24 24 27 / 0.18);\n  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);\n\n  /* 动效三档 */\n  --dur-fast: 120ms;\n  --dur: 200ms;\n  --dur-sheet: 320ms;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);\n  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);\n}\n\n/* ===== 专业科技：冷灰蓝、信息密、数字清楚 ===== */\n:host([data-theme=\"tech\"]) {\n  --color-bg: #F5F7FB;\n  --color-surface: #FFFFFF;\n  --color-surface-solid: #FFFFFF;\n  --color-surface-2: #EEF2F8;\n  --color-surface-3: #E2E8F0;\n  --color-text: #0F172A;\n  --color-text-2: #334155;\n  --color-muted: #55657D;\n  --color-faint: #55657D;\n  --color-line: #E2E8F0;\n  --color-line-strong: #CBD5E1;\n  --color-line-subtle: rgb(15 23 42 / 0.06);\n  --color-control: #94A3B8;\n  --color-primary: #2457F5;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: rgb(255 255 255 / 0.9);\n  --color-primary-hover: #1D46D0;\n  --color-primary-soft: #E8EEFE;\n  --color-accent: #2457F5;\n  --color-accent-solid: #2457F5;\n  --color-accent-soft: #E7EDFF;\n  --color-success: #0B7A79;\n  --color-warning: #B45309;\n  --color-danger: #C23B3B;\n  --color-danger-solid: #C23B3B;\n  --color-danger-soft: #FDECEC;\n  --color-hover: #F7F9FD;\n  --color-active: #F2F6FE;\n  --color-well: #F8FAFD;\n\n  --heat-0: #EEF2F8;\n  --heat-1: #DCE5F2;\n  --heat-2: #B9C9E2;\n  --heat-3: #8FA6C8;\n  --heat-4: #2457F5;\n\n  --dot-work: #0F172A;\n  --dot-spec: #55657D;\n  --dot-side: #2457F5;\n  --dot-life: #94A3B8;\n\n  --card-bg: #FFFFFF;\n  --card-border-color: var(--color-line);\n  --topbar-bg: rgb(255 255 255 / 0.92);\n  --sidebar-bg: #FFFFFF;\n\n  --radius-xs: 4px;\n  --radius-sm: 6px;\n  --radius-md: 8px;\n  --radius-lg: 12px;\n  --radius-xl: 16px;\n\n  --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.08);\n  --shadow-md: 0 2px 6px rgb(15 23 42 / 0.06), 0 12px 28px -10px rgb(15 23 42 / 0.16);\n  --shadow-lg: 0 4px 12px rgb(15 23 42 / 0.08), 0 24px 48px -16px rgb(15 23 42 / 0.2);\n}\n\n/* ===== 奶油风：奶白、燕麦、焦糖，大圆角、柔光 ===== */\n:host([data-theme=\"cream\"]) {\n  --color-bg: #FAF5EE;\n  --color-surface: #FFFDF9;\n  --color-surface-solid: #FFFDF9;\n  --color-surface-2: #F5EDE2;\n  --color-surface-3: #EEE3D5;\n  --color-text: #3A2F28;\n  --color-text-2: #574A40;\n  --color-muted: #76675C;\n  --color-faint: #76675C;\n  --color-line: #EEE3D5;\n  --color-line-strong: #E0CDB6;\n  --color-line-subtle: rgb(58 47 40 / 0.07);\n  --color-control: #C9B39A;\n  --color-primary: #8C5E3C;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: rgb(255 255 255 / 0.9);\n  --color-primary-hover: #7A5032;\n  --color-primary-soft: #F3E4D3;\n  --color-accent: #8A5A36;\n  --color-accent-solid: #E7C9A6;\n  --color-accent-soft: #F6E9D8;\n  --color-success: #5F6B3E;\n  --color-warning: #8C5E3C;\n  --color-danger: #A3482A;\n  --color-danger-solid: #A3482A;\n  --color-danger-soft: #FBEBDD;\n  --color-hover: #FBF3E8;\n  --color-active: #F9EFE2;\n  --color-well: #FFFBF4;\n\n  --heat-0: #F3EADF;\n  --heat-1: #E9D8C4;\n  --heat-2: #DABF9F;\n  --heat-3: #C79F74;\n  --heat-4: #8C5E3C;\n\n  --dot-work: #3A2F28;\n  --dot-spec: #8C6F55;\n  --dot-side: #8C5E3C;\n  --dot-life: #C9A87C;\n\n  --card-bg: #FFFDF9;\n  --card-border-color: var(--color-line);\n  --topbar-bg: rgb(255 253 249 / 0.9);\n  --sidebar-bg: #FFFDF9;\n\n  --radius-xs: 999px;\n  --radius-sm: 14px;\n  --radius-md: 22px;\n  --radius-lg: 26px;\n  --radius-xl: 32px;\n\n  --shadow-sm: 0 2px 6px rgb(140 94 60 / 0.08);\n  --shadow-md: 0 10px 30px rgb(140 94 60 / 0.1);\n  --shadow-lg: 0 18px 44px rgb(140 94 60 / 0.14);\n\n  --title-weight: 700;\n  --font-title: \"SF Pro Rounded\", \"PingFang SC\", \"HarmonyOS Sans SC\", system-ui, sans-serif;\n}\n\n/* ===== 粗野主义：亮黄底、黑粗框、硬阴影、等宽字 ===== */\n:host([data-theme=\"brutal\"]) {\n  --color-bg: #FFEF5C;\n  --color-surface: #FFFFFF;\n  --color-surface-solid: #FFFFFF;\n  --color-surface-2: #FFF7C9;\n  --color-surface-3: #FFE94A;\n  --color-text: #000000;\n  --color-text-2: #3B3B3B;\n  --color-muted: #3B3B3B;\n  --color-faint: #3B3B3B;\n  --color-line: #000000;\n  --color-line-strong: #000000;\n  --color-line-subtle: rgb(0 0 0 / 0.1);\n  --color-control: #000000;\n  --color-primary: #000000;\n  --color-primary-ink: #FFEF5C;\n  --color-primary-ink-soft: #C9BC4A;\n  --color-primary-hover: #1A1A1A;\n  --color-primary-soft: #FFFFFF;\n  --color-accent: #1F3FD1;\n  --color-accent-solid: #FF5C39;\n  --color-accent-soft: #FFE94A;\n  --color-success: #000000;\n  --color-warning: #000000;\n  --color-danger: #000000;\n  --color-danger-solid: #FF5C39;\n  --color-danger-soft: #FF5C39;\n  --color-hover: #FFF7C9;\n  --color-active: #FFE94A;\n  --color-well: #FFFFFF;\n\n  --heat-0: #FFF7C9;\n  --heat-1: #FFE94A;\n  --heat-2: #FF9A2E;\n  --heat-3: #FF5C39;\n  --heat-4: #000000;\n\n  --dot-work: #000000;\n  --dot-spec: #3B3B3B;\n  --dot-side: #FF5C39;\n  --dot-life: #1F3FD1;\n\n  --card-bg: #FFFFFF;\n  --card-border-color: #000000;\n  --card-border-width: 3px;\n  --topbar-bg: #FFFFFF;\n  --topbar-blur: none;\n  --topbar-border-width: 3px;\n  --sidebar-bg: #FFEF5C;\n  --sidebar-border-width: 3px;\n  --btn-border-width: 3px;\n  --btn-border-color: #000000;\n  --btn-shadow: 4px 4px 0 #000000;\n\n  --radius-xs: 0px;\n  --radius-sm: 0px;\n  --radius-md: 0px;\n  --radius-lg: 0px;\n  --radius-xl: 0px;\n  --radius-full: 0px;\n\n  --shadow-sm: 5px 5px 0 #000000;\n  --shadow-md: 6px 6px 0 #000000;\n  --shadow-lg: 8px 8px 0 #000000;\n\n  --title-weight: 800;\n  --font-title: \"JetBrains Mono\", \"SF Mono\", Menlo, Consolas, monospace;\n}\n\n/* ===== 玻璃质感：柔光底、浮层毛玻璃 ===== */\n:host([data-theme=\"glass\"]) {\n  --color-bg: #EAF0F6;\n  --color-surface: rgb(255 255 255 / 0.65);\n  --color-surface-solid: #F7F9FC;\n  --color-surface-2: rgb(255 255 255 / 0.45);\n  --color-surface-3: rgb(213 222 232 / 0.7);\n  --color-text: #10151C;\n  --color-text-2: #39434F;\n  --color-muted: #4F5B69;\n  --color-faint: #4F5B69;\n  --color-line: #D5DEE8;\n  --color-line-strong: #C3CFDD;\n  --color-line-subtle: rgb(16 21 28 / 0.08);\n  --color-control: #9AA8B8;\n  --color-primary: #CC4520;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: #FFFFFF;\n  --color-primary-hover: #B23B1B;\n  --color-primary-soft: rgb(204 69 32 / 0.1);\n  --color-accent: #2B6CB0;\n  --color-accent-solid: #2B6CB0;\n  --color-accent-soft: rgb(43 108 176 / 0.12);\n  --color-success: #1F7A5C;\n  --color-warning: #9A4A2A;\n  --color-danger: #B03A1E;\n  --color-danger-solid: #B03A1E;\n  --color-danger-soft: rgb(176 58 30 / 0.1);\n  --color-hover: rgb(16 21 28 / 0.04);\n  --color-active: rgb(204 69 32 / 0.07);\n  --color-well: rgb(255 255 255 / 0.45);\n\n  --heat-0: rgb(43 108 176 / 0.1);\n  --heat-1: rgb(43 108 176 / 0.22);\n  --heat-2: rgb(43 108 176 / 0.4);\n  --heat-3: rgb(43 108 176 / 0.62);\n  --heat-4: #2B6CB0;\n\n  --dot-work: #10151C;\n  --dot-spec: #4F5B69;\n  --dot-side: #2B6CB0;\n  --dot-life: #CC4520;\n\n  --card-bg: rgb(255 255 255 / 0.42);\n  --card-border-color: rgb(255 255 255 / 0.7);\n  --card-blur: blur(24px);\n  --topbar-bg: rgb(255 255 255 / 0.46);\n  --topbar-blur: blur(22px);\n  --sidebar-bg: rgb(255 255 255 / 0.42);\n  --sidebar-blur: blur(22px);\n  --bg-layer:\n    radial-gradient(900px 620px at 10% 2%, rgb(255 202 170 / 0.95) 0, rgb(255 202 170 / 0) 62%),\n    radial-gradient(1000px 700px at 94% 12%, rgb(168 208 255 / 0.9) 0, rgb(168 208 255 / 0) 62%),\n    radial-gradient(820px 620px at 72% 102%, rgb(214 232 255 / 0.75) 0, rgb(214 232 255 / 0) 60%);\n\n  --radius-xs: 6px;\n  --radius-sm: 8px;\n  --radius-md: 18px;\n  --radius-lg: 22px;\n  --radius-xl: 28px;\n\n  --shadow-sm: 0 10px 30px rgb(16 21 28 / 0.1);\n  --shadow-md: 0 16px 40px rgb(16 21 28 / 0.14);\n  --shadow-lg: 0 24px 60px rgb(16 21 28 / 0.18);\n}\n\n/* 结构性差异：token 覆盖不到的地方 */\n:host([data-theme=\"brutal\"]) .btn {\n  border-width: 3px;\n  border-color: #000000;\n}\n\n:host([data-theme=\"brutal\"]) .btn:active {\n  transform: translate(2px, 2px);\n  box-shadow: 2px 2px 0 #000000;\n}\n\n:host([data-theme=\"brutal\"]) .prio-1 {\n  text-decoration: underline;\n  text-decoration-thickness: 2px;\n  text-underline-offset: 3px;\n}\n\n:host([data-theme=\"cream\"]) .btn {\n  border-radius: 999px;\n}\n\n:host([data-theme=\"glass\"]) .card {\n  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 10px 30px rgb(16 21 28 / 0.1);\n}\n\n:host([data-theme=\"glass\"]) .ed {\n  background: var(--color-surface-solid);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :host {\n    --dur-fast: 0ms;\n    --dur: 0ms;\n    --dur-sheet: 0ms;\n  }\n}\n\n/* 案头 · 共用布局、按钮、卡片与文字层级 */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:host {\n  height: 100%;\n}\n\n:host {\n  margin: 0;\n  min-height: 100%;\n  background-color: var(--color-bg);\n  background-image: var(--bg-layer);\n  background-attachment: fixed;\n  color: var(--color-text);\n  font-family: var(--font-sans);\n  font-size: var(--text-md);\n  font-variant-numeric: tabular-nums;\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n  text-rendering: optimizeLegibility;\n}\n\nh1,\nh2,\nh3,\nh4,\np {\n  margin: 0;\n}\n\nul,\nol {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\na {\n  color: inherit;\n  text-decoration: none;\n}\n\nbutton {\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n\n::selection {\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n\n:focus-visible {\n  outline: 2px solid var(--color-accent);\n  outline-offset: 2px;\n  border-radius: 4px;\n}\n\n/* 图标：一套线性图标 */\n.i {\n  width: 18px;\n  height: 18px;\n  flex: 0 0 auto;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.75;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.i-12 {\n  width: 12px;\n  height: 12px;\n}\n\n.i-14 {\n  width: 14px;\n  height: 14px;\n}\n\n.i-16 {\n  width: 16px;\n  height: 16px;\n}\n\n.i-20 {\n  width: 20px;\n  height: 20px;\n}\n\n/* 文字小工具 */\n.num {\n  font-variant-numeric: tabular-nums;\n}\n\n.mono {\n  font-family: var(--font-mono);\n  font-variant-numeric: tabular-nums;\n}\n\n.muted {\n  color: var(--color-muted);\n}\n\n.link {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  min-height: 24px;\n  color: var(--color-accent);\n  font-weight: 500;\n}\n\n.link:hover {\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.eyebrow {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  letter-spacing: 0.05em;\n}\n\n.eyebrow::before {\n  content: \"\";\n  width: 5px;\n  height: 5px;\n  border-radius: 1px;\n  background: var(--color-text);\n}\n\n/* 勾选框：整块 24×24 都可点，真正的 input 铺满 */\n.check {\n  position: relative;\n  display: inline-flex;\n  flex: 0 0 auto;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  height: 24px;\n  margin-top: 1px;\n  cursor: pointer;\n}\n\n.check input {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n\n.check .box {\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  border: 1.5px solid var(--color-control);\n  border-radius: var(--radius-sm);\n  background: var(--color-surface);\n  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);\n}\n\n.check .box svg {\n  color: var(--color-primary-ink);\n  opacity: 0;\n  transition: opacity var(--dur-fast) var(--ease);\n}\n\n.check:hover .box {\n  border-color: var(--color-text-2);\n}\n\n.check input:checked + .box {\n  border-color: var(--color-primary);\n  background: var(--color-primary);\n}\n\n.check input:checked + .box svg {\n  opacity: 1;\n}\n\n.check-sm .box {\n  width: 20px;\n  height: 20px;\n  border-width: 1.4px;\n  border-radius: 5px;\n}\n\n/* 外框 */\n.shell {\n  display: grid;\n  grid-template-columns: 236px minmax(0, 1fr);\n  min-height: 100vh;\n}\n\n.main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n\n.page {\n  flex: 1;\n  width: 100%;\n  max-width: 1204px;\n  margin: 0 auto;\n  padding: 30px 40px 56px;\n}\n\n/* 页头 */\n.page-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 32px;\n  margin-bottom: 24px;\n}\n\n.page-title {\n  margin-top: 10px;\n  font-family: var(--font-display);\n  font-size: var(--text-3xl);\n  font-weight: var(--title-weight);\n  line-height: 1.18;\n  letter-spacing: -0.02em;\n  text-wrap: balance;\n}\n\n.page-sub {\n  max-width: 54ch;\n  margin-top: 8px;\n  color: var(--color-muted);\n  font-size: var(--text-md);\n  line-height: 1.65;\n}\n\n.page-foot {\n  margin-top: 20px;\n  padding-left: 2px;\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n}\n\n.head-actions {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 8px;\n  padding-bottom: 2px;\n}\n\n/* 按钮 */\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 34px;\n  padding: 0 13px;\n  border: var(--btn-border-width) solid var(--btn-border-color);\n  border-radius: var(--radius-sm);\n  box-shadow: var(--btn-shadow);\n  font-size: var(--text-sm);\n  font-weight: 500;\n  letter-spacing: 0.01em;\n  white-space: nowrap;\n  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),\n    color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);\n}\n\n.btn:active {\n  transform: scale(0.98);\n}\n\n.btn-dark {\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n\n.btn-dark:hover {\n  background: var(--color-primary-hover);\n}\n\n.btn-line {\n  border-color: var(--color-line-strong);\n  background: var(--color-surface);\n  color: var(--color-text);\n}\n\n.btn-line:hover {\n  background: var(--color-surface-2);\n}\n\n.btn-ghost {\n  color: var(--color-muted);\n}\n\n.btn-ghost:hover {\n  background: var(--color-surface-2);\n  color: var(--color-text);\n}\n\n.btn-sm {\n  height: 28px;\n  padding: 0 9px;\n  gap: 5px;\n  font-size: var(--text-xs);\n}\n\n.btn-block {\n  width: 100%;\n}\n\n.icon-btn {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  border-radius: var(--radius-sm);\n  color: var(--color-muted);\n  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);\n}\n\n.icon-btn:hover {\n  background: var(--color-surface-2);\n  color: var(--color-text);\n}\n\n.icon-btn:active {\n  transform: scale(0.94);\n}\n\n/* 卡片 */\n.card {\n  border: var(--card-border-width) solid var(--card-border-color);\n  border-radius: var(--radius-md);\n  background: var(--card-bg);\n  box-shadow: var(--shadow-sm);\n  backdrop-filter: var(--card-blur);\n  -webkit-backdrop-filter: var(--card-blur);\n}\n\n.card-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 16px 20px;\n  border-bottom: 1px solid var(--color-line);\n}\n\n.card-title {\n  font-size: var(--text-md);\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.head-with-note {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n}\n\n.count-pill {\n  display: inline-flex;\n  align-items: center;\n  height: 20px;\n  padding: 0 8px;\n  border-radius: var(--radius-full);\n  background: var(--color-surface-2);\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n/* 标签 */\n.tag {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 20px;\n  padding: 0 7px;\n  border-radius: var(--radius-xs);\n  background: var(--color-surface-2);\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.tag-ink {\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n\n.tag-line {\n  border: 1px solid var(--color-line-strong);\n  background: transparent;\n}\n\n.tag-soft {\n  background: var(--color-surface-2);\n  color: var(--color-text-2);\n}\n\n.tag-danger {\n  background: var(--color-danger-soft);\n  color: var(--color-danger);\n}\n\n.tag-accent {\n  background: var(--color-accent-soft);\n  color: var(--color-accent);\n}\n\n/* 项目点 */\n.proj {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  white-space: nowrap;\n}\n\n.proj-dot {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 auto;\n  border-radius: 2px;\n  background: var(--color-text);\n}\n\n.proj-dot[data-proj=\"work\"] {\n  background: var(--dot-work);\n}\n\n.proj-dot[data-proj=\"spec\"] {\n  background: var(--dot-spec);\n}\n\n.proj-dot[data-proj=\"side\"] {\n  background: var(--dot-side);\n}\n\n.proj-dot[data-proj=\"life\"] {\n  background: var(--dot-life);\n}\n\n/* 进度条 */\n.bar {\n  height: 3px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: var(--color-surface-3);\n}\n\n.bar > i {\n  display: block;\n  height: 100%;\n  border-radius: 2px;\n  background: var(--color-primary);\n}\n\n.sep-dot {\n  display: inline-block;\n  width: 3px;\n  height: 3px;\n  flex: 0 0 auto;\n  border-radius: 50%;\n  background: var(--color-line-strong);\n}\n\n/* 自适应 */\n@media (max-width: 1180px) {\n  .page {\n    padding: 24px 28px 48px;\n  }\n\n  .page-title {\n    font-size: 28px;\n  }\n}\n\n@media (max-width: 900px) {\n  .shell {\n    grid-template-columns: 1fr;\n  }\n\n  .page {\n    max-width: 100%;\n    padding: 20px 16px 40px;\n  }\n\n  .page-head {\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 16px;\n  }\n\n  .page-title {\n    font-size: 26px;\n  }\n\n  .page-sub {\n    font-size: var(--text-sm);\n  }\n}\n\n\n  .sidebar {\n    position: sticky;\n    top: 0;\n    display: flex;\n    flex-direction: column;\n    height: 100vh;\n    /* 顶部 48px 留给桌面窗口的红绿灯按钮，避免品牌被盖住 */\n    padding: 48px 14px 14px;\n    overflow-y: auto;\n    border-right: var(--sidebar-border-width) solid var(--color-line);\n    background: var(--sidebar-bg);\n    backdrop-filter: var(--sidebar-blur);\n    -webkit-backdrop-filter: var(--sidebar-blur);\n  }\n\n  .sidebar .brand {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 0 8px 24px;\n  }\n\n  .sidebar .brand-mark {\n    display: grid;\n    place-items: center;\n    width: 30px;\n    height: 30px;\n    border-radius: var(--radius-sm);\n    background: var(--color-primary);\n    color: var(--color-primary-ink);\n    font-size: var(--text-md);\n    font-weight: 600;\n    line-height: 1;\n  }\n\n  .sidebar .brand-text {\n    display: flex;\n    flex-direction: column;\n    line-height: 1.25;\n  }\n\n  .sidebar .brand-text strong {\n    font-size: var(--text-lg);\n    font-weight: 600;\n    letter-spacing: 0.02em;\n  }\n\n  .sidebar .brand-text span {\n    margin-top: 2px;\n    color: var(--color-muted);\n    font-size: var(--text-xs);\n  }\n\n  .sidebar .side-label {\n    padding: 0 8px;\n    margin: 14px 0 6px;\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    letter-spacing: 0.1em;\n  }\n\n  .sidebar .nav {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n  }\n\n  .sidebar .nav-item {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    height: 36px;\n    padding: 0 8px;\n    border-radius: var(--radius-sm);\n    color: var(--color-text-2);\n    font-size: var(--text-md);\n    transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);\n  }\n\n  .sidebar .nav-item:hover {\n    background: var(--color-surface-2);\n  }\n\n  .sidebar .nav-icon {\n    color: var(--color-muted);\n  }\n\n  .sidebar .nav-count {\n    margin-left: auto;\n    color: var(--color-muted);\n    font-size: var(--text-xs);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .sidebar[data-status=\"today\"] .nav-today,\n  .sidebar[data-status=\"tasks\"] .nav-tasks,\n  .sidebar[data-status=\"notes\"] .nav-notes,\n  .sidebar[data-status=\"track\"] .nav-track {\n    background: var(--color-primary-soft);\n    color: var(--color-text);\n    font-weight: 600;\n  }\n\n  .sidebar[data-status=\"today\"] .nav-today .nav-icon,\n  .sidebar[data-status=\"tasks\"] .nav-tasks .nav-icon,\n  .sidebar[data-status=\"notes\"] .nav-notes .nav-icon,\n  .sidebar[data-status=\"track\"] .nav-track .nav-icon {\n    color: var(--color-text);\n  }\n\n  .sidebar[data-status=\"today\"] .nav-today .nav-count,\n  .sidebar[data-status=\"tasks\"] .nav-tasks .nav-count,\n  .sidebar[data-status=\"notes\"] .nav-notes .nav-count,\n  .sidebar[data-status=\"track\"] .nav-track .nav-count {\n    color: var(--color-text-2);\n  }\n\n  .sidebar .projects {\n    display: flex;\n    flex-direction: column;\n    gap: 1px;\n  }\n\n  .sidebar .project {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    height: 32px;\n    padding: 0 8px;\n    border-radius: var(--radius-sm);\n    color: var(--color-text-2);\n    font-size: var(--text-sm);\n    transition: background var(--dur-fast) var(--ease);\n  }\n\n  .sidebar .project:hover {\n    background: var(--color-surface-2);\n  }\n\n  .sidebar .project-count {\n    margin-left: auto;\n    color: var(--color-muted);\n    font-size: var(--text-xs);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .sidebar .side-foot {\n    margin-top: auto;\n    padding-top: 24px;\n  }\n\n  .sidebar .week-box {\n    padding: 12px;\n    border: var(--card-border-width) solid var(--color-line);\n    border-radius: var(--radius-md);\n    background: var(--card-bg);\n  }\n\n  .sidebar .wb-head {\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 8px;\n  }\n\n  .sidebar .wb-title {\n    font-size: var(--text-xs);\n    font-weight: 600;\n  }\n\n  .sidebar .wb-range {\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .sidebar .wb-days {\n    display: flex;\n    gap: 3px;\n    margin-top: 8px;\n  }\n\n  .sidebar .wb-day {\n    display: grid;\n    flex: 1;\n    place-items: center;\n    height: 26px;\n    border-radius: var(--radius-xs);\n    background: var(--color-surface-2);\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    font-style: normal;\n  }\n\n  .sidebar .wb-day i {\n    font-style: normal;\n  }\n\n  .sidebar .wb-day.is-done {\n    background: var(--color-surface-3);\n    color: var(--color-text-2);\n  }\n\n  .sidebar .wb-day.is-today {\n    background: var(--color-primary);\n    color: var(--color-primary-ink);\n  }\n\n  .sidebar .wb-note {\n    margin-top: 8px;\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    line-height: 1.5;\n  }\n\n  .sidebar .user {\n    display: flex;\n    align-items: center;\n    gap: 9px;\n    padding: 14px 4px 2px;\n  }\n\n  .sidebar .avatar {\n    display: grid;\n    place-items: center;\n    width: 28px;\n    height: 28px;\n    flex: 0 0 auto;\n    border-radius: 50%;\n    background: var(--color-primary);\n    color: var(--color-primary-ink);\n    font-size: var(--text-xs);\n  }\n\n  .sidebar .user-text {\n    display: flex;\n    flex-direction: column;\n    min-width: 0;\n    line-height: 1.3;\n  }\n\n  .sidebar .user-text strong {\n    font-size: var(--text-sm);\n    font-weight: 500;\n  }\n\n  .sidebar .user-text span {\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n  }\n\n  .sidebar .user-more {\n    width: 28px;\n    height: 28px;\n    margin-left: auto;\n  }\n\n  @media (max-width: 900px) {\n    .sidebar {\n      display: none;\n    }\n  }\n\n\n  .topbar {\n    position: sticky;\n    top: 0;\n    z-index: 20;\n    display: flex;\n    align-items: center;\n    gap: 24px;\n    height: 60px;\n    padding: 0 40px;\n    border-bottom: var(--topbar-border-width) solid var(--color-line);\n    background: var(--topbar-bg);\n    backdrop-filter: var(--topbar-blur);\n    -webkit-backdrop-filter: var(--topbar-blur);\n  }\n\n  .topbar .crumb {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    min-width: 0;\n    font-size: var(--text-sm);\n    white-space: nowrap;\n  }\n\n  .topbar .crumb-root {\n    color: var(--color-muted);\n  }\n\n  .topbar .slash {\n    width: 1px;\n    height: 12px;\n    background: var(--color-line-strong);\n  }\n\n  .topbar .crumb-current {\n    overflow: hidden;\n    color: var(--color-text);\n    font-weight: 500;\n    text-overflow: ellipsis;\n  }\n\n  .topbar .topbar-right {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin-left: auto;\n  }\n\n  /* 一键切换风格 */\n  .topbar .theme-switch {\n    display: flex;\n    align-items: center;\n    gap: 2px;\n    margin-right: 6px;\n  }\n\n  .topbar .ts-label {\n    margin-right: 4px;\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n  }\n\n  .topbar .theme-dot {\n    display: grid;\n    place-items: center;\n    width: 24px;\n    height: 24px;\n    border-radius: 50%;\n  }\n\n  .topbar .theme-dot i {\n    width: 14px;\n    height: 14px;\n    border-radius: 50%;\n    background: linear-gradient(135deg, var(--sw-a) 0 50%, var(--sw-b) 50% 100%);\n    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);\n    transition: transform var(--dur-fast) var(--ease);\n  }\n\n  .topbar .theme-dot:hover i {\n    transform: scale(1.15);\n  }\n\n  .topbar .theme-dot.is-active {\n    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px var(--color-text);\n  }\n\n  .topbar .search {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    width: 220px;\n    height: 32px;\n    padding: 0 8px 0 10px;\n    border: 1px solid var(--color-line);\n    border-radius: var(--radius-sm);\n    background: var(--color-surface);\n    color: var(--color-muted);\n    font-size: var(--text-sm);\n    text-align: left;\n    transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);\n  }\n\n  .topbar .search:hover {\n    border-color: var(--color-line-strong);\n    background: var(--color-surface-2);\n  }\n\n  .topbar .search-text {\n    flex: 1;\n  }\n\n  .topbar .search kbd {\n    display: inline-flex;\n    align-items: center;\n    height: 18px;\n    padding: 0 4px;\n    border: 1px solid var(--color-line);\n    border-radius: var(--radius-xs);\n    background: var(--color-surface-2);\n    color: var(--color-muted);\n    font-family: var(--font-sans);\n    font-size: var(--text-2xs);\n    letter-spacing: 0;\n  }\n\n  .topbar .bell .badge-dot {\n    position: absolute;\n    top: 8px;\n    right: 9px;\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n    background: var(--color-accent-solid);\n    box-shadow: 0 0 0 2px var(--color-surface);\n  }\n\n  .topbar .mobile-nav {\n    display: none;\n  }\n\n  @media (max-width: 1100px) {\n    .topbar .theme-switch {\n      display: none;\n    }\n  }\n\n  @media (max-width: 900px) {\n    .topbar {\n      flex-wrap: wrap;\n      height: auto;\n      padding: 10px 16px 0;\n    }\n\n    .topbar .search {\n      width: 150px;\n    }\n\n    .topbar .search-text {\n      display: none;\n    }\n\n    .topbar .mobile-nav {\n      display: flex;\n      width: 100%;\n      gap: 20px;\n      margin-top: 6px;\n      overflow-x: auto;\n    }\n\n    .topbar .mobile-nav a {\n      display: flex;\n      align-items: center;\n      gap: 5px;\n      height: 38px;\n      border-bottom: 2px solid transparent;\n      color: var(--color-muted);\n      font-size: var(--text-sm);\n      white-space: nowrap;\n    }\n\n    .topbar .mobile-nav a span {\n      font-size: var(--text-2xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    .topbar[data-status=\"today\"] .m-today,\n    .topbar[data-status=\"tasks\"] .m-tasks,\n    .topbar[data-status=\"notes\"] .m-notes,\n    .topbar[data-status=\"track\"] .m-track {\n      border-bottom-color: var(--color-primary);\n      color: var(--color-text);\n      font-weight: 500;\n    }\n  }\n\n\n:host {\n  display: block;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n}\n.antou-root {\n  height: 100%;\n  min-height: 0;\n}\n.antou-host {\n  height: 100%;\n}\n.shell {\n  height: 100%;\n  min-height: 0;\n}\n.sidebar {\n  height: 100%;\n  min-height: 0;\n}\n.main {\n  height: 100%;\n  overflow-y: auto;\n  overflow-x: hidden;\n}\n.ed-body {\n  min-height: 160px;\n  outline: none;\n}\n.ed-body:focus {\n  outline: none;\n}\n[contenteditable=\"true\"] {\n  outline: none;\n}\n.antou-editable:empty::before {\n  content: attr(data-placeholder);\n  color: var(--color-faint);\n}\n.antou-modal {\n  position: fixed;\n  inset: 0;\n  z-index: 90;\n  display: grid;\n  place-items: center;\n  padding: 24px;\n  background: rgb(0 0 0 / 0.34);\n  backdrop-filter: blur(2px);\n}\n.antou-sheet {\n  width: min(420px, 100%);\n  display: grid;\n  gap: 14px;\n  padding: 22px;\n  border: 1px solid var(--color-line);\n  border-radius: var(--radius-lg);\n  background: var(--color-surface-solid);\n  box-shadow: var(--shadow-lg);\n  color: var(--color-text);\n}\n.antou-sheet h3 {\n  margin: 0;\n  font-family: var(--font-sans);\n  font-size: var(--text-lg);\n  font-weight: 600;\n}\n.antou-sheet label {\n  display: grid;\n  gap: 6px;\n  color: var(--color-muted);\n  font-size: var(--text-sm);\n}\n.antou-sheet input,\n.antou-sheet select,\n.antou-sheet textarea {\n  width: 100%;\n  padding: 10px 12px;\n  border: 1px solid var(--color-line-strong);\n  border-radius: var(--radius-sm);\n  background: var(--color-surface);\n  color: var(--color-text);\n  font: inherit;\n  font-size: var(--text-sm);\n}\n.antou-sheet textarea {\n  resize: vertical;\n}\n.antou-sheet input:focus,\n.antou-sheet select:focus,\n.antou-sheet textarea:focus {\n  border-color: var(--color-text);\n  outline: none;\n}\n.am-foot {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 4px;\n}\n.antou-btn {\n  min-height: 36px;\n  padding: 0 16px;\n  border: 1px solid var(--color-line-strong);\n  border-radius: var(--radius-sm);\n  background: var(--color-surface);\n  color: var(--color-text);\n  font: inherit;\n  font-size: var(--text-sm);\n  cursor: pointer;\n}\n.antou-btn:hover {\n  border-color: var(--color-text);\n}\n.antou-btn-dark {\n  border-color: var(--color-primary);\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n.antou-toast {\n  position: fixed;\n  left: 50%;\n  bottom: 28px;\n  z-index: 95;\n  transform: translate(-50%, 10px);\n  padding: 10px 16px;\n  border-radius: var(--radius-full);\n  background: var(--color-text);\n  color: var(--color-bg);\n  font-size: var(--text-sm);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 160ms ease, transform 160ms ease;\n}\n.antou-toast.is-on {\n  opacity: 1;\n  transform: translate(-50%, 0);\n}\n.antou-focus {\n  position: fixed;\n  right: 24px;\n  bottom: 24px;\n  z-index: 92;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 14px;\n  border: 1px solid var(--color-line);\n  border-radius: var(--radius-full);\n  background: var(--color-surface-solid);\n  box-shadow: var(--shadow-md);\n  font-size: var(--text-sm);\n}\n.antou-focus button {\n  border: 0;\n  background: none;\n  color: var(--color-muted);\n  font: inherit;\n  font-size: var(--text-xs);\n  cursor: pointer;\n}\n"
+    const BASE_CSS = "/* 案头 · 个人工作台 — 设计变量\n   五套风格共用一套语义 token：极简白（默认）/ 专业科技 / 奶油 / 粗野主义 / 玻璃质感。\n   页面只引用 token，不写死颜色；切换 <html data-theme=\"...\"> 即整站换肤。 */\n:host {\n  /* 颜色：按角色定义（极简白） */\n  --color-bg: #FAFAF9;\n  --color-surface: #FFFFFF;\n  --color-surface-solid: #FFFFFF;\n  --color-surface-2: #F5F5F3;\n  --color-surface-3: #EDEDEA;\n  --color-text: #18181B;\n  --color-text-2: #3F3F46;\n  --color-muted: #6B6B73;\n  --color-faint: #6B6B73;\n  --color-line: #E4E4E7;\n  --color-line-strong: #D4D4D8;\n  --color-line-subtle: rgb(24 24 27 / 0.07);\n  --color-control: #A8A8B0;\n  --color-primary: #18181B;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: rgb(255 255 255 / 0.6);\n  --color-primary-hover: #000000;\n  --color-primary-soft: #F0F0EE;\n  --color-accent: #2563EB;\n  --color-accent-solid: #2563EB;\n  --color-accent-soft: #EEF3FF;\n  --color-success: #15803D;\n  --color-warning: #B45309;\n  --color-danger: #B42318;\n  --color-danger-solid: #B42318;\n  --color-danger-soft: #FEF1F0;\n  --color-hover: #FBFAF9;\n  --color-active: #FCFBF9;\n  --color-well: #FDFCFB;\n\n  /* 热力图五档 */\n  --heat-0: #F4F4F1;\n  --heat-1: #E7E7E2;\n  --heat-2: #D3D3CD;\n  --heat-3: #A8A8A1;\n  --heat-4: #18181B;\n\n  /* 项目点 */\n  --dot-work: #18181B;\n  --dot-spec: #71717A;\n  --dot-side: #2563EB;\n  --dot-life: #A1A1AA;\n\n  /* 表面：卡片 / 顶栏 / 侧栏（玻璃主题会换成半透明 + 模糊） */\n  --card-bg: var(--color-surface);\n  --card-border-color: var(--color-line);\n  --card-border-width: 1px;\n  --card-blur: none;\n  --topbar-bg: rgb(255 255 255 / 0.88);\n  --topbar-blur: blur(12px);\n  --topbar-border-width: 1px;\n  --sidebar-bg: var(--color-surface);\n  --sidebar-blur: none;\n  --sidebar-border-width: 1px;\n  --bg-layer: none;\n  --btn-border-width: 1px;\n  --btn-border-color: transparent;\n  --btn-shadow: none;\n\n  /* 字体 */\n  --font-sans: \"PingFang SC\", \"HarmonyOS Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif;\n  --font-title: var(--font-sans);\n  --font-display: var(--font-title);\n  --font-mono: \"SF Mono\", ui-monospace, Menlo, Consolas, monospace;\n  --title-weight: 600;\n\n  /* 字号阶梯 */\n  --text-2xs: 12px;\n  --text-xs: 12px;\n  --text-sm: 14px;\n  --text-md: 14px;\n  --text-base: 15px;\n  --text-lg: 16px;\n  --text-xl: 20px;\n  --text-2xl: 24px;\n  --text-3xl: 32px;\n  --text-4xl: 40px;\n\n  /* 间距（4 / 8 的倍数） */\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n\n  /* 圆角：一套 */\n  --radius-xs: 4px;\n  --radius-sm: 6px;\n  --radius-md: 10px;\n  --radius-lg: 14px;\n  --radius-xl: 20px;\n  --radius-full: 999px;\n\n  /* 阴影：极浅，靠细线和留白分层 */\n  --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.06);\n  --shadow-md: 0 2px 4px rgb(24 24 27 / 0.04), 0 8px 24px -8px rgb(24 24 27 / 0.12);\n  --shadow-lg: 0 4px 8px rgb(24 24 27 / 0.05), 0 24px 48px -16px rgb(24 24 27 / 0.18);\n  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);\n\n  /* 动效三档 */\n  --dur-fast: 120ms;\n  --dur: 200ms;\n  --dur-sheet: 320ms;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);\n  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);\n}\n\n/* ===== 专业科技：冷灰蓝、信息密、数字清楚 ===== */\n:host([data-theme=\"tech\"]) {\n  --color-bg: #F5F7FB;\n  --color-surface: #FFFFFF;\n  --color-surface-solid: #FFFFFF;\n  --color-surface-2: #EEF2F8;\n  --color-surface-3: #E2E8F0;\n  --color-text: #0F172A;\n  --color-text-2: #334155;\n  --color-muted: #55657D;\n  --color-faint: #55657D;\n  --color-line: #E2E8F0;\n  --color-line-strong: #CBD5E1;\n  --color-line-subtle: rgb(15 23 42 / 0.06);\n  --color-control: #94A3B8;\n  --color-primary: #2457F5;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: rgb(255 255 255 / 0.9);\n  --color-primary-hover: #1D46D0;\n  --color-primary-soft: #E8EEFE;\n  --color-accent: #2457F5;\n  --color-accent-solid: #2457F5;\n  --color-accent-soft: #E7EDFF;\n  --color-success: #0B7A79;\n  --color-warning: #B45309;\n  --color-danger: #C23B3B;\n  --color-danger-solid: #C23B3B;\n  --color-danger-soft: #FDECEC;\n  --color-hover: #F7F9FD;\n  --color-active: #F2F6FE;\n  --color-well: #F8FAFD;\n\n  --heat-0: #EEF2F8;\n  --heat-1: #DCE5F2;\n  --heat-2: #B9C9E2;\n  --heat-3: #8FA6C8;\n  --heat-4: #2457F5;\n\n  --dot-work: #0F172A;\n  --dot-spec: #55657D;\n  --dot-side: #2457F5;\n  --dot-life: #94A3B8;\n\n  --card-bg: #FFFFFF;\n  --card-border-color: var(--color-line);\n  --topbar-bg: rgb(255 255 255 / 0.92);\n  --sidebar-bg: #FFFFFF;\n\n  --radius-xs: 4px;\n  --radius-sm: 6px;\n  --radius-md: 8px;\n  --radius-lg: 12px;\n  --radius-xl: 16px;\n\n  --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.08);\n  --shadow-md: 0 2px 6px rgb(15 23 42 / 0.06), 0 12px 28px -10px rgb(15 23 42 / 0.16);\n  --shadow-lg: 0 4px 12px rgb(15 23 42 / 0.08), 0 24px 48px -16px rgb(15 23 42 / 0.2);\n}\n\n/* ===== 奶油风：奶白、燕麦、焦糖，大圆角、柔光 ===== */\n:host([data-theme=\"cream\"]) {\n  --color-bg: #FAF5EE;\n  --color-surface: #FFFDF9;\n  --color-surface-solid: #FFFDF9;\n  --color-surface-2: #F5EDE2;\n  --color-surface-3: #EEE3D5;\n  --color-text: #3A2F28;\n  --color-text-2: #574A40;\n  --color-muted: #76675C;\n  --color-faint: #76675C;\n  --color-line: #EEE3D5;\n  --color-line-strong: #E0CDB6;\n  --color-line-subtle: rgb(58 47 40 / 0.07);\n  --color-control: #C9B39A;\n  --color-primary: #8C5E3C;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: rgb(255 255 255 / 0.9);\n  --color-primary-hover: #7A5032;\n  --color-primary-soft: #F3E4D3;\n  --color-accent: #8A5A36;\n  --color-accent-solid: #E7C9A6;\n  --color-accent-soft: #F6E9D8;\n  --color-success: #5F6B3E;\n  --color-warning: #8C5E3C;\n  --color-danger: #A3482A;\n  --color-danger-solid: #A3482A;\n  --color-danger-soft: #FBEBDD;\n  --color-hover: #FBF3E8;\n  --color-active: #F9EFE2;\n  --color-well: #FFFBF4;\n\n  --heat-0: #F3EADF;\n  --heat-1: #E9D8C4;\n  --heat-2: #DABF9F;\n  --heat-3: #C79F74;\n  --heat-4: #8C5E3C;\n\n  --dot-work: #3A2F28;\n  --dot-spec: #8C6F55;\n  --dot-side: #8C5E3C;\n  --dot-life: #C9A87C;\n\n  --card-bg: #FFFDF9;\n  --card-border-color: var(--color-line);\n  --topbar-bg: rgb(255 253 249 / 0.9);\n  --sidebar-bg: #FFFDF9;\n\n  --radius-xs: 999px;\n  --radius-sm: 14px;\n  --radius-md: 22px;\n  --radius-lg: 26px;\n  --radius-xl: 32px;\n\n  --shadow-sm: 0 2px 6px rgb(140 94 60 / 0.08);\n  --shadow-md: 0 10px 30px rgb(140 94 60 / 0.1);\n  --shadow-lg: 0 18px 44px rgb(140 94 60 / 0.14);\n\n  --title-weight: 700;\n  --font-title: \"SF Pro Rounded\", \"PingFang SC\", \"HarmonyOS Sans SC\", system-ui, sans-serif;\n}\n\n/* ===== 粗野主义：亮黄底、黑粗框、硬阴影、等宽字 ===== */\n:host([data-theme=\"brutal\"]) {\n  --color-bg: #FFEF5C;\n  --color-surface: #FFFFFF;\n  --color-surface-solid: #FFFFFF;\n  --color-surface-2: #FFF7C9;\n  --color-surface-3: #FFE94A;\n  --color-text: #000000;\n  --color-text-2: #3B3B3B;\n  --color-muted: #3B3B3B;\n  --color-faint: #3B3B3B;\n  --color-line: #000000;\n  --color-line-strong: #000000;\n  --color-line-subtle: rgb(0 0 0 / 0.1);\n  --color-control: #000000;\n  --color-primary: #000000;\n  --color-primary-ink: #FFEF5C;\n  --color-primary-ink-soft: #C9BC4A;\n  --color-primary-hover: #1A1A1A;\n  --color-primary-soft: #FFFFFF;\n  --color-accent: #1F3FD1;\n  --color-accent-solid: #FF5C39;\n  --color-accent-soft: #FFE94A;\n  --color-success: #000000;\n  --color-warning: #000000;\n  --color-danger: #000000;\n  --color-danger-solid: #FF5C39;\n  --color-danger-soft: #FF5C39;\n  --color-hover: #FFF7C9;\n  --color-active: #FFE94A;\n  --color-well: #FFFFFF;\n\n  --heat-0: #FFF7C9;\n  --heat-1: #FFE94A;\n  --heat-2: #FF9A2E;\n  --heat-3: #FF5C39;\n  --heat-4: #000000;\n\n  --dot-work: #000000;\n  --dot-spec: #3B3B3B;\n  --dot-side: #FF5C39;\n  --dot-life: #1F3FD1;\n\n  --card-bg: #FFFFFF;\n  --card-border-color: #000000;\n  --card-border-width: 3px;\n  --topbar-bg: #FFFFFF;\n  --topbar-blur: none;\n  --topbar-border-width: 3px;\n  --sidebar-bg: #FFEF5C;\n  --sidebar-border-width: 3px;\n  --btn-border-width: 3px;\n  --btn-border-color: #000000;\n  --btn-shadow: 4px 4px 0 #000000;\n\n  --radius-xs: 0px;\n  --radius-sm: 0px;\n  --radius-md: 0px;\n  --radius-lg: 0px;\n  --radius-xl: 0px;\n  --radius-full: 0px;\n\n  --shadow-sm: 5px 5px 0 #000000;\n  --shadow-md: 6px 6px 0 #000000;\n  --shadow-lg: 8px 8px 0 #000000;\n\n  --title-weight: 800;\n  --font-title: \"JetBrains Mono\", \"SF Mono\", Menlo, Consolas, monospace;\n}\n\n/* ===== 玻璃质感：柔光底、浮层毛玻璃 ===== */\n:host([data-theme=\"glass\"]) {\n  --color-bg: #EAF0F6;\n  --color-surface: rgb(255 255 255 / 0.65);\n  --color-surface-solid: #F7F9FC;\n  --color-surface-2: rgb(255 255 255 / 0.45);\n  --color-surface-3: rgb(213 222 232 / 0.7);\n  --color-text: #10151C;\n  --color-text-2: #39434F;\n  --color-muted: #4F5B69;\n  --color-faint: #4F5B69;\n  --color-line: #D5DEE8;\n  --color-line-strong: #C3CFDD;\n  --color-line-subtle: rgb(16 21 28 / 0.08);\n  --color-control: #9AA8B8;\n  --color-primary: #CC4520;\n  --color-primary-ink: #FFFFFF;\n  --color-primary-ink-soft: #FFFFFF;\n  --color-primary-hover: #B23B1B;\n  --color-primary-soft: rgb(204 69 32 / 0.1);\n  --color-accent: #2B6CB0;\n  --color-accent-solid: #2B6CB0;\n  --color-accent-soft: rgb(43 108 176 / 0.12);\n  --color-success: #1F7A5C;\n  --color-warning: #9A4A2A;\n  --color-danger: #B03A1E;\n  --color-danger-solid: #B03A1E;\n  --color-danger-soft: rgb(176 58 30 / 0.1);\n  --color-hover: rgb(16 21 28 / 0.04);\n  --color-active: rgb(204 69 32 / 0.07);\n  --color-well: rgb(255 255 255 / 0.45);\n\n  --heat-0: rgb(43 108 176 / 0.1);\n  --heat-1: rgb(43 108 176 / 0.22);\n  --heat-2: rgb(43 108 176 / 0.4);\n  --heat-3: rgb(43 108 176 / 0.62);\n  --heat-4: #2B6CB0;\n\n  --dot-work: #10151C;\n  --dot-spec: #4F5B69;\n  --dot-side: #2B6CB0;\n  --dot-life: #CC4520;\n\n  --card-bg: rgb(255 255 255 / 0.42);\n  --card-border-color: rgb(255 255 255 / 0.7);\n  --card-blur: blur(24px);\n  --topbar-bg: rgb(255 255 255 / 0.46);\n  --topbar-blur: blur(22px);\n  --sidebar-bg: rgb(255 255 255 / 0.42);\n  --sidebar-blur: blur(22px);\n  --bg-layer:\n    radial-gradient(900px 620px at 10% 2%, rgb(255 202 170 / 0.95) 0, rgb(255 202 170 / 0) 62%),\n    radial-gradient(1000px 700px at 94% 12%, rgb(168 208 255 / 0.9) 0, rgb(168 208 255 / 0) 62%),\n    radial-gradient(820px 620px at 72% 102%, rgb(214 232 255 / 0.75) 0, rgb(214 232 255 / 0) 60%);\n\n  --radius-xs: 6px;\n  --radius-sm: 8px;\n  --radius-md: 18px;\n  --radius-lg: 22px;\n  --radius-xl: 28px;\n\n  --shadow-sm: 0 10px 30px rgb(16 21 28 / 0.1);\n  --shadow-md: 0 16px 40px rgb(16 21 28 / 0.14);\n  --shadow-lg: 0 24px 60px rgb(16 21 28 / 0.18);\n}\n\n/* 结构性差异：token 覆盖不到的地方 */\n:host([data-theme=\"brutal\"]) .btn {\n  border-width: 3px;\n  border-color: #000000;\n}\n\n:host([data-theme=\"brutal\"]) .btn:active {\n  transform: translate(2px, 2px);\n  box-shadow: 2px 2px 0 #000000;\n}\n\n:host([data-theme=\"brutal\"]) .prio-1 {\n  text-decoration: underline;\n  text-decoration-thickness: 2px;\n  text-underline-offset: 3px;\n}\n\n:host([data-theme=\"cream\"]) .btn {\n  border-radius: 999px;\n}\n\n:host([data-theme=\"glass\"]) .card {\n  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 10px 30px rgb(16 21 28 / 0.1);\n}\n\n:host([data-theme=\"glass\"]) .ed {\n  background: var(--color-surface-solid);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :host {\n    --dur-fast: 0ms;\n    --dur: 0ms;\n    --dur-sheet: 0ms;\n  }\n}\n\n/* 案头 · 共用布局、按钮、卡片与文字层级 */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:host {\n  height: 100%;\n}\n\n:host {\n  margin: 0;\n  min-height: 100%;\n  background-color: var(--color-bg);\n  background-image: var(--bg-layer);\n  background-attachment: fixed;\n  color: var(--color-text);\n  font-family: var(--font-sans);\n  font-size: var(--text-md);\n  font-variant-numeric: tabular-nums;\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n  text-rendering: optimizeLegibility;\n}\n\nh1,\nh2,\nh3,\nh4,\np {\n  margin: 0;\n}\n\nul,\nol {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\na {\n  color: inherit;\n  text-decoration: none;\n}\n\nbutton {\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n\n::selection {\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n\n:focus-visible {\n  outline: 2px solid var(--color-accent);\n  outline-offset: 2px;\n  border-radius: 4px;\n}\n\n/* 图标：一套线性图标 */\n.i {\n  width: 18px;\n  height: 18px;\n  flex: 0 0 auto;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.75;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.i-12 {\n  width: 12px;\n  height: 12px;\n}\n\n.i-14 {\n  width: 14px;\n  height: 14px;\n}\n\n.i-16 {\n  width: 16px;\n  height: 16px;\n}\n\n.i-20 {\n  width: 20px;\n  height: 20px;\n}\n\n/* 文字小工具 */\n.num {\n  font-variant-numeric: tabular-nums;\n}\n\n.mono {\n  font-family: var(--font-mono);\n  font-variant-numeric: tabular-nums;\n}\n\n.muted {\n  color: var(--color-muted);\n}\n\n.link {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  min-height: 24px;\n  color: var(--color-accent);\n  font-weight: 500;\n}\n\n.link:hover {\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.eyebrow {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  letter-spacing: 0.05em;\n}\n\n.eyebrow::before {\n  content: \"\";\n  width: 5px;\n  height: 5px;\n  border-radius: 1px;\n  background: var(--color-text);\n}\n\n/* 勾选框：整块 24×24 都可点，真正的 input 铺满 */\n.check {\n  position: relative;\n  display: inline-flex;\n  flex: 0 0 auto;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  height: 24px;\n  margin-top: 1px;\n  cursor: pointer;\n}\n\n.check input {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n\n.check .box {\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  border: 1.5px solid var(--color-control);\n  border-radius: var(--radius-sm);\n  background: var(--color-surface);\n  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);\n}\n\n.check .box svg {\n  color: var(--color-primary-ink);\n  opacity: 0;\n  transition: opacity var(--dur-fast) var(--ease);\n}\n\n.check:hover .box {\n  border-color: var(--color-text-2);\n}\n\n.check input:checked + .box {\n  border-color: var(--color-primary);\n  background: var(--color-primary);\n}\n\n.check input:checked + .box svg {\n  opacity: 1;\n}\n\n.check-sm .box {\n  width: 20px;\n  height: 20px;\n  border-width: 1.4px;\n  border-radius: 5px;\n}\n\n/* 外框 */\n.shell {\n  display: grid;\n  grid-template-columns: 236px minmax(0, 1fr);\n  min-height: 100vh;\n}\n\n.main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n\n.page {\n  flex: 1;\n  width: 100%;\n  max-width: 1204px;\n  margin: 0 auto;\n  padding: 30px 40px 56px;\n}\n\n/* 页头 */\n.page-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 32px;\n  margin-bottom: 24px;\n}\n\n.page-title {\n  margin-top: 10px;\n  font-family: var(--font-display);\n  font-size: var(--text-3xl);\n  font-weight: var(--title-weight);\n  line-height: 1.18;\n  letter-spacing: -0.02em;\n  text-wrap: balance;\n}\n\n.page-sub {\n  max-width: 54ch;\n  margin-top: 8px;\n  color: var(--color-muted);\n  font-size: var(--text-md);\n  line-height: 1.65;\n}\n\n.page-foot {\n  margin-top: 20px;\n  padding-left: 2px;\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n}\n\n.head-actions {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 8px;\n  padding-bottom: 2px;\n}\n\n/* 按钮 */\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 34px;\n  padding: 0 13px;\n  border: var(--btn-border-width) solid var(--btn-border-color);\n  border-radius: var(--radius-sm);\n  box-shadow: var(--btn-shadow);\n  font-size: var(--text-sm);\n  font-weight: 500;\n  letter-spacing: 0.01em;\n  white-space: nowrap;\n  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),\n    color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);\n}\n\n.btn:active {\n  transform: scale(0.98);\n}\n\n.btn-dark {\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n\n.btn-dark:hover {\n  background: var(--color-primary-hover);\n}\n\n.btn-line {\n  border-color: var(--color-line-strong);\n  background: var(--color-surface);\n  color: var(--color-text);\n}\n\n.btn-line:hover {\n  background: var(--color-surface-2);\n}\n\n.btn-ghost {\n  color: var(--color-muted);\n}\n\n.btn-ghost:hover {\n  background: var(--color-surface-2);\n  color: var(--color-text);\n}\n\n.btn-sm {\n  height: 28px;\n  padding: 0 9px;\n  gap: 5px;\n  font-size: var(--text-xs);\n}\n\n.btn-block {\n  width: 100%;\n}\n\n.icon-btn {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  border-radius: var(--radius-sm);\n  color: var(--color-muted);\n  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);\n}\n\n.icon-btn:hover {\n  background: var(--color-surface-2);\n  color: var(--color-text);\n}\n\n.icon-btn:active {\n  transform: scale(0.94);\n}\n\n/* 卡片 */\n.card {\n  border: var(--card-border-width) solid var(--card-border-color);\n  border-radius: var(--radius-md);\n  background: var(--card-bg);\n  box-shadow: var(--shadow-sm);\n  backdrop-filter: var(--card-blur);\n  -webkit-backdrop-filter: var(--card-blur);\n}\n\n.card-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 16px 20px;\n  border-bottom: 1px solid var(--color-line);\n}\n\n.card-title {\n  font-size: var(--text-md);\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.head-with-note {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n}\n\n.count-pill {\n  display: inline-flex;\n  align-items: center;\n  height: 20px;\n  padding: 0 8px;\n  border-radius: var(--radius-full);\n  background: var(--color-surface-2);\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n/* 标签 */\n.tag {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 20px;\n  padding: 0 7px;\n  border-radius: var(--radius-xs);\n  background: var(--color-surface-2);\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.tag-ink {\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n\n.tag-line {\n  border: 1px solid var(--color-line-strong);\n  background: transparent;\n}\n\n.tag-soft {\n  background: var(--color-surface-2);\n  color: var(--color-text-2);\n}\n\n.tag-danger {\n  background: var(--color-danger-soft);\n  color: var(--color-danger);\n}\n\n.tag-accent {\n  background: var(--color-accent-soft);\n  color: var(--color-accent);\n}\n\n/* 项目点 */\n.proj {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--color-muted);\n  font-size: var(--text-xs);\n  white-space: nowrap;\n}\n\n.proj-dot {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 auto;\n  border-radius: 2px;\n  background: var(--color-text);\n}\n\n.proj-dot[data-proj=\"work\"] {\n  background: var(--dot-work);\n}\n\n.proj-dot[data-proj=\"spec\"] {\n  background: var(--dot-spec);\n}\n\n.proj-dot[data-proj=\"side\"] {\n  background: var(--dot-side);\n}\n\n.proj-dot[data-proj=\"life\"] {\n  background: var(--dot-life);\n}\n\n/* 进度条 */\n.bar {\n  height: 3px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: var(--color-surface-3);\n}\n\n.bar > i {\n  display: block;\n  height: 100%;\n  border-radius: 2px;\n  background: var(--color-primary);\n}\n\n.sep-dot {\n  display: inline-block;\n  width: 3px;\n  height: 3px;\n  flex: 0 0 auto;\n  border-radius: 50%;\n  background: var(--color-line-strong);\n}\n\n/* 自适应 */\n@media (max-width: 1180px) {\n  .page {\n    padding: 24px 28px 48px;\n  }\n\n  .page-title {\n    font-size: 28px;\n  }\n}\n\n@media (max-width: 900px) {\n  .shell {\n    grid-template-columns: 1fr;\n  }\n\n  .page {\n    max-width: 100%;\n    padding: 20px 16px 40px;\n  }\n\n  .page-head {\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 16px;\n  }\n\n  .page-title {\n    font-size: 26px;\n  }\n\n  .page-sub {\n    font-size: var(--text-sm);\n  }\n}\n\n\n  .sidebar {\n    position: sticky;\n    top: 0;\n    display: flex;\n    flex-direction: column;\n    height: 100vh;\n    /* 顶部 48px 留给桌面窗口的红绿灯按钮，避免品牌被盖住 */\n    padding: 48px 14px 14px;\n    overflow-y: auto;\n    border-right: var(--sidebar-border-width) solid var(--color-line);\n    background: var(--sidebar-bg);\n    backdrop-filter: var(--sidebar-blur);\n    -webkit-backdrop-filter: var(--sidebar-blur);\n  }\n\n  .sidebar .brand {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 0 8px 24px;\n  }\n\n  .sidebar .brand-mark {\n    display: grid;\n    place-items: center;\n    width: 30px;\n    height: 30px;\n    border-radius: var(--radius-sm);\n    background: var(--color-primary);\n    color: var(--color-primary-ink);\n    font-size: var(--text-md);\n    font-weight: 600;\n    line-height: 1;\n  }\n\n  .sidebar .brand-text {\n    display: flex;\n    flex-direction: column;\n    line-height: 1.25;\n  }\n\n  .sidebar .brand-text strong {\n    font-size: var(--text-lg);\n    font-weight: 600;\n    letter-spacing: 0.02em;\n  }\n\n  .sidebar .brand-text span {\n    margin-top: 2px;\n    color: var(--color-muted);\n    font-size: var(--text-xs);\n  }\n\n  .sidebar .side-label {\n    padding: 0 8px;\n    margin: 14px 0 6px;\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    letter-spacing: 0.1em;\n  }\n\n  .sidebar .nav {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n  }\n\n  .sidebar .nav-item {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    height: 36px;\n    padding: 0 8px;\n    border-radius: var(--radius-sm);\n    color: var(--color-text-2);\n    font-size: var(--text-md);\n    transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);\n  }\n\n  .sidebar .nav-item:hover {\n    background: var(--color-surface-2);\n  }\n\n  .sidebar .nav-icon {\n    color: var(--color-muted);\n  }\n\n  .sidebar .nav-count {\n    margin-left: auto;\n    color: var(--color-muted);\n    font-size: var(--text-xs);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .sidebar[data-status=\"today\"] .nav-today,\n  .sidebar[data-status=\"tasks\"] .nav-tasks,\n  .sidebar[data-status=\"notes\"] .nav-notes,\n  .sidebar[data-status=\"track\"] .nav-track {\n    background: var(--color-primary-soft);\n    color: var(--color-text);\n    font-weight: 600;\n  }\n\n  .sidebar[data-status=\"today\"] .nav-today .nav-icon,\n  .sidebar[data-status=\"tasks\"] .nav-tasks .nav-icon,\n  .sidebar[data-status=\"notes\"] .nav-notes .nav-icon,\n  .sidebar[data-status=\"track\"] .nav-track .nav-icon {\n    color: var(--color-text);\n  }\n\n  .sidebar[data-status=\"today\"] .nav-today .nav-count,\n  .sidebar[data-status=\"tasks\"] .nav-tasks .nav-count,\n  .sidebar[data-status=\"notes\"] .nav-notes .nav-count,\n  .sidebar[data-status=\"track\"] .nav-track .nav-count {\n    color: var(--color-text-2);\n  }\n\n  .sidebar .projects {\n    display: flex;\n    flex-direction: column;\n    gap: 1px;\n  }\n\n  .sidebar .project {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    height: 32px;\n    padding: 0 8px;\n    border-radius: var(--radius-sm);\n    color: var(--color-text-2);\n    font-size: var(--text-sm);\n    transition: background var(--dur-fast) var(--ease);\n  }\n\n  .sidebar .project:hover {\n    background: var(--color-surface-2);\n  }\n\n  .sidebar .project-count {\n    margin-left: auto;\n    color: var(--color-muted);\n    font-size: var(--text-xs);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .sidebar .side-foot {\n    margin-top: auto;\n    padding-top: 24px;\n  }\n\n  .sidebar .week-box {\n    padding: 12px;\n    border: var(--card-border-width) solid var(--color-line);\n    border-radius: var(--radius-md);\n    background: var(--card-bg);\n  }\n\n  .sidebar .wb-head {\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 8px;\n  }\n\n  .sidebar .wb-title {\n    font-size: var(--text-xs);\n    font-weight: 600;\n  }\n\n  .sidebar .wb-range {\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .sidebar .wb-days {\n    display: flex;\n    gap: 3px;\n    margin-top: 8px;\n  }\n\n  .sidebar .wb-day {\n    display: grid;\n    flex: 1;\n    place-items: center;\n    height: 26px;\n    border-radius: var(--radius-xs);\n    background: var(--color-surface-2);\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    font-style: normal;\n  }\n\n  .sidebar .wb-day i {\n    font-style: normal;\n  }\n\n  .sidebar .wb-day.is-done {\n    background: var(--color-surface-3);\n    color: var(--color-text-2);\n  }\n\n  .sidebar .wb-day.is-today {\n    background: var(--color-primary);\n    color: var(--color-primary-ink);\n  }\n\n  .sidebar .wb-note {\n    margin-top: 8px;\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n    line-height: 1.5;\n  }\n\n  .sidebar .user {\n    display: flex;\n    align-items: center;\n    gap: 9px;\n    padding: 14px 4px 2px;\n  }\n\n  .sidebar .avatar {\n    display: grid;\n    place-items: center;\n    width: 28px;\n    height: 28px;\n    flex: 0 0 auto;\n    border-radius: 50%;\n    background: var(--color-primary);\n    color: var(--color-primary-ink);\n    font-size: var(--text-xs);\n  }\n\n  .sidebar .user-text {\n    display: flex;\n    flex-direction: column;\n    min-width: 0;\n    line-height: 1.3;\n  }\n\n  .sidebar .user-text strong {\n    font-size: var(--text-sm);\n    font-weight: 500;\n  }\n\n  .sidebar .user-text span {\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n  }\n\n  .sidebar .user-more {\n    width: 28px;\n    height: 28px;\n    margin-left: auto;\n  }\n\n  @media (max-width: 900px) {\n    .sidebar {\n      display: none;\n    }\n  }\n\n\n  .topbar {\n    position: sticky;\n    top: 0;\n    z-index: 20;\n    display: flex;\n    align-items: center;\n    gap: 24px;\n    height: 60px;\n    padding: 0 40px;\n    border-bottom: var(--topbar-border-width) solid var(--color-line);\n    background: var(--topbar-bg);\n    backdrop-filter: var(--topbar-blur);\n    -webkit-backdrop-filter: var(--topbar-blur);\n  }\n\n  .topbar .crumb {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    min-width: 0;\n    font-size: var(--text-sm);\n    white-space: nowrap;\n  }\n\n  .topbar .crumb-root {\n    color: var(--color-muted);\n  }\n\n  .topbar .slash {\n    width: 1px;\n    height: 12px;\n    background: var(--color-line-strong);\n  }\n\n  .topbar .crumb-current {\n    overflow: hidden;\n    color: var(--color-text);\n    font-weight: 500;\n    text-overflow: ellipsis;\n  }\n\n  .topbar .topbar-right {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin-left: auto;\n  }\n\n  /* 一键切换风格 */\n  .topbar .theme-switch {\n    display: flex;\n    align-items: center;\n    gap: 2px;\n    margin-right: 6px;\n  }\n\n  .topbar .ts-label {\n    margin-right: 4px;\n    color: var(--color-muted);\n    font-size: var(--text-2xs);\n  }\n\n  .topbar .theme-dot {\n    display: grid;\n    place-items: center;\n    width: 24px;\n    height: 24px;\n    border-radius: 50%;\n  }\n\n  .topbar .theme-dot i {\n    width: 14px;\n    height: 14px;\n    border-radius: 50%;\n    background: linear-gradient(135deg, var(--sw-a) 0 50%, var(--sw-b) 50% 100%);\n    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);\n    transition: transform var(--dur-fast) var(--ease);\n  }\n\n  .topbar .theme-dot:hover i {\n    transform: scale(1.15);\n  }\n\n  .topbar .theme-dot.is-active {\n    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px var(--color-text);\n  }\n\n  .topbar .search {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    width: 220px;\n    height: 32px;\n    padding: 0 8px 0 10px;\n    border: 1px solid var(--color-line);\n    border-radius: var(--radius-sm);\n    background: var(--color-surface);\n    color: var(--color-muted);\n    font-size: var(--text-sm);\n    text-align: left;\n    transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);\n  }\n\n  .topbar .search:hover {\n    border-color: var(--color-line-strong);\n    background: var(--color-surface-2);\n  }\n\n  .topbar .search-text {\n    flex: 1;\n  }\n\n  .topbar .search kbd {\n    display: inline-flex;\n    align-items: center;\n    height: 18px;\n    padding: 0 4px;\n    border: 1px solid var(--color-line);\n    border-radius: var(--radius-xs);\n    background: var(--color-surface-2);\n    color: var(--color-muted);\n    font-family: var(--font-sans);\n    font-size: var(--text-2xs);\n    letter-spacing: 0;\n  }\n\n  .topbar .bell .badge-dot {\n    position: absolute;\n    top: 8px;\n    right: 9px;\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n    background: var(--color-accent-solid);\n    box-shadow: 0 0 0 2px var(--color-surface);\n  }\n\n  .topbar .mobile-nav {\n    display: none;\n  }\n\n  @media (max-width: 1100px) {\n    .topbar .theme-switch {\n      display: none;\n    }\n  }\n\n  @media (max-width: 900px) {\n    .topbar {\n      flex-wrap: wrap;\n      height: auto;\n      padding: 10px 16px 0;\n    }\n\n    .topbar .search {\n      width: 150px;\n    }\n\n    .topbar .search-text {\n      display: none;\n    }\n\n    .topbar .mobile-nav {\n      display: flex;\n      width: 100%;\n      gap: 20px;\n      margin-top: 6px;\n      overflow-x: auto;\n    }\n\n    .topbar .mobile-nav a {\n      display: flex;\n      align-items: center;\n      gap: 5px;\n      height: 38px;\n      border-bottom: 2px solid transparent;\n      color: var(--color-muted);\n      font-size: var(--text-sm);\n      white-space: nowrap;\n    }\n\n    .topbar .mobile-nav a span {\n      font-size: var(--text-2xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    .topbar[data-status=\"today\"] .m-today,\n    .topbar[data-status=\"tasks\"] .m-tasks,\n    .topbar[data-status=\"notes\"] .m-notes,\n    .topbar[data-status=\"track\"] .m-track {\n      border-bottom-color: var(--color-primary);\n      color: var(--color-text);\n      font-weight: 500;\n    }\n  }\n\n\n:host {\n  display: block;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n}\n.antou-root {\n  height: 100%;\n  min-height: 0;\n}\n.antou-host {\n  height: 100%;\n}\n.shell {\n  height: 100%;\n  min-height: 0;\n}\n.sidebar {\n  height: 100%;\n  min-height: 0;\n}\n.main {\n  height: 100%;\n  overflow-y: auto;\n  overflow-x: hidden;\n}\n.ed-body {\n  min-height: 160px;\n  outline: none;\n}\n.ed-body:focus {\n  outline: none;\n}\n[contenteditable=\"true\"] {\n  outline: none;\n}\n.antou-editable:empty::before {\n  content: attr(data-placeholder);\n  color: var(--color-faint);\n}\n.antou-modal {\n  position: fixed;\n  inset: 0;\n  z-index: 90;\n  display: grid;\n  place-items: center;\n  padding: 24px;\n  background: rgb(0 0 0 / 0.34);\n  backdrop-filter: blur(2px);\n}\n.antou-sheet {\n  width: min(420px, 100%);\n  display: grid;\n  gap: 14px;\n  padding: 22px;\n  border: 1px solid var(--color-line);\n  border-radius: var(--radius-lg);\n  background: var(--color-surface-solid);\n  box-shadow: var(--shadow-lg);\n  color: var(--color-text);\n}\n.antou-sheet h3 {\n  margin: 0;\n  font-family: var(--font-sans);\n  font-size: var(--text-lg);\n  font-weight: 600;\n}\n.antou-sheet label {\n  display: grid;\n  gap: 6px;\n  color: var(--color-muted);\n  font-size: var(--text-sm);\n}\n.antou-sheet input,\n.antou-sheet select,\n.antou-sheet textarea {\n  width: 100%;\n  padding: 10px 12px;\n  border: 1px solid var(--color-line-strong);\n  border-radius: var(--radius-sm);\n  background: var(--color-surface);\n  color: var(--color-text);\n  font: inherit;\n  font-size: var(--text-sm);\n}\n.antou-sheet textarea {\n  resize: vertical;\n}\n.antou-sheet input:focus,\n.antou-sheet select:focus,\n.antou-sheet textarea:focus {\n  border-color: var(--color-text);\n  outline: none;\n}\n.am-foot {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 4px;\n}\n.antou-btn {\n  min-height: 36px;\n  padding: 0 16px;\n  border: 1px solid var(--color-line-strong);\n  border-radius: var(--radius-sm);\n  background: var(--color-surface);\n  color: var(--color-text);\n  font: inherit;\n  font-size: var(--text-sm);\n  cursor: pointer;\n}\n.antou-btn:hover {\n  border-color: var(--color-text);\n}\n.antou-btn-dark {\n  border-color: var(--color-primary);\n  background: var(--color-primary);\n  color: var(--color-primary-ink);\n}\n.antou-toast {\n  position: fixed;\n  left: 50%;\n  bottom: 28px;\n  z-index: 95;\n  transform: translate(-50%, 10px);\n  padding: 10px 16px;\n  border-radius: var(--radius-full);\n  background: var(--color-text);\n  color: var(--color-bg);\n  font-size: var(--text-sm);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 160ms ease, transform 160ms ease;\n}\n.antou-toast.is-on {\n  opacity: 1;\n  transform: translate(-50%, 0);\n}\n.antou-focus {\n  position: fixed;\n  right: 24px;\n  bottom: 24px;\n  z-index: 92;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 14px;\n  border: 1px solid var(--color-line);\n  border-radius: var(--radius-full);\n  background: var(--color-surface-solid);\n  box-shadow: var(--shadow-md);\n  font-size: var(--text-sm);\n}\n.antou-focus button {\n  border: 0;\n  background: none;\n  color: var(--color-muted);\n  font: inherit;\n  font-size: var(--text-xs);\n  cursor: pointer;\n}\n.antou-toast {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.antou-toast button {\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  font-size: var(--text-xs);\n  text-decoration: underline;\n  cursor: pointer;\n  padding: 0;\n}\n.is-removed { display: none !important; }\n.is-filtered { display: none !important; }\n.antou-empty {\n  margin-top: 12px;\n  padding: 26px 16px;\n  border: 1px dashed var(--color-line-strong);\n  border-radius: var(--radius-md);\n  color: var(--color-muted);\n  font-size: var(--text-sm);\n  text-align: center;\n}\n.task-card.is-compact .task-row { padding-top: 9px; padding-bottom: 9px; }\n.task-card.is-compact .task-meta,\n.task-card.is-compact .task-due,\n.task-card.is-compact .rel-mini { display: none; }\n.task-card.is-compact .task-title { font-size: var(--text-sm); }\n.project.is-on { background: var(--color-surface); border-radius: var(--radius-sm); }\n.am-sheet-sm { width: min(460px, 100%); }\n.am-menu { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }\n.am-menu-item {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: none;\n  color: var(--color-text);\n  font: inherit;\n  font-size: var(--text-sm);\n  text-align: left;\n  cursor: pointer;\n}\n.am-menu-item:hover { background: var(--color-surface); }\n.am-menu-item.is-danger { color: #b42318; }\n.am-menu-item .am-menu-desc { color: var(--color-faint); font-size: var(--text-xs); }\n.am-foot-wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }\n.am-foot-wrap .antou-btn:first-child { margin-right: auto; }\n.am-message { margin: 0; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.65; }\n.am-check { display: flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--color-text); }\n.antou-btn-danger { border-color: #b42318; background: #b42318; color: #fff; }\n.am-search-results { display: flex; flex-direction: column; gap: 2px; max-height: 340px; overflow: auto; }\n.am-result {\n  display: grid;\n  gap: 2px;\n  padding: 9px 12px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: none;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.am-result:hover { background: var(--color-surface); }\n.am-result .ar-kind { font-size: var(--text-xs); color: var(--color-faint); }\n.am-result .ar-title { font-size: var(--text-sm); font-weight: 600; }\n.am-result .ar-sub { font-size: var(--text-xs); color: var(--color-muted); }\n.am-empty { padding: 18px 0; color: var(--color-muted); font-size: var(--text-sm); text-align: center; }\n.tag-line.is-on { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-primary-ink); }\n.dt-note { margin: 8px 0 0; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-muted); font-size: var(--text-xs); line-height: 1.6; }\n.dt-title[contenteditable=\"true\"] { border-radius: 4px; }\n.dt-title[contenteditable=\"true\"]:focus { outline: 2px solid var(--color-primary-soft); outline-offset: 2px; }\n"
     const VIEWS = {"today":{"html":"<div class=\"shell\">\n    <aside class=\"sidebar\" data-status=\"today\">\n  <a class=\"brand\" href=\"today.html\">\n    <span class=\"brand-mark\">案</span>\n    <span class=\"brand-text\">\n      <strong>案头</strong>\n      <span>个人工作台</span>\n    </span>\n  </a>\n\n  <p class=\"side-label\">工作台</p>\n  <nav class=\"nav\" aria-label=\"主导航\">\n    <a class=\"nav-item nav-today\" href=\"today.html\">\n      <svg class=\"i nav-icon\"><use href=\"#sun\"/></svg>\n      <span>今日</span>\n      <span class=\"nav-count\">6</span>\n    </a>\n    <a class=\"nav-item nav-tasks\" href=\"tasks.html\">\n      <svg class=\"i nav-icon\"><use href=\"#check-square\"/></svg>\n      <span>任务</span>\n      <span class=\"nav-count\">26</span>\n    </a>\n    <a class=\"nav-item nav-notes\" href=\"notes.html\">\n      <svg class=\"i nav-icon\"><use href=\"#note\"/></svg>\n      <span>备忘</span>\n      <span class=\"nav-count\">24</span>\n    </a>\n    <a class=\"nav-item nav-track\" href=\"track.html\">\n      <svg class=\"i nav-icon\"><use href=\"#compass\"/></svg>\n      <span>追踪</span>\n      <span class=\"nav-count\">4</span>\n    </a>\n  </nav>\n\n  <p class=\"side-label\">项目</p>\n  <div class=\"projects\">\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"work\"></i>\n      <span>澜图 3.0 改版</span>\n      <span class=\"project-count\">9</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"spec\"></i>\n      <span>设计规范手册</span>\n      <span class=\"project-count\">4</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"side\"></i>\n      <span>花间茶事</span>\n      <span class=\"project-count\">6</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"life\"></i>\n      <span>学习与生活</span>\n      <span class=\"project-count\">3</span>\n    </a>\n  </div>\n\n  <div class=\"side-foot\">\n    <div class=\"week-box\">\n      <div class=\"wb-head\">\n        <span class=\"wb-title\">本周</span>\n        <span class=\"wb-range\">12.7 — 12.13</span>\n      </div>\n      <div class=\"wb-days\">\n        <span class=\"wb-day is-done\"><i>一</i></span>\n        <span class=\"wb-day is-done\"><i>二</i></span>\n        <span class=\"wb-day is-done\"><i>三</i></span>\n        <span class=\"wb-day is-done\"><i>四</i></span>\n        <span class=\"wb-day is-today\"><i>五</i></span>\n        <span class=\"wb-day\"><i>六</i></span>\n        <span class=\"wb-day\"><i>日</i></span>\n      </div>\n      <p class=\"wb-note\">本周记录 5 天 · 连续 27 天</p>\n    </div>\n\n    <div class=\"user\">\n      <span class=\"avatar\">杨</span>\n      <span class=\"user-text\">\n        <strong>杨舒</strong>\n        <span>产品设计</span>\n      </span>\n      <button class=\"icon-btn user-more\" type=\"button\" aria-label=\"账户菜单\">\n        <svg class=\"i i-16\"><use href=\"#more\"/></svg>\n      </button>\n    </div>\n  </div>\n</aside>\n\n\n\n\n    <div class=\"main\">\n      <header class=\"topbar\" data-status=\"today\">\n  <div class=\"crumb\">\n    <span class=\"crumb-root\">工作台</span>\n    <span class=\"slash\" aria-hidden=\"true\"></span>\n    <span class=\"crumb-current\">今日</span>\n  </div>\n\n  <div class=\"topbar-right\">\n    <div class=\"theme-switch\" role=\"group\" aria-label=\"切换风格\">\n      <span class=\"ts-label\">风格</span>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"minimal\" title=\"极简白\" aria-label=\"极简白\"\n        style=\"--sw-a:#18181B;--sw-b:#2563EB\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"tech\" title=\"专业科技\" aria-label=\"专业科技\"\n        style=\"--sw-a:#2457F5;--sw-b:#0F8F8E\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"cream\" title=\"奶油风\" aria-label=\"奶油风\"\n        style=\"--sw-a:#8C5E3C;--sw-b:#E7C9A6\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"brutal\" title=\"粗野主义\" aria-label=\"粗野主义\"\n        style=\"--sw-a:#000000;--sw-b:#FF5C39\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"glass\" title=\"玻璃质感\" aria-label=\"玻璃质感\"\n        style=\"--sw-a:#CC4520;--sw-b:#2B6CB0\"><i></i></button>\n    </div>\n\n    <button class=\"search\" type=\"button\" aria-label=\"搜索\">\n      <svg class=\"i i-16\"><use href=\"#search\"/></svg>\n      <span class=\"search-text\">搜索任务、备忘</span>\n      <kbd>⌘K</kbd>\n    </button>\n\n    <a class=\"btn btn-dark\" href=\"notes.html?state=new\">\n      <svg class=\"i i-14\"><use href=\"#plus\"/></svg>\n      快速记录\n    </a>\n\n    <button class=\"icon-btn bell\" type=\"button\" aria-label=\"通知\">\n      <svg class=\"i\"><use href=\"#bell\"/></svg>\n      <span class=\"badge-dot\"></span>\n    </button>\n  </div>\n\n  <nav class=\"mobile-nav\" aria-label=\"移动端导航\">\n    <a class=\"m-today\" href=\"today.html\">今日<span>6</span></a>\n    <a class=\"m-tasks\" href=\"tasks.html\">任务<span>26</span></a>\n    <a class=\"m-notes\" href=\"notes.html\">备忘<span>24</span></a>\n    <a class=\"m-track\" href=\"track.html\">追踪</a>\n  </nav>\n</header>\n\n\n\n\n      <div class=\"page\">\n        <header class=\"page-head\">\n          <div>\n            <p class=\"eyebrow\">2026 年 12 月 11 日 · 周五 · 第 50 周</p>\n            <h1 class=\"page-title\">今天，先做完这三件。</h1>\n            <p class=\"page-sub\">下午有两个会，上午留给首页改版的交互走查。</p>\n          </div>\n\n          <div class=\"week-meter\">\n            <div class=\"wm-top\">\n              <span>本周已完成</span>\n              <span class=\"wm-streak\">连续记录 27 天</span>\n            </div>\n            <div class=\"wm-bottom\">\n              <strong>18</strong>\n              <span class=\"wm-total\">/ 26</span>\n              <div class=\"bar wm-bar\"><i style=\"width: 69%\"></i></div>\n            </div>\n          </div>\n        </header>\n\n        <div class=\"today-grid\">\n          <div class=\"today-col\">\n            <section class=\"card focus-card\">\n              <div class=\"card-head\">\n                <div class=\"close\">\n                  <h2 class=\"card-title\">今日焦点</h2>\n                  <p class=\"focus-note\">三件就好，别贪多</p>\n                </div>\n                <span class=\"count-pill\">1 / 3</span>\n              </div>\n\n              <ul class=\"focus-list\">\n                <li class=\"focus-item is-done\">\n                  <label class=\"check\">\n                    <input type=\"checkbox\" checked>\n                    <span class=\"box\">\n                      <svg class=\"i i-14\"><use href=\"#check\"/></svg>\n                    </span>\n                  </label>\n                  <div class=\"focus-body\">\n                    <p class=\"focus-title\">把上周评审的两个决定写进任务清单</p>\n                    <div class=\"focus-meta\">\n                      <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                      <i class=\"sep-dot\"></i>\n                      <span>约 30 分钟</span>\n                      <i class=\"sep-dot\"></i>\n                      <span>11:20 已完成</span>\n                    </div>\n                  </div>\n                </li>\n\n                <li class=\"focus-item is-current\">\n                  <label class=\"check\">\n                    <input type=\"checkbox\">\n                    <span class=\"box\">\n                      <svg class=\"i i-14\"><use href=\"#check\"/></svg>\n                    </span>\n                  </label>\n                  <div class=\"focus-body\">\n                    <p class=\"focus-title\">完成「首页改版」的交互走查</p>\n                    <div class=\"focus-meta\">\n                      <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                      <i class=\"sep-dot\"></i>\n                      <span>约 2 小时</span>\n                      <i class=\"sep-dot\"></i>\n                      <span>今天 18:00 前</span>\n                    </div>\n                  </div>\n                  <span class=\"tag tag-soft\">进行中</span>\n                </li>\n\n                <li class=\"focus-item\">\n                  <label class=\"check\">\n                    <input type=\"checkbox\">\n                    <span class=\"box\">\n                      <svg class=\"i i-14\"><use href=\"#check\"/></svg>\n                    </span>\n                  </label>\n                  <div class=\"focus-body\">\n                    <p class=\"focus-title\">把规范手册第 4 章的截图补齐</p>\n                    <div class=\"focus-meta\">\n                      <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"spec\"></i>设计规范手册</span>\n                      <i class=\"sep-dot\"></i>\n                      <span>约 1 小时</span>\n                      <i class=\"sep-dot\"></i>\n                      <span>今天 18:00 前</span>\n                    </div>\n                  </div>\n                </li>\n              </ul>\n\n              <div class=\"focus-foot\">\n                <p class=\"foot-hint\">勾选即完成，自动记入本周进度</p>\n                <button class=\"btn btn-ghost btn-sm\" type=\"button\">\n                  <svg class=\"i i-14\"><use href=\"#play\"/></svg>\n                  开始专注\n                </button>\n              </div>\n            </section>\n\n            <section class=\"card next-card\">\n              <div class=\"card-head\">\n                <h2 class=\"card-title\">接下来</h2>\n                <a class=\"link\" href=\"tasks.html\">\n                  全部任务\n                  <svg class=\"i i-12\"><use href=\"#arrow-right\"/></svg>\n                </a>\n              </div>\n\n              <ul class=\"next-list\">\n                <li>\n                  <a class=\"next-item\" href=\"tasks.html\">\n                    <label class=\"check check-sm\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\">\n                        <svg class=\"i i-12\"><use href=\"#check\"/></svg>\n                      </span>\n                    </label>\n                    <div class=\"next-body\">\n                      <p class=\"next-title\">整理设计系统里重复的颜色变量</p>\n                      <p class=\"next-meta\"><span class=\"proj\"><i class=\"proj-dot\" data-proj=\"spec\"></i>设计规范手册</span></p>\n                    </div>\n                    <span class=\"next-when\">明天</span>\n                  </a>\n                </li>\n                <li>\n                  <a class=\"next-item\" href=\"tasks.html\">\n                    <label class=\"check check-sm\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\">\n                        <svg class=\"i i-12\"><use href=\"#check\"/></svg>\n                      </span>\n                    </label>\n                    <div class=\"next-body\">\n                      <p class=\"next-title\">回访 3 位内测用户，记录原话</p>\n                      <p class=\"next-meta\"><span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span></p>\n                    </div>\n                    <span class=\"next-when\">周六</span>\n                  </a>\n                </li>\n                <li>\n                  <a class=\"next-item\" href=\"tasks.html\">\n                    <label class=\"check check-sm\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\">\n                        <svg class=\"i i-12\"><use href=\"#check\"/></svg>\n                      </span>\n                    </label>\n                    <div class=\"next-body\">\n                      <p class=\"next-title\">把茶几的样图发给工厂确认</p>\n                      <p class=\"next-meta\"><span class=\"proj\"><i class=\"proj-dot\" data-proj=\"side\"></i>花间茶事</span></p>\n                    </div>\n                    <span class=\"next-when\">12.15</span>\n                  </a>\n                </li>\n                <li>\n                  <a class=\"next-item\" href=\"tasks.html\">\n                    <label class=\"check check-sm\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\">\n                        <svg class=\"i i-12\"><use href=\"#check\"/></svg>\n                      </span>\n                    </label>\n                    <div class=\"next-body\">\n                      <p class=\"next-title\">写 12 月复盘，挑出三件做对了的事</p>\n                      <p class=\"next-meta\"><span class=\"proj\"><i class=\"proj-dot\" data-proj=\"life\"></i>学习与生活</span></p>\n                    </div>\n                    <span class=\"next-when\">12.20</span>\n                  </a>\n                </li>\n              </ul>\n            </section>\n          </div>\n\n          <div class=\"today-side\">\n            <section class=\"card sched-card\">\n              <div class=\"card-head\">\n                <div class=\"close\">\n                  <h2 class=\"card-title\">今日日程</h2>\n                  <p class=\"focus-note\">含 2 个会议</p>\n                </div>\n                <span class=\"count-pill\">6 项</span>\n              </div>\n\n              <ul class=\"tl\">\n                <li class=\"tl-item is-past\">\n                  <time class=\"tl-time\">09:00</time>\n                  <span class=\"rail\"><i class=\"dot\"></i></span>\n                  <div class=\"tl-body\">\n                    <p class=\"tl-title\">产品周会</p>\n                    <p class=\"tl-meta\">会议室 A · 45 分钟</p>\n                  </div>\n                </li>\n\n                <li class=\"tl-item is-now\">\n                  <time class=\"tl-time\">10:00</time>\n                  <span class=\"rail\"><i class=\"dot\"></i></span>\n                  <div class=\"tl-body\">\n                    <p class=\"tl-title\">首页改版：交互走查</p>\n                    <p class=\"tl-meta\">专注 90 分钟 · 请勿打扰</p>\n                  </div>\n                </li>\n\n                <li class=\"now-mark\">\n                  <span class=\"now-time\">11:05</span>\n                  <span class=\"now-line\"></span>\n                  <span class=\"now-text\">现在 · 还有 25 分钟</span>\n                </li>\n\n                <li class=\"tl-item\">\n                  <time class=\"tl-time\">12:30</time>\n                  <span class=\"rail\"><i class=\"dot\"></i></span>\n                  <div class=\"tl-body\">\n                    <p class=\"tl-title\">午休 · 下楼走走</p>\n                    <p class=\"tl-meta\">30 分钟</p>\n                  </div>\n                </li>\n\n                <li class=\"tl-item\">\n                  <time class=\"tl-time\">14:30</time>\n                  <span class=\"rail\"><i class=\"dot\"></i></span>\n                  <div class=\"tl-body\">\n                    <p class=\"tl-title\">数据看板对齐</p>\n                    <p class=\"tl-meta\">与陈默 · 45 分钟</p>\n                  </div>\n                </li>\n\n                <li class=\"tl-item\">\n                  <time class=\"tl-time\">16:00</time>\n                  <span class=\"rail\"><i class=\"dot\"></i></span>\n                  <div class=\"tl-body\">\n                    <p class=\"tl-title\">写本周周报</p>\n                    <p class=\"tl-meta\">20 分钟 · 记得附走查结论</p>\n                  </div>\n                </li>\n\n                <li class=\"tl-item is-open\">\n                  <time class=\"tl-time\">17:30</time>\n                  <span class=\"rail\"><i class=\"dot\"></i></span>\n                  <div class=\"tl-body\">\n                    <p class=\"tl-title\">留白</p>\n                    <p class=\"tl-meta\">不安排，留给意外</p>\n                  </div>\n                </li>\n              </ul>\n            </section>\n\n            <section class=\"card memo-card\">\n              <div class=\"card-head\">\n                <div class=\"close\">\n                  <h2 class=\"card-title\">速记</h2>\n                  <p class=\"focus-note\">想到什么先扔进来</p>\n                </div>\n                <a class=\"link\" href=\"notes.html\">\n                  全部备忘\n                  <svg class=\"i i-12\"><use href=\"#arrow-right\"/></svg>\n                </a>\n              </div>\n\n              <div class=\"memo-body\">\n                <div class=\"composer\">\n                  <p class=\"cm-ghost\">记一笔，稍后再整理…</p>\n                  <div class=\"cm-foot\">\n                    <span class=\"cm-tags\">\n                      <span class=\"tag\">灵感</span>\n                      <span class=\"tag\">会议</span>\n                      <span class=\"tag\">读书</span>\n                    </span>\n                    <button class=\"cm-send\" type=\"button\" aria-label=\"保存备忘\">\n                      <svg class=\"i i-16\"><use href=\"#plus\"/></svg>\n                    </button>\n                  </div>\n                </div>\n\n                <ul class=\"memo-list\">\n                  <li>\n                    <a class=\"memo-item\" href=\"notes.html\">\n                      <span class=\"tag tag-line\">灵感</span>\n                      <span class=\"memo-text\">首页可以试试「先看一件」而不是「看全部」</span>\n                      <span class=\"memo-when\">昨天</span>\n                    </a>\n                  </li>\n                  <li>\n                    <a class=\"memo-item\" href=\"notes.html\">\n                      <span class=\"tag tag-line\">会议</span>\n                      <span class=\"memo-text\">评审里三个判断：先减功能、再谈视觉、最后排期</span>\n                      <span class=\"memo-when\">周二</span>\n                    </a>\n                  </li>\n                  <li>\n                    <a class=\"memo-item\" href=\"notes.html\">\n                      <span class=\"tag tag-line\">读书</span>\n                      <span class=\"memo-text\">留白不是没有，是让东西有地方呼吸</span>\n                      <span class=\"memo-when\">12.05</span>\n                    </a>\n                  </li>\n                </ul>\n              </div>\n            </section>\n          </div>\n        </div>\n\n        <p class=\"page-foot\">26 件任务 · 本周完成 18 件 · 数据只存在这台设备上</p>\n      </div>\n    </div>\n  </div>","css":"\n    /* 页头右侧：本周进度 */\n    .week-meter {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n      width: 236px;\n      flex: 0 0 auto;\n      padding-bottom: 2px;\n    }\n\n    .wm-top {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 8px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .wm-streak {\n      display: inline-flex;\n      align-items: center;\n      gap: 4px;\n      color: var(--color-text-2);\n    }\n\n    .wm-streak::before {\n      content: \"\";\n      width: 5px;\n      height: 5px;\n      border-radius: 2px;\n      background: var(--color-primary);\n    }\n\n    .wm-bottom {\n      display: flex;\n      align-items: center;\n      gap: 6px;\n    }\n\n    .wm-bottom strong {\n      font-size: var(--text-2xl);\n      font-weight: 600;\n      letter-spacing: -0.02em;\n      line-height: 1.2;\n    }\n\n    .wm-total {\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    .wm-bar {\n      flex: 1;\n      margin-left: 6px;\n      height: 4px;\n    }\n\n    /* 主体两栏 */\n    .today-grid {\n      display: grid;\n      grid-template-columns: minmax(0, 1fr) 352px;\n      align-items: start;\n      gap: 16px;\n    }\n\n    .today-col,\n    .today-side {\n      display: flex;\n      flex-direction: column;\n      gap: 16px;\n      min-width: 0;\n    }\n\n    .close {\n      min-width: 0;\n    }\n\n    .focus-note {\n      margin-top: 2px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    /* 焦点任务 */\n    .focus-list {\n      display: flex;\n      flex-direction: column;\n    }\n\n    .focus-item {\n      display: flex;\n      align-items: flex-start;\n      gap: 14px;\n      padding: 15px 20px;\n      transition: background var(--dur-fast) var(--ease);\n    }\n\n    .focus-item + .focus-item {\n      border-top: 1px solid var(--color-line);\n    }\n\n    .focus-item:hover {\n      background: var(--color-hover);\n    }\n\n    .focus-item.is-current {\n      background: var(--color-active);\n    }\n\n    .focus-body {\n      flex: 1;\n      min-width: 0;\n    }\n\n    .focus-title {\n      font-size: var(--text-base);\n      font-weight: 500;\n      line-height: 1.5;\n      letter-spacing: -0.005em;\n    }\n\n    .focus-item.is-done .focus-title {\n      color: var(--color-muted);\n      text-decoration: line-through;\n      text-decoration-color: var(--color-control);\n    }\n\n    .focus-meta {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      gap: 7px;\n      margin-top: 5px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .focus-item .tag {\n      margin-top: 2px;\n    }\n\n    .focus-foot {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 16px;\n      padding: 10px 12px 10px 20px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .foot-hint {\n      display: flex;\n      align-items: center;\n      gap: 6px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .foot-hint::before {\n      content: \"\";\n      width: 5px;\n      height: 5px;\n      border-radius: 50%;\n      background: var(--color-line-strong);\n    }\n\n    /* 接下来 */\n    .next-item {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      padding: 12px 20px;\n      transition: background var(--dur-fast) var(--ease);\n    }\n\n    .next-list li + li {\n      border-top: 1px solid var(--color-line);\n    }\n\n    .next-item:hover {\n      background: var(--color-hover);\n    }\n\n    .next-body {\n      flex: 1;\n      min-width: 0;\n    }\n\n    .next-title {\n      overflow: hidden;\n      font-size: var(--text-md);\n      line-height: 1.45;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n    }\n\n    .next-meta {\n      margin-top: 3px;\n    }\n\n    .next-when {\n      flex: 0 0 auto;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    /* 日程时间轴 */\n    .tl {\n      padding: 10px 20px 14px;\n    }\n\n    .tl-item {\n      position: relative;\n      display: grid;\n      grid-template-columns: 38px 14px minmax(0, 1fr);\n      align-items: start;\n      gap: 10px;\n      padding: 7px 0;\n    }\n\n    .tl-time {\n      padding-top: 1px;\n      color: var(--color-muted);\n      font-family: var(--font-mono);\n      font-size: var(--text-2xs);\n      line-height: 1.6;\n      text-align: right;\n    }\n\n    .rail {\n      position: relative;\n      align-self: stretch;\n      display: flex;\n      justify-content: center;\n      padding-top: 5px;\n    }\n\n    .rail::before {\n      content: \"\";\n      position: absolute;\n      top: 0;\n      bottom: -7px;\n      left: 50%;\n      width: 1px;\n      background: var(--color-line);\n      transform: translateX(-50%);\n    }\n\n    .tl-item:last-child .rail::before {\n      display: none;\n    }\n\n    .dot {\n      position: relative;\n      z-index: 1;\n      width: 7px;\n      height: 7px;\n      border: 1.5px solid var(--color-surface);\n      border-radius: 50%;\n      background: var(--color-control);\n      box-shadow: 0 0 0 1px var(--color-line-strong);\n    }\n\n    .is-now .dot {\n      width: 9px;\n      height: 9px;\n      margin-top: -1px;\n      border-color: var(--color-surface);\n      background: var(--color-primary);\n      box-shadow: 0 0 0 1px var(--color-primary);\n    }\n\n    .is-open .dot {\n      background: var(--color-surface);\n      box-shadow: 0 0 0 1px var(--color-control);\n    }\n\n    .tl-title {\n      font-size: var(--text-md);\n      line-height: 1.5;\n      color: var(--color-text);\n    }\n\n    .is-past .tl-title {\n      color: var(--color-muted);\n    }\n\n    .is-now .tl-title {\n      font-weight: 600;\n    }\n\n    .tl-meta {\n      margin-top: 2px;\n      color: var(--color-muted);\n      font-size: var(--text-2xs);\n      line-height: 1.5;\n    }\n\n    .now-mark {\n      display: flex;\n      align-items: center;\n      gap: 7px;\n      padding: 3px 0 3px 48px;\n      color: var(--color-accent);\n    }\n\n    .now-time {\n      font-family: var(--font-mono);\n      font-size: var(--text-2xs);\n      font-weight: 600;\n    }\n\n    .now-line {\n      flex: 1;\n      height: 1px;\n      background: var(--color-accent);\n      opacity: 0.35;\n    }\n\n    .now-text {\n      font-size: var(--text-2xs);\n      white-space: nowrap;\n    }\n\n    /* 速记 */\n    .memo-body {\n      padding: 14px 16px 8px;\n    }\n\n    .composer {\n      padding: 10px 10px 8px 12px;\n      border: 1px solid var(--color-line-strong);\n      border-radius: var(--radius-sm);\n      background: var(--color-well);\n      transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);\n    }\n\n    .composer:hover {\n      border-color: var(--color-control);\n    }\n\n    .cm-ghost {\n      margin-bottom: 12px;\n      color: var(--color-muted);\n      font-size: var(--text-sm);\n      line-height: 1.5;\n    }\n\n    .cm-foot {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 8px;\n    }\n\n    .cm-tags {\n      display: flex;\n      gap: 4px;\n    }\n\n    .cm-tags .tag {\n      color: var(--color-muted);\n      cursor: pointer;\n    }\n\n    .cm-tags .tag:hover {\n      background: var(--color-surface-2);\n      color: var(--color-text);\n    }\n\n    .cm-send {\n      display: grid;\n      place-items: center;\n      width: 26px;\n      height: 26px;\n      border-radius: 6px;\n      background: var(--color-primary);\n      color: var(--color-primary-ink);\n      transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);\n    }\n\n    .cm-send:hover {\n      background: var(--color-primary-hover);\n    }\n\n    .cm-send:active {\n      transform: scale(0.94);\n    }\n\n    .memo-list {\n      margin: 6px -6px 0;\n    }\n\n    .memo-item {\n      display: grid;\n      grid-template-areas:\n        \"tag when\"\n        \"text text\";\n      grid-template-columns: auto minmax(0, 1fr);\n      align-items: start;\n      gap: 5px 8px;\n      padding: 9px 6px;\n      border-radius: 6px;\n      transition: background var(--dur-fast) var(--ease);\n    }\n\n    .memo-item:hover {\n      background: var(--color-surface-2);\n    }\n\n    .memo-item .tag {\n      grid-area: tag;\n      margin-top: 1px;\n    }\n\n    .memo-text {\n      grid-area: text;\n      min-width: 0;\n      overflow: hidden;\n      color: var(--color-text-2);\n      font-size: var(--text-sm);\n      line-height: 1.5;\n      display: -webkit-box;\n      -webkit-line-clamp: 2;\n      -webkit-box-orient: vertical;\n    }\n\n    .memo-when {\n      grid-area: when;\n      justify-self: end;\n      margin-top: 2px;\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    @media (max-width: 1180px) {\n      .today-grid {\n        grid-template-columns: minmax(0, 1fr) 320px;\n      }\n    }\n\n    @media (max-width: 1080px) {\n      .today-grid {\n        grid-template-columns: 1fr;\n      }\n\n      .week-meter {\n        width: 100%;\n        max-width: 320px;\n      }\n    }\n\n    @media (max-width: 640px) {\n      .focus-item,\n      .focus-foot,\n      .next-item,\n      .tl,\n      .memo-body {\n        padding-left: 16px;\n        padding-right: 16px;\n      }\n\n      .week-meter {\n        max-width: 100%;\n      }\n    }\n  "},"tasks":{"html":"<div class=\"shell\">\n    <aside class=\"sidebar\" data-status=\"tasks\">\n  <a class=\"brand\" href=\"today.html\">\n    <span class=\"brand-mark\">案</span>\n    <span class=\"brand-text\">\n      <strong>案头</strong>\n      <span>个人工作台</span>\n    </span>\n  </a>\n\n  <p class=\"side-label\">工作台</p>\n  <nav class=\"nav\" aria-label=\"主导航\">\n    <a class=\"nav-item nav-today\" href=\"today.html\">\n      <svg class=\"i nav-icon\"><use href=\"#sun\"/></svg>\n      <span>今日</span>\n      <span class=\"nav-count\">6</span>\n    </a>\n    <a class=\"nav-item nav-tasks\" href=\"tasks.html\">\n      <svg class=\"i nav-icon\"><use href=\"#check-square\"/></svg>\n      <span>任务</span>\n      <span class=\"nav-count\">26</span>\n    </a>\n    <a class=\"nav-item nav-notes\" href=\"notes.html\">\n      <svg class=\"i nav-icon\"><use href=\"#note\"/></svg>\n      <span>备忘</span>\n      <span class=\"nav-count\">24</span>\n    </a>\n    <a class=\"nav-item nav-track\" href=\"track.html\">\n      <svg class=\"i nav-icon\"><use href=\"#compass\"/></svg>\n      <span>追踪</span>\n      <span class=\"nav-count\">4</span>\n    </a>\n  </nav>\n\n  <p class=\"side-label\">项目</p>\n  <div class=\"projects\">\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"work\"></i>\n      <span>澜图 3.0 改版</span>\n      <span class=\"project-count\">9</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"spec\"></i>\n      <span>设计规范手册</span>\n      <span class=\"project-count\">4</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"side\"></i>\n      <span>花间茶事</span>\n      <span class=\"project-count\">6</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"life\"></i>\n      <span>学习与生活</span>\n      <span class=\"project-count\">3</span>\n    </a>\n  </div>\n\n  <div class=\"side-foot\">\n    <div class=\"week-box\">\n      <div class=\"wb-head\">\n        <span class=\"wb-title\">本周</span>\n        <span class=\"wb-range\">12.7 — 12.13</span>\n      </div>\n      <div class=\"wb-days\">\n        <span class=\"wb-day is-done\"><i>一</i></span>\n        <span class=\"wb-day is-done\"><i>二</i></span>\n        <span class=\"wb-day is-done\"><i>三</i></span>\n        <span class=\"wb-day is-done\"><i>四</i></span>\n        <span class=\"wb-day is-today\"><i>五</i></span>\n        <span class=\"wb-day\"><i>六</i></span>\n        <span class=\"wb-day\"><i>日</i></span>\n      </div>\n      <p class=\"wb-note\">本周记录 5 天 · 连续 27 天</p>\n    </div>\n\n    <div class=\"user\">\n      <span class=\"avatar\">杨</span>\n      <span class=\"user-text\">\n        <strong>杨舒</strong>\n        <span>产品设计</span>\n      </span>\n      <button class=\"icon-btn user-more\" type=\"button\" aria-label=\"账户菜单\">\n        <svg class=\"i i-16\"><use href=\"#more\"/></svg>\n      </button>\n    </div>\n  </div>\n</aside>\n\n\n\n\n    <div class=\"main\">\n      <header class=\"topbar\" data-status=\"tasks\">\n  <div class=\"crumb\">\n    <span class=\"crumb-root\">工作台</span>\n    <span class=\"slash\" aria-hidden=\"true\"></span>\n    <span class=\"crumb-current\">任务</span>\n  </div>\n\n  <div class=\"topbar-right\">\n    <div class=\"theme-switch\" role=\"group\" aria-label=\"切换风格\">\n      <span class=\"ts-label\">风格</span>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"minimal\" title=\"极简白\" aria-label=\"极简白\"\n        style=\"--sw-a:#18181B;--sw-b:#2563EB\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"tech\" title=\"专业科技\" aria-label=\"专业科技\"\n        style=\"--sw-a:#2457F5;--sw-b:#0F8F8E\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"cream\" title=\"奶油风\" aria-label=\"奶油风\"\n        style=\"--sw-a:#8C5E3C;--sw-b:#E7C9A6\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"brutal\" title=\"粗野主义\" aria-label=\"粗野主义\"\n        style=\"--sw-a:#000000;--sw-b:#FF5C39\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"glass\" title=\"玻璃质感\" aria-label=\"玻璃质感\"\n        style=\"--sw-a:#CC4520;--sw-b:#2B6CB0\"><i></i></button>\n    </div>\n\n    <button class=\"search\" type=\"button\" aria-label=\"搜索\">\n      <svg class=\"i i-16\"><use href=\"#search\"/></svg>\n      <span class=\"search-text\">搜索任务、备忘</span>\n      <kbd>⌘K</kbd>\n    </button>\n\n    <a class=\"btn btn-dark\" href=\"notes.html?state=new\">\n      <svg class=\"i i-14\"><use href=\"#plus\"/></svg>\n      快速记录\n    </a>\n\n    <button class=\"icon-btn bell\" type=\"button\" aria-label=\"通知\">\n      <svg class=\"i\"><use href=\"#bell\"/></svg>\n      <span class=\"badge-dot\"></span>\n    </button>\n  </div>\n\n  <nav class=\"mobile-nav\" aria-label=\"移动端导航\">\n    <a class=\"m-today\" href=\"today.html\">今日<span>6</span></a>\n    <a class=\"m-tasks\" href=\"tasks.html\">任务<span>26</span></a>\n    <a class=\"m-notes\" href=\"notes.html\">备忘<span>24</span></a>\n    <a class=\"m-track\" href=\"track.html\">追踪</a>\n  </nav>\n</header>\n\n\n\n\n      <div class=\"page\">\n        <header class=\"page-head\">\n          <div>\n            <p class=\"eyebrow\">任务 · 4 个项目 · 26 件在进行</p>\n            <h1 class=\"page-title\">26 件事在手，2 件已经逾期。</h1>\n            <p class=\"page-sub\">按截止日期排好了。先还欠账，再把今天收尾，周六之前清掉本周的 12 件。</p>\n          </div>\n          <div class=\"head-actions\">\n            <button class=\"btn btn-line\" type=\"button\">\n              <svg class=\"i i-14\"><use href=\"#filter\"/></svg>\n              筛选\n            </button>\n            <button class=\"btn btn-dark\" type=\"button\">\n              <svg class=\"i i-14\"><use href=\"#plus\"/></svg>\n              新建任务\n            </button>\n          </div>\n        </header>\n\n        <div class=\"filters\">\n          <div class=\"chips\">\n            <button class=\"chip is-on\" type=\"button\">全部 <span>26</span></button>\n            <button class=\"chip\" type=\"button\">今天 <span>6</span></button>\n            <button class=\"chip\" type=\"button\">本周 <span>13</span></button>\n            <button class=\"chip\" type=\"button\">已逾期 <span>2</span></button>\n          </div>\n          <div class=\"filter-right\">\n            <button class=\"sort-btn\" type=\"button\">\n              按截止日期\n              <svg class=\"i i-12\"><use href=\"#chevron-down\"/></svg>\n            </button>\n            <span class=\"view-toggle\">\n              <button class=\"is-on\" type=\"button\" aria-label=\"列表视图\">\n                <svg class=\"i i-16\"><use href=\"#list\"/></svg>\n              </button>\n              <button type=\"button\" aria-label=\"看板视图\">\n                <svg class=\"i i-16\"><use href=\"#board\"/></svg>\n              </button>\n            </span>\n          </div>\n        </div>\n\n        <div class=\"tasks-layout\">\n          <div class=\"tasks-col\">\n            <section class=\"task-group\">\n              <div class=\"group-head\">\n                <span class=\"group-title\"><i class=\"gdot gdot-danger\"></i>已逾期</span>\n                <span class=\"group-count\">2 件</span>\n              </div>\n              <div class=\"card task-card\">\n                <ul>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">补交上周的项目周报</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>陈默在等</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-1\">P1</span>\n                    <span class=\"task-due is-over\">逾期 2 天</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">和工厂确认茶几的包装尺寸</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"side\"></i>花间茶事</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>样图已发，等回复</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due is-over\">逾期 1 天</span>\n                  </li>\n                </ul>\n              </div>\n            </section>\n\n            <section class=\"task-group\">\n              <div class=\"group-head\">\n                <span class=\"group-title\"><i class=\"gdot\"></i>今天 · 12 月 11 日</span>\n                <span class=\"group-count\">6 件 · 1 件已完成</span>\n              </div>\n              <div class=\"card task-card\">\n                <ul>\n                  <li class=\"task-row is-active\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">完成「首页改版」的交互走查</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                        <i class=\"sep-dot\"></i>\n                        <span class=\"meta-link\"><svg class=\"i i-12\"><use href=\"#note\"/></svg>2 条备忘</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-1\">P1</span>\n                    <span class=\"task-due is-today\">今天 18:00</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">把规范手册第 4 章的截图补齐</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"spec\"></i>设计规范手册</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>还差 6 张</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due is-today\">今天 18:00</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">写本周周报</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>工作日常</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>记得附走查结论</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due\">今天 17:00</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">数据看板对齐（开会）</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>与陈默 · 45 分钟</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-3\">P3</span>\n                    <span class=\"task-due\">今天 14:30</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">回复陈默在评审文档里的 6 条意见</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>3 条已回复</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due\">今天 16:00</span>\n                  </li>\n                  <li class=\"task-row is-done\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\" checked>\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">把上周评审的两个决定写进任务清单</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>11:20 完成</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-3\">P3</span>\n                    <span class=\"task-due\">今天 11:20</span>\n                  </li>\n                </ul>\n              </div>\n            </section>\n\n            <section class=\"task-group\">\n              <div class=\"group-head\">\n                <span class=\"group-title\"><i class=\"gdot gdot-light\"></i>明天 · 12 月 12 日</span>\n                <span class=\"group-count\">3 件</span>\n              </div>\n              <div class=\"card task-card\">\n                <ul>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">整理设计系统里重复的颜色变量</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"spec\"></i>设计规范手册</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>约 1.5 小时</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due\">明天</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">给规范补两个「不该这么做」的反例</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"spec\"></i>设计规范手册</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>第 4 章</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-3\">P3</span>\n                    <span class=\"task-due\">明天</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">把交互走查的结论发到项目群</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>等今天走查结束</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due\">明天</span>\n                  </li>\n                </ul>\n              </div>\n            </section>\n\n            <section class=\"task-group\">\n              <div class=\"group-head\">\n                <span class=\"group-title\"><i class=\"gdot gdot-light\"></i>本周剩余</span>\n                <span class=\"group-count\">4 件</span>\n              </div>\n              <div class=\"card task-card\">\n                <ul>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">回访 3 位内测用户，记录原话</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span>\n                        <i class=\"sep-dot\"></i>\n                        <span class=\"meta-link\"><svg class=\"i i-12\"><use href=\"#link\"/></svg>内测名单</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-1\">P1</span>\n                    <span class=\"task-due\">周六 12.13</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">把茶几的样图发给工厂确认</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"side\"></i>花间茶事</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>3 张图已修好</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due\">12.15</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">准备下周一的设计分享（20 分钟）</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"spec\"></i>设计规范手册</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>讲「怎么删功能」</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-2\">P2</span>\n                    <span class=\"task-due\">12.15</span>\n                  </li>\n                  <li class=\"task-row\">\n                    <label class=\"check\">\n                      <input type=\"checkbox\">\n                      <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                    </label>\n                    <div class=\"task-main\">\n                      <p class=\"task-title\">把 12 月的灵感备忘归一次类</p>\n                      <p class=\"task-meta\">\n                        <span class=\"proj\"><i class=\"proj-dot\" data-proj=\"life\"></i>学习与生活</span>\n                        <i class=\"sep-dot\"></i>\n                        <span>24 条备忘里挑 5 条</span>\n                      </p>\n                    </div>\n                    <span class=\"prio prio-3\">P3</span>\n                    <span class=\"task-due\">12.18</span>\n                  </li>\n                </ul>\n              </div>\n            </section>\n\n            <button class=\"card more-row\" type=\"button\">\n              <span class=\"more-title\">以后 · 11 件</span>\n              <span class=\"more-sub\">下个月再说</span>\n              <svg class=\"i i-16\"><use href=\"#chevron-down\"/></svg>\n            </button>\n          </div>\n\n          <aside class=\"detail-col\">\n            <section class=\"card detail\">\n              <div class=\"card-head\">\n                <h2 class=\"card-title\">任务详情</h2>\n                <button class=\"icon-btn\" type=\"button\" aria-label=\"更多操作\">\n                  <svg class=\"i i-16\"><use href=\"#more\"/></svg>\n                </button>\n              </div>\n\n              <div class=\"detail-body\">\n                <div class=\"dt-title-row\">\n                  <label class=\"check\">\n                    <input type=\"checkbox\">\n                    <span class=\"box\"><svg class=\"i i-14\"><use href=\"#check\"/></svg></span>\n                  </label>\n                  <p class=\"dt-title\">完成「首页改版」的交互走查</p>\n                </div>\n\n                <div class=\"dt-tags\">\n                  <span class=\"tag tag-ink\">P1</span>\n                  <span class=\"tag tag-line\">进行中</span>\n                  <span class=\"tag tag-line\">设计</span>\n                </div>\n\n                <dl class=\"dt-meta\">\n                  <div>\n                    <dt>项目</dt>\n                    <dd><span class=\"proj\"><i class=\"proj-dot\" data-proj=\"work\"></i>澜图 3.0 改版</span></dd>\n                  </div>\n                  <div>\n                    <dt>截止</dt>\n                    <dd class=\"is-strong\">今天 18:00</dd>\n                  </div>\n                  <div>\n                    <dt>预计</dt>\n                    <dd>2 小时</dd>\n                  </div>\n                  <div>\n                    <dt>创建</dt>\n                    <dd>12 月 3 日</dd>\n                  </div>\n                </dl>\n\n                <div class=\"dt-block\">\n                  <div class=\"dt-block-head\">\n                    <span class=\"dt-block-title\">子任务</span>\n                    <span class=\"dt-block-count\">2 / 4</span>\n                  </div>\n                  <div class=\"bar dt-bar\"><i style=\"width: 50%\"></i></div>\n                  <ul class=\"sub-list\">\n                    <li class=\"is-done\">\n                      <label class=\"check check-sm\">\n                        <input type=\"checkbox\" checked>\n                        <span class=\"box\"><svg class=\"i i-12\"><use href=\"#check\"/></svg></span>\n                      </label>\n                      <span>桌面宽度：导航和内容区的比例</span>\n                    </li>\n                    <li class=\"is-done\">\n                      <label class=\"check check-sm\">\n                        <input type=\"checkbox\" checked>\n                        <span class=\"box\"><svg class=\"i i-12\"><use href=\"#check\"/></svg></span>\n                      </label>\n                      <span>首屏信息密度：一屏能看完吗</span>\n                    </li>\n                    <li>\n                      <label class=\"check check-sm\">\n                        <input type=\"checkbox\">\n                        <span class=\"box\"><svg class=\"i i-12\"><use href=\"#check\"/></svg></span>\n                      </label>\n                      <span>键盘操作与焦点顺序</span>\n                    </li>\n                    <li>\n                      <label class=\"check check-sm\">\n                        <input type=\"checkbox\">\n                        <span class=\"box\"><svg class=\"i i-12\"><use href=\"#check\"/></svg></span>\n                      </label>\n                      <span>空状态和加载状态</span>\n                    </li>\n                  </ul>\n                </div>\n\n                <div class=\"dt-block\">\n                  <div class=\"dt-block-head\">\n                    <span class=\"dt-block-title\">关联备忘</span>\n                    <a class=\"link\" href=\"notes.html\">2 条</a>\n                  </div>\n                  <ul class=\"rel-list\">\n                    <li>\n                      <a href=\"notes.html\">\n                        <span class=\"tag tag-line\">灵感</span>\n                        <span class=\"rel-text\">首页可以试试「先看一件」而不是「看全部」</span>\n                      </a>\n                    </li>\n                    <li>\n                      <a href=\"notes.html\">\n                        <span class=\"tag tag-line\">会议</span>\n                        <span class=\"rel-text\">评审里三个判断：先减功能、再谈视觉、最后排期</span>\n                      </a>\n                    </li>\n                  </ul>\n                </div>\n              </div>\n\n              <div class=\"detail-foot\">\n                <button class=\"btn btn-dark dt-focus\" type=\"button\">\n                  <svg class=\"i i-14\"><use href=\"#play\"/></svg>\n                  开始专注\n                </button>\n                <button class=\"btn btn-line\" type=\"button\">标记完成</button>\n              </div>\n            </section>\n          </aside>\n        </div>\n      </div>\n    </div>\n  </div>","css":"\n    .filters {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 16px;\n      margin-bottom: 4px;\n    }\n\n    .chips {\n      display: flex;\n      gap: 6px;\n    }\n\n    .chip {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      height: 32px;\n      padding: 0 12px;\n      border: 1px solid transparent;\n      border-radius: 8px;\n      color: var(--color-text-2);\n      font-size: var(--text-sm);\n      transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);\n    }\n\n    .chip span {\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    .chip:hover {\n      background: var(--color-surface-2);\n    }\n\n    .chip.is-on {\n      background: var(--color-primary);\n      color: var(--color-primary-ink);\n    }\n\n    .chip.is-on span {\n      color: var(--color-primary-ink-soft);\n    }\n\n    .filter-right {\n      display: flex;\n      align-items: center;\n      gap: 10px;\n    }\n\n    .sort-btn {\n      display: inline-flex;\n      align-items: center;\n      gap: 5px;\n      height: 32px;\n      padding: 0 6px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      border-radius: 6px;\n    }\n\n    .sort-btn:hover {\n      background: var(--color-surface-2);\n      color: var(--color-text);\n    }\n\n    .view-toggle {\n      display: inline-flex;\n      padding: 2px;\n      border: 1px solid var(--color-line);\n      border-radius: 8px;\n      background: var(--color-surface);\n    }\n\n    .view-toggle button {\n      display: grid;\n      place-items: center;\n      width: 28px;\n      height: 26px;\n      border-radius: 5px;\n      color: var(--color-faint);\n    }\n\n    .view-toggle button:hover {\n      color: var(--color-text);\n    }\n\n    .view-toggle button.is-on {\n      background: var(--color-surface-2);\n      color: var(--color-text);\n    }\n\n    /* 两栏 */\n    .tasks-layout {\n      display: grid;\n      grid-template-columns: minmax(0, 1fr) 360px;\n      align-items: start;\n      gap: 20px;\n      margin-top: 14px;\n    }\n\n    .tasks-col {\n      display: flex;\n      flex-direction: column;\n      min-width: 0;\n    }\n\n    .task-group + .task-group {\n      margin-top: 18px;\n    }\n\n    .group-head {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      padding: 0 4px 9px;\n    }\n\n    .group-title {\n      display: inline-flex;\n      align-items: center;\n      gap: 7px;\n      font-size: var(--text-sm);\n      font-weight: 600;\n    }\n\n    .gdot {\n      width: 6px;\n      height: 6px;\n      border-radius: 2px;\n      background: var(--color-primary);\n    }\n\n    .gdot-light {\n      background: var(--color-line-strong);\n    }\n\n    .gdot-danger {\n      background: var(--color-danger);\n    }\n\n    .group-count {\n      margin-left: auto;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .task-card {\n      overflow: hidden;\n    }\n\n    .task-row {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      padding: 13px 16px;\n      transition: background var(--dur-fast) var(--ease);\n    }\n\n    .task-card li + li {\n      border-top: 1px solid var(--color-line);\n    }\n\n    .task-row:hover {\n      background: var(--color-hover);\n    }\n\n    .task-row.is-active {\n      background: var(--color-active);\n      box-shadow: inset 2px 0 0 var(--color-text);\n    }\n\n    .task-main {\n      flex: 1;\n      min-width: 0;\n    }\n\n    .task-title {\n      overflow: hidden;\n      font-size: var(--text-md);\n      font-weight: 500;\n      line-height: 1.45;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n    }\n\n    .task-row.is-done .task-title {\n      color: var(--color-muted);\n      font-weight: 400;\n      text-decoration: line-through;\n      text-decoration-color: var(--color-control);\n    }\n\n    .task-meta {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      gap: 7px;\n      margin-top: 3px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .meta-link {\n      display: inline-flex;\n      align-items: center;\n      gap: 3px;\n    }\n\n    .prio {\n      flex: 0 0 auto;\n      width: 20px;\n      font-size: var(--text-2xs);\n      font-weight: 600;\n      letter-spacing: 0.02em;\n    }\n\n    .prio-1 {\n      color: var(--color-danger);\n    }\n\n    .prio-2 {\n      color: var(--color-warning);\n    }\n\n    .prio-3 {\n      color: var(--color-faint);\n      font-weight: 500;\n    }\n\n    .task-due {\n      flex: 0 0 auto;\n      width: 72px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      text-align: right;\n      white-space: nowrap;\n    }\n\n    .task-due.is-over {\n      color: var(--color-danger);\n    }\n\n    .task-due.is-today {\n      color: var(--color-text-2);\n      font-weight: 500;\n    }\n\n    .is-done .task-due {\n      color: var(--color-faint);\n    }\n\n    .more-row {\n      display: flex;\n      align-items: center;\n      gap: 10px;\n      width: 100%;\n      margin-top: 18px;\n      padding: 15px 16px;\n      color: var(--color-muted);\n      text-align: left;\n      transition: background var(--dur-fast) var(--ease);\n    }\n\n    .more-row:hover {\n      background: var(--color-hover);\n    }\n\n    .more-title {\n      font-size: var(--text-sm);\n      font-weight: 500;\n      color: var(--color-text-2);\n    }\n\n    .more-sub {\n      font-size: var(--text-xs);\n    }\n\n    .more-row .i {\n      margin-left: auto;\n    }\n\n    /* 详情面板 */\n    .detail-col {\n      position: sticky;\n      top: 76px;\n      min-width: 0;\n    }\n\n    .detail {\n      display: flex;\n      flex-direction: column;\n      max-height: calc(100vh - 100px);\n      overflow: hidden;\n    }\n\n    .detail .card-head {\n      padding: 14px 18px;\n    }\n\n    .detail-body {\n      flex: 1 1 auto;\n      min-height: 0;\n      overflow-y: auto;\n      padding: 18px;\n    }\n\n    .dt-title-row {\n      display: flex;\n      align-items: flex-start;\n      gap: 12px;\n    }\n\n    .dt-title {\n      flex: 1;\n      min-width: 0;\n      font-size: var(--text-lg);\n      font-weight: 600;\n      line-height: 1.45;\n      letter-spacing: -0.01em;\n    }\n\n    .dt-tags {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 5px;\n      margin: 12px 0 0 36px;\n    }\n\n    .dt-meta {\n      margin: 18px 0 0;\n      padding-top: 14px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .dt-meta > div {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      padding: 5px 0;\n    }\n\n    .dt-meta dt {\n      width: 44px;\n      flex: 0 0 auto;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .dt-meta dd {\n      margin: 0;\n      min-width: 0;\n      font-size: var(--text-sm);\n    }\n\n    .dt-meta dd.is-strong {\n      font-weight: 500;\n    }\n\n    .dt-block {\n      margin-top: 16px;\n      padding-top: 14px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .dt-block-head {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 8px;\n    }\n\n    .dt-block-title {\n      font-size: var(--text-sm);\n      font-weight: 600;\n    }\n\n    .dt-block-count {\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    .dt-bar {\n      margin-top: 9px;\n      height: 4px;\n    }\n\n    .sub-list {\n      display: flex;\n      flex-direction: column;\n      gap: 2px;\n      margin-top: 8px;\n    }\n\n    .sub-list li {\n      display: flex;\n      align-items: flex-start;\n      gap: 9px;\n      padding: 5px 0;\n      color: var(--color-text-2);\n      font-size: var(--text-sm);\n      line-height: 1.5;\n    }\n\n    .sub-list .check {\n      margin-top: 1px;\n    }\n\n    .sub-list li.is-done span {\n      color: var(--color-muted);\n      text-decoration: line-through;\n      text-decoration-color: var(--color-control);\n    }\n\n    .rel-list {\n      display: flex;\n      flex-direction: column;\n      gap: 2px;\n      margin-top: 8px;\n    }\n\n    .rel-list a {\n      display: flex;\n      align-items: flex-start;\n      gap: 8px;\n      padding: 7px 8px;\n      margin: 0 -8px;\n      border-radius: 6px;\n      transition: background var(--dur-fast) var(--ease);\n    }\n\n    .rel-list a:hover {\n      background: var(--color-surface-2);\n    }\n\n    .rel-list .tag {\n      flex: 0 0 auto;\n      margin-top: 1px;\n    }\n\n    .rel-text {\n      color: var(--color-text-2);\n      font-size: var(--text-sm);\n      line-height: 1.5;\n    }\n\n    .detail-foot {\n      display: flex;\n      gap: 8px;\n      padding: 12px 18px 16px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .detail-foot .btn {\n      flex: 1;\n    }\n\n    @media (max-width: 1180px) {\n      .tasks-layout {\n        grid-template-columns: minmax(0, 1fr) 320px;\n      }\n\n      .detail-col {\n        position: static;\n      }\n\n      .detail {\n        max-height: none;\n      }\n\n      .detail-body {\n        overflow: visible;\n      }\n    }\n\n    @media (max-width: 1020px) {\n      .tasks-layout {\n        grid-template-columns: 1fr;\n      }\n\n      .detail-col {\n        position: static;\n      }\n\n      .detail {\n        max-height: none;\n      }\n\n      .detail-body {\n        overflow: visible;\n      }\n    }\n\n    @media (max-width: 640px) {\n      .filters {\n        flex-wrap: wrap;\n      }\n\n      .chips {\n        width: 100%;\n        overflow-x: auto;\n      }\n\n      .task-row {\n        padding: 12px;\n      }\n\n      .task-due {\n        width: auto;\n      }\n\n      .prio {\n        display: none;\n      }\n    }\n  "},"notes":{"html":"<div class=\"shell\">\n    <aside class=\"sidebar\" data-status=\"notes\">\n  <a class=\"brand\" href=\"today.html\">\n    <span class=\"brand-mark\">案</span>\n    <span class=\"brand-text\">\n      <strong>案头</strong>\n      <span>个人工作台</span>\n    </span>\n  </a>\n\n  <p class=\"side-label\">工作台</p>\n  <nav class=\"nav\" aria-label=\"主导航\">\n    <a class=\"nav-item nav-today\" href=\"today.html\">\n      <svg class=\"i nav-icon\"><use href=\"#sun\"/></svg>\n      <span>今日</span>\n      <span class=\"nav-count\">6</span>\n    </a>\n    <a class=\"nav-item nav-tasks\" href=\"tasks.html\">\n      <svg class=\"i nav-icon\"><use href=\"#check-square\"/></svg>\n      <span>任务</span>\n      <span class=\"nav-count\">26</span>\n    </a>\n    <a class=\"nav-item nav-notes\" href=\"notes.html\">\n      <svg class=\"i nav-icon\"><use href=\"#note\"/></svg>\n      <span>备忘</span>\n      <span class=\"nav-count\">24</span>\n    </a>\n    <a class=\"nav-item nav-track\" href=\"track.html\">\n      <svg class=\"i nav-icon\"><use href=\"#compass\"/></svg>\n      <span>追踪</span>\n      <span class=\"nav-count\">4</span>\n    </a>\n  </nav>\n\n  <p class=\"side-label\">项目</p>\n  <div class=\"projects\">\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"work\"></i>\n      <span>澜图 3.0 改版</span>\n      <span class=\"project-count\">9</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"spec\"></i>\n      <span>设计规范手册</span>\n      <span class=\"project-count\">4</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"side\"></i>\n      <span>花间茶事</span>\n      <span class=\"project-count\">6</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"life\"></i>\n      <span>学习与生活</span>\n      <span class=\"project-count\">3</span>\n    </a>\n  </div>\n\n  <div class=\"side-foot\">\n    <div class=\"week-box\">\n      <div class=\"wb-head\">\n        <span class=\"wb-title\">本周</span>\n        <span class=\"wb-range\">12.7 — 12.13</span>\n      </div>\n      <div class=\"wb-days\">\n        <span class=\"wb-day is-done\"><i>一</i></span>\n        <span class=\"wb-day is-done\"><i>二</i></span>\n        <span class=\"wb-day is-done\"><i>三</i></span>\n        <span class=\"wb-day is-done\"><i>四</i></span>\n        <span class=\"wb-day is-today\"><i>五</i></span>\n        <span class=\"wb-day\"><i>六</i></span>\n        <span class=\"wb-day\"><i>日</i></span>\n      </div>\n      <p class=\"wb-note\">本周记录 5 天 · 连续 27 天</p>\n    </div>\n\n    <div class=\"user\">\n      <span class=\"avatar\">杨</span>\n      <span class=\"user-text\">\n        <strong>杨舒</strong>\n        <span>产品设计</span>\n      </span>\n      <button class=\"icon-btn user-more\" type=\"button\" aria-label=\"账户菜单\">\n        <svg class=\"i i-16\"><use href=\"#more\"/></svg>\n      </button>\n    </div>\n  </div>\n</aside>\n\n\n\n\n    <div class=\"main\">\n      <header class=\"topbar\" data-status=\"notes\">\n  <div class=\"crumb\">\n    <span class=\"crumb-root\">工作台</span>\n    <span class=\"slash\" aria-hidden=\"true\"></span>\n    <span class=\"crumb-current\">备忘</span>\n  </div>\n\n  <div class=\"topbar-right\">\n    <div class=\"theme-switch\" role=\"group\" aria-label=\"切换风格\">\n      <span class=\"ts-label\">风格</span>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"minimal\" title=\"极简白\" aria-label=\"极简白\"\n        style=\"--sw-a:#18181B;--sw-b:#2563EB\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"tech\" title=\"专业科技\" aria-label=\"专业科技\"\n        style=\"--sw-a:#2457F5;--sw-b:#0F8F8E\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"cream\" title=\"奶油风\" aria-label=\"奶油风\"\n        style=\"--sw-a:#8C5E3C;--sw-b:#E7C9A6\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"brutal\" title=\"粗野主义\" aria-label=\"粗野主义\"\n        style=\"--sw-a:#000000;--sw-b:#FF5C39\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"glass\" title=\"玻璃质感\" aria-label=\"玻璃质感\"\n        style=\"--sw-a:#CC4520;--sw-b:#2B6CB0\"><i></i></button>\n    </div>\n\n    <button class=\"search\" type=\"button\" aria-label=\"搜索\">\n      <svg class=\"i i-16\"><use href=\"#search\"/></svg>\n      <span class=\"search-text\">搜索任务、备忘</span>\n      <kbd>⌘K</kbd>\n    </button>\n\n    <a class=\"btn btn-dark\" href=\"notes.html?state=new\">\n      <svg class=\"i i-14\"><use href=\"#plus\"/></svg>\n      快速记录\n    </a>\n\n    <button class=\"icon-btn bell\" type=\"button\" aria-label=\"通知\">\n      <svg class=\"i\"><use href=\"#bell\"/></svg>\n      <span class=\"badge-dot\"></span>\n    </button>\n  </div>\n\n  <nav class=\"mobile-nav\" aria-label=\"移动端导航\">\n    <a class=\"m-today\" href=\"today.html\">今日<span>6</span></a>\n    <a class=\"m-tasks\" href=\"tasks.html\">任务<span>26</span></a>\n    <a class=\"m-notes\" href=\"notes.html\">备忘<span>24</span></a>\n    <a class=\"m-track\" href=\"track.html\">追踪</a>\n  </nav>\n</header>\n\n\n\n\n      <div class=\"page\">\n        <header class=\"page-head\">\n          <div class=\"head-default\">\n            <p class=\"eyebrow\">备忘 · 24 条 · 上次整理 12.08</p>\n            <h1 class=\"page-title\">想到的，都先放这里。</h1>\n            <p class=\"page-sub\">每周五花 10 分钟整理一次。能被行动的，就转成任务；不能的，就留在这里慢慢长。</p>\n          </div>\n          <div class=\"head-new\">\n            <p class=\"eyebrow\">备忘 · 新建</p>\n            <h1 class=\"page-title\">先写下来，再想放在哪。</h1>\n            <p class=\"page-sub\">不用起标题，不用选标签。写完保存，之后再整理。</p>\n          </div>\n\n          <div class=\"head-actions head-actions-default\">\n            <button class=\"btn btn-line\" type=\"button\">\n              <svg class=\"i i-14\"><use href=\"#list\"/></svg>\n              整理待整理\n            </button>\n            <a class=\"btn btn-dark\" href=\"notes.html?state=new\">\n              <svg class=\"i i-14\"><use href=\"#plus\"/></svg>\n              新建备忘\n            </a>\n          </div>\n          <div class=\"head-actions head-actions-new\">\n            <a class=\"btn btn-ghost\" href=\"notes.html\">\n              <svg class=\"i i-14\"><use href=\"#chevron-right\"/></svg>\n              返回备忘录\n            </a>\n          </div>\n        </header>\n\n        <div class=\"notes-layout\">\n          <section class=\"list-col\">\n            <div class=\"list-tools\">\n              <button class=\"list-search\" type=\"button\">\n                <svg class=\"i i-16\"><use href=\"#search\"/></svg>\n                搜索备忘\n                <kbd>⌘K</kbd>\n              </button>\n              <button class=\"icon-btn list-filter\" type=\"button\" aria-label=\"筛选\">\n                <svg class=\"i i-16\"><use href=\"#filter\"/></svg>\n              </button>\n            </div>\n\n            <div class=\"chips notes-chips\">\n              <button class=\"nchip is-on\" type=\"button\">全部 <span>24</span></button>\n              <button class=\"nchip\" type=\"button\">灵感 <span>9</span></button>\n              <button class=\"nchip\" type=\"button\">会议 <span>6</span></button>\n              <button class=\"nchip\" type=\"button\">读书 <span>5</span></button>\n              <button class=\"nchip\" type=\"button\">待整理 <span>4</span></button>\n            </div>\n\n            <div class=\"card note-list\">\n              <a class=\"note-item is-active\" href=\"notes.html\">\n                <div class=\"ni-top\">\n                  <span class=\"tag tag-soft\">会议</span>\n                  <time class=\"ni-time\">今天 09:42</time>\n                </div>\n                <p class=\"ni-title\">12 月产品评审的三个判断</p>\n                <p class=\"ni-preview\">先减功能，再谈视觉，最后排期。照着删，比加东西难。</p>\n              </a>\n              <a class=\"note-item\" href=\"notes.html\">\n                <div class=\"ni-top\">\n                  <span class=\"tag tag-line\">灵感</span>\n                  <time class=\"ni-time\">今天 08:15</time>\n                </div>\n                <p class=\"ni-title\">首页可以试试「先看一件」</p>\n                <p class=\"ni-preview\">把「继续上次」放到最上面，其他入口收进二级页。</p>\n              </a>\n              <a class=\"note-item\" href=\"notes.html\">\n                <div class=\"ni-top\">\n                  <span class=\"tag tag-line\">待整理</span>\n                  <time class=\"ni-time\">昨天 21:30</time>\n                </div>\n                <p class=\"ni-title\">三件想做但还没排期的事</p>\n                <p class=\"ni-preview\">茶几打样流程清单 / 重写首页空状态 / 录一条演示视频。</p>\n              </a>\n              <a class=\"note-item\" href=\"notes.html\">\n                <div class=\"ni-top\">\n                  <span class=\"tag tag-line\">读书</span>\n                  <time class=\"ni-time\">12.08</time>\n                </div>\n                <p class=\"ni-title\">《设计中的设计》摘抄</p>\n                <p class=\"ni-preview\">留白不是没有，是让东西有地方呼吸。</p>\n              </a>\n              <a class=\"note-item\" href=\"notes.html\">\n                <div class=\"ni-top\">\n                  <span class=\"tag tag-soft\">会议</span>\n                  <time class=\"ni-time\">12.05</time>\n                </div>\n                <p class=\"ni-title\">和工厂聊包装：三个约束</p>\n                <p class=\"ni-preview\">成本不超过 18 元、运输不能压坏、开箱要能慢慢拆。</p>\n              </a>\n              <a class=\"note-item\" href=\"notes.html\">\n                <div class=\"ni-top\">\n                  <span class=\"tag tag-line\">灵感</span>\n                  <time class=\"ni-time\">12.02</time>\n                </div>\n                <p class=\"ni-title\">关于「长期追踪」的一点想法</p>\n                <p class=\"ni-preview\">记录本身就是反馈，连续天数比完成数更能留住人。</p>\n              </a>\n            </div>\n\n            <p class=\"list-foot\">共 24 条 · 本周新增 7 条</p>\n          </section>\n\n          <article class=\"card ed ed-doc\">\n            <div class=\"ed-head\">\n              <div class=\"ed-crumb\">\n                <svg class=\"i i-14\"><use href=\"#note\"/></svg>\n                <span>备忘</span>\n                <span class=\"ed-slash\" aria-hidden=\"true\"></span>\n                <span class=\"ed-crumb-now\">会议</span>\n              </div>\n              <div class=\"ed-head-right\">\n                <span class=\"ed-saved\">\n                  <svg class=\"i i-12\"><use href=\"#check\"/></svg>\n                  已保存\n                </span>\n                <button class=\"icon-btn\" type=\"button\" aria-label=\"更多操作\">\n                  <svg class=\"i i-16\"><use href=\"#more\"/></svg>\n                </button>\n              </div>\n            </div>\n\n            <div class=\"ed-content\">\n              <h2 class=\"ed-title\">12 月产品评审的<br>三个判断</h2>\n              <p class=\"ed-meta\">\n                12 月 9 日 · 09:42\n                <i class=\"sep-dot\"></i>\n                486 字\n                <i class=\"sep-dot\"></i>\n                关联 2 件任务\n              </p>\n\n              <p class=\"ed-para\">评审到第三轮，大家开始争细节。我试着把问题拉回「这次到底要做什么」，最后留下三个判断，写在下面，后面照着删。</p>\n\n              <h3 class=\"ed-h\">一、先减功能，再谈视觉</h3>\n              <p class=\"ed-para\">首页现在有 7 个入口。这次只保留「继续上次」和「新建」，其余收进二级页。少一个入口，比多一个动效更有用。</p>\n\n              <blockquote class=\"ed-quote\">如果一屏讲不完，就是内容还没想清楚。<br>——评审时记下的一句</blockquote>\n\n              <h3 class=\"ed-h\">二、把「进度」放到首屏</h3>\n              <p class=\"ed-para\">数据看板下周一要给陈默看，所以至少把「本周完成数」和「逾期数」放上去，其余先不放进首屏。</p>\n\n              <ul class=\"ed-checks\">\n                <li>\n                  <label class=\"check check-sm\">\n                    <input type=\"checkbox\" checked>\n                    <span class=\"box\"><svg class=\"i i-12\"><use href=\"#check\"/></svg></span>\n                  </label>\n                  <span>主操作路径只保留一条</span>\n                </li>\n                <li>\n                  <label class=\"check check-sm\">\n                    <input type=\"checkbox\" checked>\n                    <span class=\"box\"><svg class=\"i i-12\"><use href=\"#check\"/></svg></span>\n                  </label>\n                  <span>首屏显示进度，而不是入口</span>\n                </li>\n                <li>\n                  <label class=\"check check-sm\">\n                    <input type=\"checkbox\">\n                    <span class=\"box\"><svg class=\"i i-12\"><use href=\"#check\"/></svg></span>\n                  </label>\n                  <span>空状态写清楚下一步做什么</span>\n                </li>\n              </ul>\n\n              <div class=\"ed-rel\">\n                <p class=\"ed-rel-title\">关联任务</p>\n                <div class=\"rel-chips\">\n                  <a class=\"rel-chip\" href=\"tasks.html\">\n                    <svg class=\"i i-14\"><use href=\"#check-square\"/></svg>\n                    <span class=\"rel-chip-text\">完成「首页改版」的交互走查</span>\n                    <span class=\"rel-chip-when\">今天 18:00</span>\n                  </a>\n                  <a class=\"rel-chip\" href=\"tasks.html\">\n                    <svg class=\"i i-14\"><use href=\"#check-square\"/></svg>\n                    <span class=\"rel-chip-text\">回复陈默的 6 条评审意见</span>\n                    <span class=\"rel-chip-when\">今天 16:00</span>\n                  </a>\n                </div>\n              </div>\n            </div>\n\n            <div class=\"ed-foot\">\n              <p class=\"ed-foot-meta\">今天 10:12 最后保存 · 草稿自动存</p>\n              <div class=\"ed-foot-actions\">\n                <button class=\"btn btn-ghost btn-sm\" type=\"button\">归档</button>\n                <button class=\"btn btn-line btn-sm\" type=\"button\">\n                  <svg class=\"i i-12\"><use href=\"#check-square\"/></svg>\n                  转为任务\n                </button>\n              </div>\n            </div>\n          </article>\n\n          <article class=\"card ed ed-new\">\n            <div class=\"ed-head\">\n              <div class=\"ed-crumb\">\n                <svg class=\"i i-14\"><use href=\"#pen\"/></svg>\n                <span>新备忘</span>\n                <span class=\"ed-slash\" aria-hidden=\"true\"></span>\n                <span class=\"ed-crumb-now\">未命名</span>\n              </div>\n              <span class=\"ed-saved\">\n                <i class=\"ed-live\"></i>\n                自动保存\n              </span>\n            </div>\n\n            <div class=\"ed-content\">\n              <p class=\"ed-title ed-placeholder\">未命名备忘</p>\n              <p class=\"ed-meta\">今天 14:06 · 草稿</p>\n\n              <div class=\"ed-new-area\">\n                <p class=\"ed-new-ghost\">想到什么就写什么。可以从一句结论开始，也可以先记下一句原话。</p>\n              </div>\n\n              <div class=\"ed-tags\">\n                <span class=\"ed-tags-label\">标签</span>\n                <span class=\"tag tag-line\">灵感</span>\n                <span class=\"tag tag-line\">会议</span>\n                <span class=\"tag tag-line\">读书</span>\n                <span class=\"tag tag-line\">待整理</span>\n                <button class=\"tag tag-dashed\" type=\"button\">\n                  <svg class=\"i i-12\"><use href=\"#plus\"/></svg>\n                  新标签\n                </button>\n              </div>\n\n              <p class=\"ed-hint\">一句结论 → 为什么重要 → 下一步做什么。三步写完，之后再整理。</p>\n            </div>\n\n            <div class=\"ed-foot\">\n              <p class=\"ed-foot-meta\">草稿先留在本机，不会出现在列表里</p>\n              <div class=\"ed-foot-actions\">\n                <a class=\"btn btn-ghost btn-sm\" href=\"notes.html\">取消</a>\n                <button class=\"btn btn-dark btn-sm\" type=\"button\">保存备忘</button>\n              </div>\n            </div>\n          </article>\n        </div>\n      </div>\n    </div>\n  </div>","css":"\n    /* 状态切换：默认阅读 / ?state=new 新建 */\n    .head-new,\n    .head-actions-new {\n      display: none;\n    }\n\n    .ed.ed-new {\n      display: none;\n    }\n\n    :host([data-state=\"new\"]) .head-default,\n    :host([data-state=\"new\"]) .head-actions-default,\n    :host([data-state=\"new\"]) .ed-doc {\n      display: none;\n    }\n\n    :host([data-state=\"new\"]) .head-new {\n      display: block;\n    }\n\n    :host([data-state=\"new\"]) .head-actions-new {\n      display: flex;\n    }\n\n    :host([data-state=\"new\"]) .ed.ed-new {\n      display: flex;\n    }\n\n    /* 列表 */\n    .notes-layout {\n      display: grid;\n      grid-template-columns: 316px minmax(0, 1fr);\n      align-items: start;\n      gap: 20px;\n    }\n\n    .list-col {\n      display: flex;\n      flex-direction: column;\n      gap: 10px;\n      min-width: 0;\n    }\n\n    .list-tools {\n      display: flex;\n      gap: 8px;\n    }\n\n    .list-search {\n      display: flex;\n      flex: 1;\n      align-items: center;\n      gap: 8px;\n      height: 34px;\n      padding: 0 8px 0 11px;\n      border: 1px solid var(--color-line);\n      border-radius: 8px;\n      background: var(--color-surface);\n      color: var(--color-muted);\n      font-size: var(--text-sm);\n      text-align: left;\n      transition: border-color var(--dur-fast) var(--ease);\n    }\n\n    .list-search:hover {\n      border-color: var(--color-line-strong);\n    }\n\n    .list-search kbd {\n      display: inline-flex;\n      align-items: center;\n      height: 18px;\n      margin-left: auto;\n      padding: 0 4px;\n      border: 1px solid var(--color-line);\n      border-radius: 4px;\n      background: var(--color-surface-2);\n      color: var(--color-faint);\n      font-family: var(--font-sans);\n      font-size: var(--text-2xs);\n    }\n\n    .list-filter {\n      width: 34px;\n      height: 34px;\n      border: 1px solid var(--color-line);\n      border-radius: 8px;\n      background: var(--color-surface);\n    }\n\n    .notes-chips {\n      flex-wrap: wrap;\n      gap: 4px;\n    }\n\n    .nchip {\n      display: inline-flex;\n      align-items: center;\n      gap: 5px;\n      height: 28px;\n      padding: 0 9px;\n      border-radius: 7px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);\n    }\n\n    .nchip span {\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    .nchip:hover {\n      background: var(--color-surface-2);\n      color: var(--color-text);\n    }\n\n    .nchip.is-on {\n      background: var(--color-primary);\n      color: var(--color-primary-ink);\n    }\n\n    .nchip.is-on span {\n      color: var(--color-primary-ink-soft);\n    }\n\n    .note-list {\n      overflow: hidden;\n    }\n\n    .note-item {\n      display: block;\n      padding: 13px 15px;\n      transition: background var(--dur-fast) var(--ease);\n    }\n\n    .note-list .note-item + .note-item {\n      border-top: 1px solid var(--color-line);\n    }\n\n    .note-item:hover {\n      background: var(--color-hover);\n    }\n\n    .note-item.is-active {\n      background: var(--color-active);\n      box-shadow: inset 2px 0 0 var(--color-text);\n    }\n\n    :host([data-state=\"new\"]) .note-item.is-active {\n      background: transparent;\n      box-shadow: none;\n    }\n\n    .ni-top {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 8px;\n    }\n\n    .ni-time {\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n      font-variant-numeric: tabular-nums;\n    }\n\n    .ni-title {\n      overflow: hidden;\n      margin-top: 6px;\n      font-size: var(--text-sm);\n      font-weight: 500;\n      line-height: 1.45;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n    }\n\n    .ni-preview {\n      overflow: hidden;\n      margin-top: 3px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      line-height: 1.55;\n      display: -webkit-box;\n      -webkit-line-clamp: 2;\n      -webkit-box-orient: vertical;\n    }\n\n    .list-foot {\n      padding: 0 2px;\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n    }\n\n    /* 编辑器 */\n    .ed {\n      display: flex;\n      flex-direction: column;\n      min-width: 0;\n      min-height: 596px;\n    }\n\n    .ed-head {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 16px;\n      padding: 12px 20px;\n      border-bottom: 1px solid var(--color-line);\n    }\n\n    .ed-crumb {\n      display: flex;\n      align-items: center;\n      gap: 7px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .ed-crumb .i {\n      color: var(--color-faint);\n    }\n\n    .ed-slash {\n      width: 1px;\n      height: 11px;\n      background: var(--color-line-strong);\n    }\n\n    .ed-crumb-now {\n      color: var(--color-text-2);\n    }\n\n    .ed-head-right {\n      display: flex;\n      align-items: center;\n      gap: 4px;\n    }\n\n    .ed-saved {\n      display: inline-flex;\n      align-items: center;\n      gap: 4px;\n      color: var(--color-muted);\n      font-size: var(--text-2xs);\n    }\n\n    .ed-live {\n      width: 6px;\n      height: 6px;\n      border-radius: 50%;\n      background: var(--color-accent);\n    }\n\n    .ed-content {\n      flex: 1;\n      padding: 30px 40px 26px;\n    }\n\n    .ed-content > * {\n      max-width: 620px;\n    }\n\n    .ed-title {\n      font-family: var(--font-display);\n      font-size: var(--text-2xl);\n      font-weight: var(--title-weight);\n      line-height: 1.35;\n      letter-spacing: -0.02em;\n    }\n\n    .ed-meta {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      gap: 7px;\n      margin-top: 10px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .ed-para {\n      margin-top: 18px;\n      color: var(--color-text-2);\n      font-size: var(--text-base);\n      line-height: 1.85;\n    }\n\n    .ed-h {\n      margin-top: 26px;\n      font-size: var(--text-lg);\n      font-weight: 600;\n      letter-spacing: -0.01em;\n    }\n\n    .ed-quote {\n      margin: 20px 0 4px;\n      padding: 2px 0 2px 16px;\n      border-left: 2px solid var(--color-text);\n      color: var(--color-text-2);\n      font-size: var(--text-base);\n      line-height: 1.8;\n    }\n\n    .ed-checks {\n      display: flex;\n      flex-direction: column;\n      gap: 4px;\n      margin-top: 14px;\n    }\n\n    .ed-checks li {\n      display: flex;\n      align-items: flex-start;\n      gap: 10px;\n      padding: 4px 0;\n      color: var(--color-text-2);\n      font-size: var(--text-base);\n      line-height: 1.6;\n    }\n\n    .ed-checks .check {\n      margin-top: 2px;\n    }\n\n    .ed-rel {\n      margin-top: 26px;\n      padding-top: 16px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .ed-rel-title {\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .rel-chips {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n      margin-top: 8px;\n    }\n\n    .rel-chip {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      padding: 8px 10px;\n      border: 1px solid var(--color-line);\n      border-radius: 7px;\n      background: var(--color-surface);\n      transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);\n    }\n\n    .rel-chip:hover {\n      border-color: var(--color-line-strong);\n      background: var(--color-hover);\n    }\n\n    .rel-chip .i {\n      color: var(--color-muted);\n    }\n\n    .rel-chip-text {\n      flex: 1;\n      min-width: 0;\n      overflow: hidden;\n      font-size: var(--text-sm);\n      text-overflow: ellipsis;\n      white-space: nowrap;\n    }\n\n    .rel-chip-when {\n      color: var(--color-muted);\n      font-size: var(--text-2xs);\n      white-space: nowrap;\n    }\n\n    .ed-foot {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 16px;\n      padding: 12px 20px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .ed-foot-meta {\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n    }\n\n    .ed-foot-actions {\n      display: flex;\n      align-items: center;\n      gap: 6px;\n    }\n\n    /* 新建态 */\n    .ed-new {\n      min-height: 552px;\n    }\n\n    .ed-placeholder {\n      color: var(--color-muted);\n      font-weight: 500;\n    }\n\n    .ed-new-area {\n      display: flex;\n      align-items: flex-start;\n      min-height: 210px;\n      margin: 22px 0 0;\n      padding-top: 2px;\n    }\n\n    .ed-new-ghost {\n      max-width: 40ch;\n      color: var(--color-muted);\n      font-size: var(--text-base);\n      line-height: 1.85;\n    }\n\n    .ed-tags {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      gap: 6px;\n      padding-top: 16px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .ed-tags .tag {\n      height: 24px;\n      padding: 0 9px;\n      font-size: var(--text-xs);\n    }\n\n    .ed-tags-label {\n      margin-right: 4px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .tag-dashed {\n      height: 24px;\n      border: 1px dashed var(--color-line-strong);\n      border-radius: 4px;\n      background: transparent;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .tag-dashed:hover {\n      border-color: var(--color-control);\n      color: var(--color-text);\n    }\n\n    .ed-hint {\n      margin-top: 18px;\n      padding: 10px 12px;\n      border-radius: 7px;\n      background: var(--color-surface-2);\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      line-height: 1.6;\n    }\n\n    @media (max-width: 1020px) {\n      .notes-layout {\n        grid-template-columns: 280px minmax(0, 1fr);\n      }\n\n      .ed-content {\n        padding: 24px 24px 20px;\n      }\n    }\n\n    @media (max-width: 860px) {\n      .notes-layout {\n        grid-template-columns: 1fr;\n      }\n\n      .ed {\n        min-height: 480px;\n      }\n    }\n  "},"track":{"html":"<div class=\"shell\">\n    <aside class=\"sidebar\" data-status=\"track\">\n  <a class=\"brand\" href=\"today.html\">\n    <span class=\"brand-mark\">案</span>\n    <span class=\"brand-text\">\n      <strong>案头</strong>\n      <span>个人工作台</span>\n    </span>\n  </a>\n\n  <p class=\"side-label\">工作台</p>\n  <nav class=\"nav\" aria-label=\"主导航\">\n    <a class=\"nav-item nav-today\" href=\"today.html\">\n      <svg class=\"i nav-icon\"><use href=\"#sun\"/></svg>\n      <span>今日</span>\n      <span class=\"nav-count\">6</span>\n    </a>\n    <a class=\"nav-item nav-tasks\" href=\"tasks.html\">\n      <svg class=\"i nav-icon\"><use href=\"#check-square\"/></svg>\n      <span>任务</span>\n      <span class=\"nav-count\">26</span>\n    </a>\n    <a class=\"nav-item nav-notes\" href=\"notes.html\">\n      <svg class=\"i nav-icon\"><use href=\"#note\"/></svg>\n      <span>备忘</span>\n      <span class=\"nav-count\">24</span>\n    </a>\n    <a class=\"nav-item nav-track\" href=\"track.html\">\n      <svg class=\"i nav-icon\"><use href=\"#compass\"/></svg>\n      <span>追踪</span>\n      <span class=\"nav-count\">4</span>\n    </a>\n  </nav>\n\n  <p class=\"side-label\">项目</p>\n  <div class=\"projects\">\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"work\"></i>\n      <span>澜图 3.0 改版</span>\n      <span class=\"project-count\">9</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"spec\"></i>\n      <span>设计规范手册</span>\n      <span class=\"project-count\">4</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"side\"></i>\n      <span>花间茶事</span>\n      <span class=\"project-count\">6</span>\n    </a>\n    <a class=\"project\" href=\"tasks.html\">\n      <i class=\"proj-dot\" data-proj=\"life\"></i>\n      <span>学习与生活</span>\n      <span class=\"project-count\">3</span>\n    </a>\n  </div>\n\n  <div class=\"side-foot\">\n    <div class=\"week-box\">\n      <div class=\"wb-head\">\n        <span class=\"wb-title\">本周</span>\n        <span class=\"wb-range\">12.7 — 12.13</span>\n      </div>\n      <div class=\"wb-days\">\n        <span class=\"wb-day is-done\"><i>一</i></span>\n        <span class=\"wb-day is-done\"><i>二</i></span>\n        <span class=\"wb-day is-done\"><i>三</i></span>\n        <span class=\"wb-day is-done\"><i>四</i></span>\n        <span class=\"wb-day is-today\"><i>五</i></span>\n        <span class=\"wb-day\"><i>六</i></span>\n        <span class=\"wb-day\"><i>日</i></span>\n      </div>\n      <p class=\"wb-note\">本周记录 5 天 · 连续 27 天</p>\n    </div>\n\n    <div class=\"user\">\n      <span class=\"avatar\">杨</span>\n      <span class=\"user-text\">\n        <strong>杨舒</strong>\n        <span>产品设计</span>\n      </span>\n      <button class=\"icon-btn user-more\" type=\"button\" aria-label=\"账户菜单\">\n        <svg class=\"i i-16\"><use href=\"#more\"/></svg>\n      </button>\n    </div>\n  </div>\n</aside>\n\n\n\n\n    <div class=\"main\">\n      <header class=\"topbar\" data-status=\"track\">\n  <div class=\"crumb\">\n    <span class=\"crumb-root\">工作台</span>\n    <span class=\"slash\" aria-hidden=\"true\"></span>\n    <span class=\"crumb-current\">追踪</span>\n  </div>\n\n  <div class=\"topbar-right\">\n    <div class=\"theme-switch\" role=\"group\" aria-label=\"切换风格\">\n      <span class=\"ts-label\">风格</span>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"minimal\" title=\"极简白\" aria-label=\"极简白\"\n        style=\"--sw-a:#18181B;--sw-b:#2563EB\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"tech\" title=\"专业科技\" aria-label=\"专业科技\"\n        style=\"--sw-a:#2457F5;--sw-b:#0F8F8E\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"cream\" title=\"奶油风\" aria-label=\"奶油风\"\n        style=\"--sw-a:#8C5E3C;--sw-b:#E7C9A6\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"brutal\" title=\"粗野主义\" aria-label=\"粗野主义\"\n        style=\"--sw-a:#000000;--sw-b:#FF5C39\"><i></i></button>\n      <button class=\"theme-dot\" type=\"button\" data-theme-pick=\"glass\" title=\"玻璃质感\" aria-label=\"玻璃质感\"\n        style=\"--sw-a:#CC4520;--sw-b:#2B6CB0\"><i></i></button>\n    </div>\n\n    <button class=\"search\" type=\"button\" aria-label=\"搜索\">\n      <svg class=\"i i-16\"><use href=\"#search\"/></svg>\n      <span class=\"search-text\">搜索任务、备忘</span>\n      <kbd>⌘K</kbd>\n    </button>\n\n    <a class=\"btn btn-dark\" href=\"notes.html?state=new\">\n      <svg class=\"i i-14\"><use href=\"#plus\"/></svg>\n      快速记录\n    </a>\n\n    <button class=\"icon-btn bell\" type=\"button\" aria-label=\"通知\">\n      <svg class=\"i\"><use href=\"#bell\"/></svg>\n      <span class=\"badge-dot\"></span>\n    </button>\n  </div>\n\n  <nav class=\"mobile-nav\" aria-label=\"移动端导航\">\n    <a class=\"m-today\" href=\"today.html\">今日<span>6</span></a>\n    <a class=\"m-tasks\" href=\"tasks.html\">任务<span>26</span></a>\n    <a class=\"m-notes\" href=\"notes.html\">备忘<span>24</span></a>\n    <a class=\"m-track\" href=\"track.html\">追踪</a>\n  </nav>\n</header>\n\n\n\n\n      <div class=\"page\">\n        <header class=\"page-head\">\n          <div>\n            <p class=\"eyebrow\">追踪 · 2026 年 · 第 50 周</p>\n            <h1 class=\"page-title\">不追进度，追方向。</h1>\n            <p class=\"page-sub\">长期目标不靠每天推进，靠三个月后回头看，人还在原来的路上。</p>\n          </div>\n          <div class=\"head-actions\">\n            <button class=\"btn btn-line\" type=\"button\">\n              <svg class=\"i i-14\"><use href=\"#calendar\"/></svg>\n              2026 年\n              <svg class=\"i i-12\"><use href=\"#chevron-down\"/></svg>\n            </button>\n          </div>\n        </header>\n\n        <section class=\"card year-card\">\n          <div class=\"year-main\">\n            <p class=\"year-k\">2026 年进度</p>\n            <p class=\"year-v\">94.5<span>%</span></p>\n            <div class=\"bar year-bar\"><i style=\"width: 94.5%\"></i></div>\n            <p class=\"year-note\">今年还剩 20 天 · 4 个目标里 3 个在推进</p>\n          </div>\n\n          <ul class=\"year-stats\">\n            <li>\n              <strong>412</strong>\n              <span>件完成 <em>比去年 +38</em></span>\n            </li>\n            <li>\n              <strong>27</strong>\n              <span>天连续记录</span>\n            </li>\n            <li>\n              <strong>86<span class=\"unit\">%</span></strong>\n              <span>按期完成</span>\n            </li>\n            <li>\n              <strong>3.5<span class=\"unit\">h</span></strong>\n              <span>日均专注</span>\n            </li>\n          </ul>\n        </section>\n\n        <div class=\"track-grid\">\n          <div class=\"track-left\">\n            <section class=\"card goals-card\">\n              <div class=\"card-head\">\n                <div class=\"close\">\n                  <h2 class=\"card-title\">长期目标</h2>\n                  <p class=\"sub-note\">不设每天的量，只看季度末还在不在</p>\n                </div>\n                <button class=\"btn btn-ghost btn-sm\" type=\"button\">\n                  <svg class=\"i i-12\"><use href=\"#pen\"/></svg>\n                  调整\n                </button>\n              </div>\n\n              <ul class=\"goal-list\">\n                <li class=\"goal\">\n                  <div class=\"goal-head\">\n                    <p class=\"goal-name\">读完 52 本书</p>\n                    <p class=\"goal-num\">24 <span>/ 52</span></p>\n                  </div>\n                  <div class=\"bar goal-bar\"><i style=\"width: 46%\"></i></div>\n                  <p class=\"goal-note\">12 月读完 1 本，手上有 2 本在读 · 比计划慢 1 本</p>\n                </li>\n                <li class=\"goal\">\n                  <div class=\"goal-head\">\n                    <p class=\"goal-name\">跑完 500 公里</p>\n                    <p class=\"goal-num\">320 <span>/ 500</span></p>\n                  </div>\n                  <div class=\"bar goal-bar\"><i style=\"width: 64%\"></i></div>\n                  <p class=\"goal-note\">上周 18 公里，膝盖在恢复 · 按计划推进</p>\n                </li>\n                <li class=\"goal\">\n                  <div class=\"goal-head\">\n                    <p class=\"goal-name\">写满 12 章设计规范</p>\n                    <p class=\"goal-num\">8 <span>/ 12</span></p>\n                  </div>\n                  <div class=\"bar goal-bar\"><i style=\"width: 67%\"></i></div>\n                  <p class=\"goal-note\">第 4 章这周收尾，第 5 章还没动</p>\n                </li>\n                <li class=\"goal\">\n                  <div class=\"goal-head\">\n                    <p class=\"goal-name\">花间茶事卖出 200 套</p>\n                    <p class=\"goal-num\">104 <span>/ 200</span></p>\n                  </div>\n                  <div class=\"bar goal-bar\"><i style=\"width: 52%\"></i></div>\n                  <p class=\"goal-note\">双十一卖了 37 套 · 是这个月最好的一周</p>\n                </li>\n              </ul>\n            </section>\n\n            <section class=\"card review-card\">\n              <div class=\"card-head\">\n                <h2 class=\"card-title\">十一月回顾</h2>\n                <span class=\"sub-note\">12.01 写的</span>\n              </div>\n              <ul class=\"rev-list\">\n                <li>\n                  <span class=\"rev-mark is-done\">做到了</span>\n                  <span class=\"rev-text\">完成 38 件任务，比十月多 6 件</span>\n                </li>\n                <li>\n                  <span class=\"rev-mark is-done\">做到了</span>\n                  <span class=\"rev-text\">规范写满第 3 章；跑量 60 公里，没停</span>\n                </li>\n                <li>\n                  <span class=\"rev-mark is-miss\">没做到</span>\n                  <span class=\"rev-text\">书只读完 1 本，12 月补 2 本回来</span>\n                </li>\n              </ul>\n              <p class=\"rev-note\">记录的价值不在数字，在于年底能回答「这一年做了什么」。</p>\n            </section>\n          </div>\n\n          <div class=\"track-right\">\n            <section class=\"card heat-card\">\n              <div class=\"card-head\">\n                <div class=\"close\">\n                  <h2 class=\"card-title\">最近 12 周</h2>\n                  <p class=\"sub-note\">越深，那天做得越多</p>\n                </div>\n                <span class=\"count-pill\">84 天</span>\n              </div>\n\n              <div class=\"heat-body\">\n                <div class=\"hm\">\n                  <div class=\"hm-months\">\n                    <span style=\"grid-column: 1 / 2\">9月</span>\n                    <span style=\"grid-column: 2 / 6\">10月</span>\n                    <span style=\"grid-column: 6 / 11\">11月</span>\n                    <span style=\"grid-column: 11 / 13\">12月</span>\n                  </div>\n                  <div class=\"hm-days\">\n                    <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>\n                  </div>\n                  <div class=\"hm-grid\">\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"4\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"4\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"4\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"4\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"1\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"3\"></i>\n                    <i class=\"hm-cell\" data-level=\"2\"></i>\n                    <i class=\"hm-cell is-today\" data-level=\"2\" title=\"今天 · 12 月 11 日\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n                    <i class=\"hm-cell\" data-level=\"0\"></i>\n                  </div>\n                </div>\n\n                <div class=\"heat-foot\">\n                  <p class=\"heat-note\">71 / 84 天有记录 · 周二最稳</p>\n                  <div class=\"legend\">\n                    <span>少</span>\n                    <i data-level=\"0\"></i>\n                    <i data-level=\"1\"></i>\n                    <i data-level=\"2\"></i>\n                    <i data-level=\"3\"></i>\n                    <i data-level=\"4\"></i>\n                    <span>多</span>\n                  </div>\n                </div>\n              </div>\n            </section>\n\n            <section class=\"card mile-card\">\n              <div class=\"card-head\">\n                <h2 class=\"card-title\">接下来</h2>\n                <span class=\"sub-note\">3 个节点</span>\n              </div>\n              <ul class=\"mile-list\">\n                <li class=\"mile\">\n                  <span class=\"mile-date\"><b>12.20</b><i>周日</i></span>\n                  <div class=\"mile-body\">\n                    <p class=\"mile-title\">提交规范手册初稿</p>\n                    <p class=\"mile-meta\">设计规范手册 · 还剩 9 天</p>\n                  </div>\n                  <span class=\"tag tag-line\">进行中</span>\n                </li>\n                <li class=\"mile\">\n                  <span class=\"mile-date\"><b>12.31</b><i>周四</i></span>\n                  <div class=\"mile-body\">\n                    <p class=\"mile-title\">花间茶事年终盘点</p>\n                    <p class=\"mile-meta\">花间茶事 · 还剩 20 天</p>\n                  </div>\n                  <span class=\"tag tag-line\">待开始</span>\n                </li>\n                <li class=\"mile\">\n                  <span class=\"mile-date\"><b>01.05</b><i>2027</i></span>\n                  <div class=\"mile-body\">\n                    <p class=\"mile-title\">定下明年的三个目标</p>\n                    <p class=\"mile-meta\">学习与生活 · 年末找个下午写</p>\n                  </div>\n                  <span class=\"tag tag-soft\">年末</span>\n                </li>\n              </ul>\n            </section>\n          </div>\n        </div>\n\n        <p class=\"page-foot\">从 2024 年 3 月开始记录 · 可以随时导出完整记录</p>\n      </div>\n    </div>\n  </div>","css":"\n    .sub-note {\n      margin-top: 2px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    /* 年度概览 */\n    .year-card {\n      display: grid;\n      grid-template-columns: minmax(0, 310px) minmax(0, 1fr);\n      gap: 28px;\n      padding: 20px 24px;\n      margin-bottom: 16px;\n    }\n\n    .year-k {\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .year-v {\n      margin-top: 4px;\n      font-size: var(--text-3xl);\n      font-weight: 600;\n      letter-spacing: -0.03em;\n      line-height: 1.1;\n    }\n\n    .year-v span {\n      margin-left: 1px;\n      color: var(--color-muted);\n      font-size: var(--text-lg);\n      font-weight: 500;\n    }\n\n    .year-bar {\n      margin-top: 12px;\n      height: 4px;\n    }\n\n    .year-note {\n      margin-top: 8px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .year-stats {\n      display: grid;\n      grid-template-columns: repeat(4, minmax(0, 1fr));\n      border-left: 1px solid var(--color-line);\n    }\n\n    .year-stats li {\n      display: flex;\n      flex-direction: column;\n      justify-content: center;\n      gap: 4px;\n      padding: 4px 0 4px 22px;\n    }\n\n    .year-stats li + li {\n      border-left: 1px solid var(--color-line);\n    }\n\n    .year-stats strong {\n      font-size: var(--text-2xl);\n      font-weight: 600;\n      letter-spacing: -0.02em;\n      line-height: 1.1;\n    }\n\n    .year-stats .unit {\n      color: var(--color-muted);\n      font-size: var(--text-sm);\n      font-weight: 500;\n    }\n\n    .year-stats span {\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n    }\n\n    .year-stats em {\n      color: var(--color-success);\n      font-size: var(--text-2xs);\n      font-style: normal;\n    }\n\n    /* 两栏 */\n    .track-grid {\n      display: grid;\n      grid-template-columns: minmax(0, 1fr) 372px;\n      align-items: start;\n      gap: 16px;\n    }\n\n    .track-left,\n    .track-right {\n      display: flex;\n      flex-direction: column;\n      gap: 16px;\n      min-width: 0;\n    }\n\n    /* 长期目标 */\n    .goal-list {\n      padding: 2px 20px 6px;\n    }\n\n    .goal {\n      padding: 15px 0 16px;\n    }\n\n    .goal + .goal {\n      border-top: 1px solid var(--color-line);\n    }\n\n    .goal-head {\n      display: flex;\n      align-items: baseline;\n      justify-content: space-between;\n      gap: 16px;\n    }\n\n    .goal-name {\n      font-size: var(--text-base);\n      font-weight: 500;\n    }\n\n    .goal-num {\n      flex: 0 0 auto;\n      font-size: var(--text-sm);\n      font-weight: 600;\n      font-variant-numeric: tabular-nums;\n    }\n\n    .goal-num span {\n      color: var(--color-muted);\n      font-weight: 400;\n    }\n\n    .goal-bar {\n      margin-top: 11px;\n      height: 4px;\n    }\n\n    .goal-note {\n      margin-top: 8px;\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      line-height: 1.55;\n    }\n\n    /* 月末回顾 */\n    .rev-list {\n      display: flex;\n      flex-direction: column;\n      gap: 2px;\n      padding: 12px 20px 4px;\n    }\n\n    .rev-list li {\n      display: flex;\n      align-items: flex-start;\n      gap: 10px;\n      padding: 6px 0;\n    }\n\n    .rev-mark {\n      display: inline-flex;\n      flex: 0 0 auto;\n      align-items: center;\n      height: 20px;\n      margin-top: 1px;\n      padding: 0 6px;\n      border-radius: 4px;\n      font-size: var(--text-2xs);\n      line-height: 1;\n      white-space: nowrap;\n    }\n\n    .rev-mark.is-done {\n      background: var(--color-surface-2);\n      color: var(--color-text-2);\n    }\n\n    .rev-mark.is-miss {\n      background: var(--color-danger-soft);\n      color: var(--color-danger);\n    }\n\n    .rev-text {\n      color: var(--color-text-2);\n      font-size: var(--text-sm);\n      line-height: 1.6;\n    }\n\n    .rev-note {\n      margin: 8px 20px 18px;\n      padding: 8px 0 8px 12px;\n      border-left: 2px solid var(--color-line-strong);\n      color: var(--color-muted);\n      font-size: var(--text-xs);\n      line-height: 1.65;\n    }\n\n    /* 热力图 */\n    .heat-body {\n      padding: 16px 20px 14px;\n    }\n\n    .hm {\n      display: grid;\n      grid-template-columns: 20px minmax(0, 1fr);\n      grid-template-rows: auto auto;\n      column-gap: 8px;\n      row-gap: 7px;\n    }\n\n    .hm-months {\n      display: grid;\n      grid-column: 2;\n      grid-template-columns: repeat(12, minmax(0, 1fr));\n      gap: 4px;\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n      line-height: 1;\n    }\n\n    .hm-months span {\n      white-space: nowrap;\n    }\n\n    .hm-days {\n      display: grid;\n      grid-row: 2;\n      grid-template-rows: repeat(7, 1fr);\n      gap: 4px;\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n      line-height: 1;\n      text-align: right;\n    }\n\n    .hm-days span {\n      display: flex;\n      align-items: center;\n      justify-content: flex-end;\n    }\n\n    .hm-grid {\n      display: grid;\n      grid-column: 2;\n      grid-row: 2;\n      grid-auto-flow: column;\n      grid-auto-columns: minmax(0, 1fr);\n      grid-template-rows: repeat(7, 20px);\n      gap: 4px;\n    }\n\n    .hm-cell {\n      border-radius: 3px;\n      background: var(--heat-0);\n    }\n\n    .hm-cell[data-level=\"1\"],\n    .legend i[data-level=\"1\"] {\n      background: var(--heat-1);\n    }\n\n    .hm-cell[data-level=\"2\"],\n    .legend i[data-level=\"2\"] {\n      background: var(--heat-2);\n    }\n\n    .hm-cell[data-level=\"3\"],\n    .legend i[data-level=\"3\"] {\n      background: var(--heat-3);\n    }\n\n    .hm-cell[data-level=\"4\"],\n    .legend i[data-level=\"4\"] {\n      background: var(--heat-4);\n    }\n\n    .hm-cell.is-today {\n      outline: 1.5px solid var(--color-accent);\n      outline-offset: 1px;\n    }\n\n    .heat-foot {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 12px;\n      margin-top: 14px;\n      padding-top: 12px;\n      border-top: 1px solid var(--color-line);\n    }\n\n    .heat-note {\n      color: var(--color-muted);\n      font-size: var(--text-2xs);\n    }\n\n    .legend {\n      display: flex;\n      align-items: center;\n      gap: 3px;\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n    }\n\n    .legend span {\n      margin: 0 2px;\n    }\n\n    .legend i {\n      width: 10px;\n      height: 10px;\n      border-radius: 2px;\n      background: var(--heat-0);\n    }\n\n    /* 里程碑 */\n    .mile-list {\n      padding-bottom: 4px;\n    }\n\n    .mile {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      padding: 13px 20px;\n    }\n\n    .mile + .mile {\n      border-top: 1px solid var(--color-line);\n    }\n\n    .mile-date {\n      display: flex;\n      flex-direction: column;\n      flex: 0 0 44px;\n      line-height: 1.3;\n    }\n\n    .mile-date b {\n      font-size: var(--text-sm);\n      font-weight: 600;\n      font-variant-numeric: tabular-nums;\n    }\n\n    .mile-date i {\n      color: var(--color-faint);\n      font-size: var(--text-2xs);\n      font-style: normal;\n    }\n\n    .mile-body {\n      flex: 1;\n      min-width: 0;\n    }\n\n    .mile-title {\n      font-size: var(--text-md);\n      font-weight: 500;\n      line-height: 1.45;\n    }\n\n    .mile-meta {\n      margin-top: 2px;\n      color: var(--color-muted);\n      font-size: var(--text-2xs);\n    }\n\n    .mile .tag {\n      flex: 0 0 auto;\n    }\n\n    @media (max-width: 1180px) {\n      .track-grid {\n        grid-template-columns: minmax(0, 1fr) 336px;\n      }\n\n      .year-card {\n        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);\n      }\n    }\n\n    @media (max-width: 1020px) {\n      .track-grid {\n        grid-template-columns: 1fr;\n      }\n\n      .year-card {\n        grid-template-columns: 1fr;\n        gap: 18px;\n      }\n\n      .year-stats {\n        border-left: 0;\n        padding-top: 16px;\n        border-top: 1px solid var(--color-line);\n      }\n\n      .year-stats li:first-child {\n        padding-left: 0;\n      }\n    }\n\n    @media (max-width: 640px) {\n      .year-stats {\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n        row-gap: 18px;\n      }\n\n      .year-stats li:nth-child(3) {\n        padding-left: 0;\n        border-left: 0;\n      }\n    }\n  "}}
     const ICONS = "<svg xmlns=\"http://www.w3.org/2000/svg\">\n  <symbol id=\"sun\" viewBox=\"0 0 24 24\">\n    <circle cx=\"12\" cy=\"12\" r=\"4\"/>\n    <path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4\"/>\n  </symbol>\n  <symbol id=\"check-square\" viewBox=\"0 0 24 24\">\n    <rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/>\n    <path d=\"M8 12.2l2.9 2.9L16.4 9\"/>\n  </symbol>\n  <symbol id=\"note\" viewBox=\"0 0 24 24\">\n    <path d=\"M6 4.5h7.8L18.5 9v10.5H6z\"/>\n    <path d=\"M13.5 4.7V9.2h4.6\"/>\n    <path d=\"M9.2 13h6M9.2 16.4h4\"/>\n  </symbol>\n  <symbol id=\"compass\" viewBox=\"0 0 24 24\">\n    <circle cx=\"12\" cy=\"12\" r=\"8.5\"/>\n    <path d=\"M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z\"/>\n  </symbol>\n  <symbol id=\"search\" viewBox=\"0 0 24 24\">\n    <circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/>\n    <path d=\"M15 15l5 5\"/>\n  </symbol>\n  <symbol id=\"plus\" viewBox=\"0 0 24 24\">\n    <path d=\"M12 5v14M5 12h14\"/>\n  </symbol>\n  <symbol id=\"bell\" viewBox=\"0 0 24 24\">\n    <path d=\"M6.2 9.3a5.8 5.8 0 0111.6 0c0 3.9 1.4 5.2 1.4 5.2H4.8s1.4-1.3 1.4-5.2z\"/>\n    <path d=\"M10.1 18.4a2 2 0 003.8 0\"/>\n  </symbol>\n  <symbol id=\"calendar\" viewBox=\"0 0 24 24\">\n    <rect x=\"4\" y=\"5\" width=\"16\" height=\"15.5\" rx=\"3\"/>\n    <path d=\"M8 3.2v3.2M16 3.2v3.2M4 9.2h16\"/>\n  </symbol>\n  <symbol id=\"clock\" viewBox=\"0 0 24 24\">\n    <circle cx=\"12\" cy=\"12\" r=\"8.5\"/>\n    <path d=\"M12 7.3V12l3.2 1.9\"/>\n  </symbol>\n  <symbol id=\"arrow-right\" viewBox=\"0 0 24 24\">\n    <path d=\"M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5\"/>\n  </symbol>\n  <symbol id=\"chevron-down\" viewBox=\"0 0 24 24\">\n    <path d=\"M6.5 9.5l5.5 5.5 5.5-5.5\"/>\n  </symbol>\n  <symbol id=\"chevron-right\" viewBox=\"0 0 24 24\">\n    <path d=\"M9.5 6.5l5.5 5.5-5.5 5.5\"/>\n  </symbol>\n  <symbol id=\"more\" viewBox=\"0 0 24 24\">\n    <path d=\"M6 12h.01M12 12h.01M18 12h.01\" stroke-width=\"2.6\"/>\n  </symbol>\n  <symbol id=\"check\" viewBox=\"0 0 24 24\">\n    <path d=\"M4.8 12.6l4.7 4.7L19.3 7.5\"/>\n  </symbol>\n  <symbol id=\"folder\" viewBox=\"0 0 24 24\">\n    <path d=\"M3.5 7.6a2 2 0 012-2h4l2 2.5h7a2 2 0 012 2v7.7a2 2 0 01-2 2h-13a2 2 0 01-2-2z\"/>\n  </symbol>\n  <symbol id=\"tag\" viewBox=\"0 0 24 24\">\n    <path d=\"M4 4h7.2l8.8 8.8-6.5 6.5L4 10.5z\"/>\n    <circle cx=\"8.1\" cy=\"8.1\" r=\"1.2\"/>\n  </symbol>\n  <symbol id=\"target\" viewBox=\"0 0 24 24\">\n    <circle cx=\"12\" cy=\"12\" r=\"8.5\"/>\n    <circle cx=\"12\" cy=\"12\" r=\"4.4\"/>\n    <circle cx=\"12\" cy=\"12\" r=\"1\" fill=\"currentColor\"/>\n  </symbol>\n  <symbol id=\"book\" viewBox=\"0 0 24 24\">\n    <path d=\"M12 6.6C10.5 5.1 8.4 4.5 4.4 4.5v13c4 0 6.1.6 7.6 2 1.5-1.4 3.6-2 7.6-2v-13c-4 0-6.1.6-7.6 2.1z\"/>\n    <path d=\"M12 6.6v12.9\"/>\n  </symbol>\n  <symbol id=\"filter\" viewBox=\"0 0 24 24\">\n    <path d=\"M4 7h8M16.5 7h3.5M4 12h3.5M12 12h8M4 17h8M16.5 17h3.5\"/>\n    <circle cx=\"14.2\" cy=\"7\" r=\"1.7\"/>\n    <circle cx=\"9.7\" cy=\"12\" r=\"1.7\"/>\n    <circle cx=\"14.2\" cy=\"17\" r=\"1.7\"/>\n  </symbol>\n  <symbol id=\"list\" viewBox=\"0 0 24 24\">\n    <path d=\"M8.5 6.5h11M8.5 12h11M8.5 17.5h11\"/>\n    <path d=\"M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01\" stroke-width=\"2.6\"/>\n  </symbol>\n  <symbol id=\"board\" viewBox=\"0 0 24 24\">\n    <rect x=\"3.5\" y=\"4.5\" width=\"4.8\" height=\"15\" rx=\"1.6\"/>\n    <rect x=\"9.6\" y=\"4.5\" width=\"4.8\" height=\"9.5\" rx=\"1.6\"/>\n    <rect x=\"15.7\" y=\"4.5\" width=\"4.8\" height=\"12.5\" rx=\"1.6\"/>\n  </symbol>\n  <symbol id=\"play\" viewBox=\"0 0 24 24\">\n    <path d=\"M8.2 5.6l10 6.4-10 6.4z\"/>\n  </symbol>\n  <symbol id=\"link\" viewBox=\"0 0 24 24\">\n    <path d=\"M10.1 13.6a4 4 0 006 .4l2-2a4 4 0 10-5.7-5.7l-1.1 1.1\"/>\n    <path d=\"M13.9 10.4a4 4 0 00-6-.4l-2 2a4 4 0 105.7 5.7l1.1-1.1\"/>\n  </symbol>\n  <symbol id=\"pen\" viewBox=\"0 0 24 24\">\n    <path d=\"M4 20l4.6-1L20 7.6a2.1 2.1 0 00-3-3L5.5 16z\"/>\n    <path d=\"M14.2 6.4l3.4 3.4\"/>\n  </symbol>\n</svg>"
-    const VERSION = "0.1.1"
+    const VERSION = "0.2.0"
 
-    const STORE_KEY = 'antou.workbench.v1'
+    const STORE_KEY = 'antou.workbench.v2'
+    const LEGACY_KEY = 'antou.workbench.v1'
     const THEME_KEY = 'antou.theme.v1'
     const PROJECTS = {
       work: '澜图 3.0 改版',
-      design: '设计规范手册',
+      spec: '设计规范手册',
       side: '花间茶事',
       life: '学习与生活',
     }
+    const TAGS = ['灵感', '会议', '读书', '待整理']
+    const THEMES = ['minimal', 'tech', 'cream', 'brutal', 'glass']
+    const SEARCH_INDEX = {"tasks":[{"key":"t:%E8%A1%A5%E4%BA%A4%E4%B8%8A%E5%91%A8%E7%9A%84%E9%A1%B9%E7%9B%AE%E5%91%A8%E6%8A%A5","title":"补交上周的项目周报","project":"澜图 3.0 改版"},{"key":"t:%E5%92%8C%E5%B7%A5%E5%8E%82%E7%A1%AE%E8%AE%A4%E8%8C%B6%E5%87%A0%E7%9A%84%E5%8C%85%E8%A3%85%E5%B0%BA%E5%AF%B8","title":"和工厂确认茶几的包装尺寸","project":"花间茶事"},{"key":"t:%E5%AE%8C%E6%88%90%E3%80%8C%E9%A6%96%E9%A1%B5%E6%94%B9%E7%89%88%E3%80%8D%E7%9A%84%E4%BA%A4%E4%BA%92%E8%B5%B0%E6%9F%A5","title":"完成「首页改版」的交互走查","project":"澜图 3.0 改版"},{"key":"t:%E6%8A%8A%E8%A7%84%E8%8C%83%E6%89%8B%E5%86%8C%E7%AC%AC%204%20%E7%AB%A0%E7%9A%84%E6%88%AA%E5%9B%BE%E8%A1%A5%E9%BD%90","title":"把规范手册第 4 章的截图补齐","project":"设计规范手册"},{"key":"t:%E5%86%99%E6%9C%AC%E5%91%A8%E5%91%A8%E6%8A%A5","title":"写本周周报","project":"工作日常"},{"key":"t:%E6%95%B0%E6%8D%AE%E7%9C%8B%E6%9D%BF%E5%AF%B9%E9%BD%90%EF%BC%88%E5%BC%80%E4%BC%9A%EF%BC%89","title":"数据看板对齐（开会）","project":"澜图 3.0 改版"},{"key":"t:%E5%9B%9E%E5%A4%8D%E9%99%88%E9%BB%98%E5%9C%A8%E8%AF%84%E5%AE%A1%E6%96%87%E6%A1%A3%E9%87%8C%E7%9A%84%206%20%E6%9D%A1%E6%84%8F%E8%A7%81","title":"回复陈默在评审文档里的 6 条意见","project":"澜图 3.0 改版"},{"key":"t:%E6%8A%8A%E4%B8%8A%E5%91%A8%E8%AF%84%E5%AE%A1%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%86%B3%E5%AE%9A%E5%86%99%E8%BF%9B%E4%BB%BB%E5%8A%A1%E6%B8%85%E5%8D%95","title":"把上周评审的两个决定写进任务清单","project":"澜图 3.0 改版"},{"key":"t:%E6%95%B4%E7%90%86%E8%AE%BE%E8%AE%A1%E7%B3%BB%E7%BB%9F%E9%87%8C%E9%87%8D%E5%A4%8D%E7%9A%84%E9%A2%9C%E8%89%B2%E5%8F%98%E9%87%8F","title":"整理设计系统里重复的颜色变量","project":"设计规范手册"},{"key":"t:%E7%BB%99%E8%A7%84%E8%8C%83%E8%A1%A5%E4%B8%A4%E4%B8%AA%E3%80%8C%E4%B8%8D%E8%AF%A5%E8%BF%99%E4%B9%88%E5%81%9A%E3%80%8D%E7%9A%84%E5%8F%8D%E4%BE%8B","title":"给规范补两个「不该这么做」的反例","project":"设计规范手册"},{"key":"t:%E6%8A%8A%E4%BA%A4%E4%BA%92%E8%B5%B0%E6%9F%A5%E7%9A%84%E7%BB%93%E8%AE%BA%E5%8F%91%E5%88%B0%E9%A1%B9%E7%9B%AE%E7%BE%A4","title":"把交互走查的结论发到项目群","project":"澜图 3.0 改版"},{"key":"t:%E5%9B%9E%E8%AE%BF%203%20%E4%BD%8D%E5%86%85%E6%B5%8B%E7%94%A8%E6%88%B7%EF%BC%8C%E8%AE%B0%E5%BD%95%E5%8E%9F%E8%AF%9D","title":"回访 3 位内测用户，记录原话","project":"澜图 3.0 改版"},{"key":"t:%E6%8A%8A%E8%8C%B6%E5%87%A0%E7%9A%84%E6%A0%B7%E5%9B%BE%E5%8F%91%E7%BB%99%E5%B7%A5%E5%8E%82%E7%A1%AE%E8%AE%A4","title":"把茶几的样图发给工厂确认","project":"花间茶事"},{"key":"t:%E5%87%86%E5%A4%87%E4%B8%8B%E5%91%A8%E4%B8%80%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB%EF%BC%8820%20%E5%88%86%E9%92%9F%EF%BC%89","title":"准备下周一的设计分享（20 分钟）","project":"设计规范手册"},{"key":"t:%E6%8A%8A%2012%20%E6%9C%88%E7%9A%84%E7%81%B5%E6%84%9F%E5%A4%87%E5%BF%98%E5%BD%92%E4%B8%80%E6%AC%A1%E7%B1%BB","title":"把 12 月的灵感备忘归一次类","project":"学习与生活"}],"notes":[{"title":"12 月产品评审的三个判断","tag":"灵感"},{"title":"首页可以试试「先看一件」","tag":"灵感"},{"title":"三件想做但还没排期的事","tag":"灵感"},{"title":"《设计中的设计》摘抄","tag":"灵感"},{"title":"和工厂聊包装：三个约束","tag":"灵感"},{"title":"关于「长期追踪」的一点想法","tag":"灵感"}],"memos":[]}
     const SPRITE = String(ICONS).replace('<svg ', '<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" ')
 
     function esc(value) {
@@ -26,15 +30,57 @@ window.__ModuleLoader__.load({
     }
 
     function defaultState() {
-      return { theme: 'minimal', done: {}, tasks: [], notes: {}, customNotes: [], memos: [], selectedNote: null }
+      return {
+        v: 2,
+        theme: 'minimal',
+        done: {},
+        tasks: [],
+        taskOv: {},
+        notes: {},
+        noteOv: {},
+        customNotes: [],
+        memos: [],
+        memoOv: {},
+        subs: {},
+        selectedNote: null,
+        weekDone: 18,
+        doneSeeded: false,
+        history: {},
+        historySeeded: false,
+        goals: null,
+        advFilter: { project: 'all', prio: 'all', undone: false },
+        sort: 'due',
+        compact: false,
+        noteFilter: 'all',
+        archivedOnly: false,
+      }
     }
 
     function loadState() {
       let saved = {}
-      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {} } catch (e) {}
+      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || null } catch (e) {}
+      if (!saved) {
+        try { saved = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null') || null } catch (e) {}
+      }
       let theme = 'minimal'
-      try { theme = localStorage.getItem(THEME_KEY) || saved.theme || 'minimal' } catch (e) {}
-      return Object.assign(defaultState(), saved, { theme })
+      try { theme = localStorage.getItem(THEME_KEY) || (saved && saved.theme) || 'minimal' } catch (e) {}
+      const merged = Object.assign(defaultState(), saved || {}, { theme, v: 2 })
+      merged.advFilter = Object.assign({ project: 'all', prio: 'all', undone: false }, (saved && saved.advFilter) || {})
+      if (!Array.isArray(merged.tasks)) merged.tasks = []
+      if (!Array.isArray(merged.customNotes)) merged.customNotes = []
+      if (!Array.isArray(merged.memos)) merged.memos = []
+      return merged
+    }
+
+    function uid(prefix) {
+      return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0') }
+
+    function dateKey(d) {
+      const x = d || new Date()
+      return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate())
     }
 
     function saveState(st) {
@@ -104,16 +150,46 @@ window.__ModuleLoader__.load({
 
       function hydrate() {
         paintThemeDots()
-        applyDone()
-        if (view === 'today') injectMemos()
-        if (view === 'tasks') { injectTasks(); syncTaskCounts(); applyTaskFilter() }
+        if (view === 'today') {
+          applyTaskOverlays()
+          applyDone()
+          injectMemos()
+          applyMemoOverlays()
+          refreshToday()
+        }
+        if (view === 'tasks') {
+          applyTaskOverlays()
+          addOrderAttr()
+          injectTasks()
+          applyTaskOverlays()
+          applySort()
+          applyCompact()
+          applyDone()
+          refreshTaskCounts()
+          applyTaskFilter()
+          if (selectedTask) selectTaskByKey(selectedTask, true)
+          else {
+            const first = taskInfoRows()[0]
+            if (first) selectTaskRow(first)
+          }
+        }
         if (view === 'notes') {
           injectCustomNotes()
+          applyNoteOverlays()
           if (notesNew) setupNewNote()
           else { setupPaper(); if (selectedNote) selectPaper(selectedNote) }
           applyNoteFilter()
+          refreshNoteCounts()
         }
+        if (view === 'track') hydrateTrack()
         syncCalendar()
+        refreshSidebar()
+      }
+
+      function addOrderAttr() {
+        qa('.task-row').forEach((row, i) => {
+          if (!row.getAttribute('data-order')) row.setAttribute('data-order', String(i))
+        })
       }
 
       function syncCalendar() {
@@ -157,28 +233,50 @@ window.__ModuleLoader__.load({
       }
 
       function applyDone() {
-        qa('.task-row, .focus-item').forEach(row => {
-          const title = row.querySelector('.task-title, .focus-title')
-          if (!title) return
-          const key = title.textContent.trim()
-          const done = !!st.done[key]
+        if (!st.doneSeeded) {
+          qa('.task-row, .focus-item').forEach(row => {
+            const input = row.querySelector('input[type="checkbox"]')
+            if (input && input.checked) {
+              const key = keyOf(row)
+              st.done[key] = true
+            }
+          })
+          st.doneSeeded = true
+          save()
+        }
+        qa('.task-row, .focus-item, .next-item').forEach(row => {
+          if (row.classList.contains('is-removed')) return
+          const key = keyOf(row)
+          const title = titleOfTaskRow(row) || (row.querySelector('.next-title') ? row.querySelector('.next-title').textContent.trim() : '')
+          const done = isDoneKey(key, title)
           row.classList.toggle('is-done', done)
           const input = row.querySelector('input[type="checkbox"]')
           if (input) input.checked = done
         })
       }
 
-      function toast(message) {
+      function toast(message, actionLabel, onAction) {
         let el = q('.antou-toast')
         if (!el) {
           el = document.createElement('div')
           el.className = 'antou-toast'
           root.appendChild(el)
         }
-        el.textContent = message
+        el.innerHTML = '<span>' + esc(message) + '</span>'
+        if (actionLabel) {
+          const btn = document.createElement('button')
+          btn.type = 'button'
+          btn.textContent = actionLabel
+          btn.addEventListener('click', () => {
+            el.classList.remove('is-on')
+            clearTimeout(toastTimer)
+            if (onAction) onAction()
+          })
+          el.appendChild(btn)
+        }
         el.classList.add('is-on')
         clearTimeout(toastTimer)
-        toastTimer = setTimeout(() => el.classList.remove('is-on'), 2000)
+        toastTimer = setTimeout(() => el.classList.remove('is-on'), actionLabel ? 5000 : 2200)
       }
 
       function navigate(href) {
@@ -193,23 +291,631 @@ window.__ModuleLoader__.load({
         return true
       }
 
-      /* ---------- filters ---------- */
+      /* ---------- global search ---------- */
 
-      function applyTaskFilter() {
-        const groups = qa('.task-group')
-        groups.forEach(group => {
-          const titleEl = group.querySelector('.group-title')
-          const title = titleEl ? titleEl.textContent : ''
-          let show = true
-          if (taskFilter === 'today') show = title.indexOf('今天') === 0
-          else if (taskFilter === 'week') show = title.indexOf('今天') === 0 || title.indexOf('明天') === 0 || title.indexOf('本周剩余') === 0
-          else if (taskFilter === 'over') show = title.indexOf('已逾期') === 0
-          group.style.display = show ? '' : 'none'
+      function searchAll(query) {
+        const qq = String(query || '').trim().toLowerCase()
+        const out = []
+        const push = (kind, key, title, sub, run) => {
+          if (!qq || (title + ' ' + sub).toLowerCase().indexOf(qq) >= 0) out.push({ kind, key, title, sub, run })
+        }
+        SEARCH_INDEX.tasks.forEach(t => {
+          const ov = st.taskOv[t.key]
+          if (ov && ov.removed) return
+          push('任务', t.key, (ov && ov.title) || t.title, t.project || '', () => {
+            render('tasks')
+            selectTaskByKey(t.key, true)
+          })
         })
-        qa('.filters .chip').forEach((chip, index) => {
-          chip.classList.toggle('is-on', ['all', 'today', 'week', 'over'][index] === taskFilter)
+        st.tasks.forEach(t => push('任务', 'c:' + t.id, t.title, PROJECTS[t.project] || '', () => {
+          render('tasks')
+          selectTaskByKey('c:' + t.id, true)
+        }))
+        SEARCH_INDEX.notes.forEach(n => {
+          const key = 'n:' + encodeURIComponent(n.title)
+          const ov = st.noteOv[key]
+          if (ov && (ov.removed || ov.archived)) return
+          push('备忘', key, (ov && ov.title) || n.title, n.tag, () => {
+            render('notes')
+            selectPaper((ov && ov.title) || n.title)
+          })
+        })
+        st.customNotes.forEach(n => {
+          const key = n.id || ('n:' + encodeURIComponent(n.title))
+          const ov = st.noteOv[key]
+          if (ov && (ov.removed || ov.archived)) return
+          push('备忘', key, n.title, n.tag, () => {
+            render('notes')
+            selectPaper(n.title)
+          })
+        })
+        SEARCH_INDEX.memos.forEach(m => {
+          const key = 'm:' + encodeURIComponent(m.text)
+          const ov = st.memoOv[key]
+          if (ov && ov.removed) return
+          push('速记', key, (ov && ov.text) || m.text, m.tag, () => {
+            render('today')
+            const item = qa('.memo-item').find(i => memoKey(i) === key) || qa('.memo-item').find(i => (i.querySelector('.memo-text') || {}).textContent.trim() === ((ov && ov.text) || m.text))
+            if (item) openMemoDetail(item)
+          })
+        })
+        st.memos.forEach(m => {
+          const key = m.id || ('m:' + encodeURIComponent(m.text))
+          const ov = st.memoOv[key]
+          if (ov && ov.removed) return
+          push('速记', key, (ov && ov.text) || m.text, m.tag || '', () => {
+            render('today')
+            const item = qa('.memo-item').find(i => memoKey(i) === key)
+            if (item) openMemoDetail(item)
+          })
+        })
+        return out.slice(0, 24)
+      }
+
+      function openSearch() {
+        closeModal()
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
+          '<h3>搜索</h3>' +
+          '<input class="am-search" type="search" placeholder="任务、备忘、速记……" autocomplete="off">' +
+          '<div class="am-search-results"></div>' +
+          '<div class="am-foot am-foot-wrap"><span class="am-empty" style="padding:0">Esc 关闭</span></div></div>'
+        root.appendChild(wrap)
+        const input = wrap.querySelector('.am-search')
+        const list = wrap.querySelector('.am-search-results')
+        const paint = () => {
+          const items = searchAll(input.value)
+          list.innerHTML = ''
+          if (!items.length) {
+            const empty = document.createElement('div')
+            empty.className = 'am-empty'
+            empty.textContent = input.value ? '没有找到「' + input.value + '」' : '输入关键词，跨任务、备忘、速记搜索'
+            list.appendChild(empty)
+            return
+          }
+          items.forEach(item => {
+            const btn = document.createElement('button')
+            btn.type = 'button'
+            btn.className = 'am-result'
+            btn.innerHTML = '<span class="ar-kind">' + item.kind + '</span><span class="ar-title">' + esc(item.title) + '</span>' + (item.sub ? '<span class="ar-sub">' + esc(item.sub) + '</span>' : '')
+            btn.addEventListener('click', () => { closeModal(); item.run() })
+            list.appendChild(btn)
+          })
+        }
+        input.addEventListener('input', paint)
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') { const first = list.querySelector('.am-result'); if (first) first.click() }
+        })
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+        paint()
+        setTimeout(() => input.focus(), 30)
+      }
+
+      /* ---------- settings / data ---------- */
+
+      function exportData() {
+        const payload = { app: 'antou-workbench', version: 2, exportedAt: new Date().toISOString(), state: st }
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = 'antou-workbench-' + dateKey() + '.json'
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+        toast('已导出全部数据')
+      }
+
+      function importData(file) {
+        const reader = new FileReader()
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'))
+            const data = parsed.state || parsed
+            if (!data || typeof data !== 'object') throw new Error('bad data')
+            Object.assign(st, data)
+            if (THEMES.indexOf(st.theme) < 0) st.theme = 'minimal'
+            save()
+            closeModal()
+            render(view, { notesNew: notesNew })
+            toast('已导入数据')
+          } catch (e) {
+            toast('导入失败：文件格式不对')
+          }
+        }
+        reader.readAsText(file)
+      }
+
+      function openSettings() {
+        closeModal()
+        const taskCount = qa('.task-row').length || (SEARCH_INDEX.tasks.length + st.tasks.length)
+        const noteCount = Object.keys(st.notes || {}).length + st.customNotes.length
+        const memoCount = qa('.memo-item').length || (2 + st.memos.length)
+        const days = Object.keys(st.history || {}).length
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
+          '<h3>杨舒 · 案头</h3>' +
+          '<p class="am-message">' + taskCount + ' 件任务 · ' + noteCount + ' 条备忘 · ' + memoCount + ' 条速记' + (days ? ' · ' + days + ' 天记录' : '') + '。数据只存在这台设备上，不上传。</p>' +
+          '<div class="am-menu" style="margin-top:0">' +
+          '<button class="am-menu-item" type="button" data-set="export">导出全部数据<span class="am-menu-desc">JSON 备份</span></button>' +
+          '<button class="am-menu-item" type="button" data-set="import">导入数据<span class="am-menu-desc">从备份恢复</span></button>' +
+          '<button class="am-menu-item" type="button" data-set="reset">恢复示例数据<span class="am-menu-desc">清空这台设备上的改动</span></button>' +
+          '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.2.0 · 案头</span></button>' +
+          '</div></div>'
+        root.appendChild(wrap)
+        const fileInput = document.createElement('input')
+        fileInput.type = 'file'
+        fileInput.accept = 'application/json,.json'
+        fileInput.style.display = 'none'
+        wrap.appendChild(fileInput)
+        fileInput.addEventListener('change', () => { if (fileInput.files && fileInput.files[0]) importData(fileInput.files[0]) })
+        wrap.querySelector('[data-set="export"]').addEventListener('click', exportData)
+        wrap.querySelector('[data-set="import"]').addEventListener('click', () => fileInput.click())
+        wrap.querySelector('[data-set="reset"]').addEventListener('click', () => {
+          openConfirm('恢复示例数据', '这台设备上的改动会被清空，回到初始示例。', '清空并恢复', () => {
+            try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(THEME_KEY) } catch (e) {}
+            const fresh = defaultState()
+            Object.keys(st).forEach(k => { delete st[k] })
+            Object.assign(st, fresh)
+            save()
+            host.setAttribute('data-theme', st.theme)
+            notesNew = false
+            render(view, { notesNew: false })
+            paintThemeDots()
+            toast('已恢复示例数据')
+          })
+        })
+        wrap.querySelector('[data-set="about"]').addEventListener('click', () => {
+          closeModal()
+          toast('案头 0.2.0 · 本地优先的个人工作台')
+        })
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+      }
+
+      /* ---------- track ---------- */
+
+      function countForLevel(level) { return [0, 1, 2, 4, 6][Math.max(0, Math.min(4, level))] || 0 }
+      function levelForCount(count) { return count >= 6 ? 4 : count >= 4 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0 }
+
+      function seedTrack() {
+        if (!st.goals) {
+          st.goals = qa('.goal').map(li => {
+            const name = (li.querySelector('.goal-name') || {}).textContent || '目标'
+            const num = ((li.querySelector('.goal-num') || {}).textContent || '').replace(/\s+/g, ' ')
+            const m = /(\d+)\s*\/\s*(\d+)/.exec(num)
+            return {
+              name: name.trim(),
+              current: m ? Number(m[1]) : 0,
+              target: m ? Number(m[2]) : 100,
+              note: ((li.querySelector('.goal-note') || {}).textContent || '').trim(),
+            }
+          })
+        }
+        if (!st.historySeeded) {
+          const seeded = {}
+          qa('.hm-cell').forEach((cell, i) => {
+            const d = new Date()
+            d.setDate(d.getDate() - (83 - i))
+            seeded[dateKey(d)] = countForLevel(Number(cell.getAttribute('data-level')) || 0)
+          })
+          const merged = Object.assign({}, seeded, st.history || {})
+          Object.keys(seeded).forEach(k => { merged[k] = Math.max(seeded[k], (st.history || {})[k] || 0) })
+          st.history = merged
+          st.historySeeded = true
+          save()
+        }
+      }
+
+      function bumpHistory(delta) {
+        if (!st.history) st.history = {}
+        const key = dateKey(new Date())
+        st.history[key] = Math.max(0, (st.history[key] || 0) + delta)
+      }
+
+      function renderTrack() {
+        if (view !== 'track') return
+        seedTrack()
+        const cells = qa('.hm-cell')
+        cells.forEach((cell, i) => {
+          const d = new Date()
+          d.setDate(d.getDate() - (83 - i))
+          const count = (st.history || {})[dateKey(d)] || 0
+          cell.setAttribute('data-level', String(levelForCount(count)))
+          cell.setAttribute('title', d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' · ' + count + ' 件')
+        })
+        qa('.goal').forEach((li, i) => {
+          const g = st.goals[i]
+          if (!g) return
+          const num = li.querySelector('.goal-num')
+          if (num) num.innerHTML = g.current + ' <span>/ ' + g.target + '</span>'
+          const bar = li.querySelector('.goal-bar i')
+          if (bar) bar.style.width = Math.min(100, Math.round(g.current / Math.max(1, g.target) * 100)) + '%'
+          const note = li.querySelector('.goal-note')
+          if (note && g.note) note.textContent = g.note
+        })
+        const values = Object.values(st.history || {}).map(Number)
+        const completed = values.reduce((a, b) => a + b, 0)
+        const today = dateKey(new Date())
+        let streak = 0
+        for (let i = 0; i < 180; i += 1) {
+          const d = new Date()
+          d.setDate(d.getDate() - i)
+          const key = dateKey(d)
+          if ((st.history || {})[key]) streak += 1
+          else if (i > 0) break
+        }
+        let maxStreak = 0
+        let run = 0
+        Object.keys(st.history || {}).sort().forEach(key => {
+          if ((st.history || {})[key]) { run += 1; maxStreak = Math.max(maxStreak, run) }
+          else run = 0
+        })
+        const goalPct = st.goals.length ? Math.round(st.goals.reduce((a, g) => a + Math.min(100, g.current / Math.max(1, g.target) * 100), 0) / st.goals.length) : 0
+        const daily = (completed / 84).toFixed(1)
+        const now = new Date()
+        const yearStart = new Date(now.getFullYear(), 0, 1)
+        const yearEnd = new Date(now.getFullYear() + 1, 0, 1)
+        const dayOfYear = Math.floor((now - yearStart) / 86400000) + 1
+        const yearPct = Math.round(dayOfYear / Math.floor((yearEnd - yearStart) / 86400000) * 1000) / 10
+        const daysLeft = Math.floor((yearEnd - now) / 86400000)
+        const stats = qa('.year-stats li')
+        if (stats[0]) {
+          const s = stats[0].querySelector('strong'); const em = stats[0].querySelector('em')
+          if (s) s.textContent = String(completed)
+          if (em) em.textContent = '近 12 周'
+        }
+        if (stats[1]) { const s = stats[1].querySelector('strong'); if (s) s.textContent = String(Math.max(streak, maxStreak)); const label = stats[1].lastElementChild; if (label) label.textContent = '天最长连续' }
+        if (stats[2]) { const s = stats[2].querySelector('strong'); if (s) s.innerHTML = goalPct + '<span class="unit">%</span>'; const label = stats[2].lastElementChild; if (label) label.textContent = '目标平均进度' }
+        if (stats[3]) { const s = stats[3].querySelector('strong'); if (s) s.textContent = daily; const label = stats[3].lastElementChild; if (label) label.textContent = '日均完成' }
+        const big = q('.year-card .year-v')
+        if (big) big.innerHTML = yearPct + '<span>%</span>'
+        const yearBar = q('.year-card .bar i')
+        if (yearBar) yearBar.style.width = yearPct + '%'
+        const yearNote = q('.year-note')
+        if (yearNote) yearNote.textContent = '今年还剩 ' + daysLeft + ' 天 · ' + st.goals.filter(g => g.current > 0).length + ' 个目标在推进'
+        const rev = qa('.rev-list .rev-text')
+        if (rev[0]) rev[0].textContent = '最近 12 周完成 ' + completed + ' 件任务'
+        if (rev[1]) rev[1].textContent = '记录 ' + values.filter(Boolean).length + ' 天，最长连续 ' + maxStreak + ' 天'
+        if (rev[2]) rev[2].textContent = '4 个目标平均推进 ' + goalPct + '%'
+        const marks = qa('.rev-list .rev-mark')
+        if (marks[2]) {
+          marks[2].className = 'rev-mark ' + (goalPct >= 60 ? 'is-done' : 'is-miss')
+          marks[2].textContent = goalPct >= 60 ? '做到了' : '没做到'
+        }
+        const yearBtn = q('.head-actions .btn-line')
+        if (yearBtn && q('.year-card')) {
+          yearBtn.setAttribute('aria-disabled', 'true')
+          yearBtn.style.cursor = 'default'
+          const svgs = yearBtn.querySelectorAll('svg')
+          if (svgs[1]) svgs[1].remove()
+        }
+        const foot = q('.page-foot')
+        if (foot && !foot.querySelector('[data-export]')) foot.innerHTML = '从 2024 年 3 月开始记录 · <button class="link" type="button" data-export>导出完整记录</button>'
+      }
+
+      function openGoalEditor() {
+        seedTrack()
+        closeModal()
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true"><h3>调整长期目标</h3>' +
+          st.goals.map((g, i) => '<label>' + esc(g.name) + '<span style="display:flex;gap:8px"><input type="number" class="am-goal-cur" data-i="' + i + '" value="' + g.current + '" min="0"><span style="align-self:center;color:var(--color-faint)">/</span><input type="number" class="am-goal-tgt" data-i="' + i + '" value="' + g.target + '" min="1"></span></label>').join('') +
+          '<div class="am-foot am-foot-wrap"><button class="antou-btn" data-cancel>取消</button><button class="antou-btn antou-btn-dark" data-save-goals>保存目标</button></div></div>'
+        root.appendChild(wrap)
+        wrap.querySelector('[data-cancel]').addEventListener('click', closeModal)
+        wrap.querySelector('[data-save-goals]').addEventListener('click', () => {
+          qa('.am-goal-cur').forEach(inp => { const i = Number(inp.getAttribute('data-i')); if (st.goals[i]) st.goals[i].current = Math.max(0, Number(inp.value) || 0) })
+          qa('.am-goal-tgt').forEach(inp => { const i = Number(inp.getAttribute('data-i')); if (st.goals[i]) st.goals[i].target = Math.max(1, Number(inp.value) || 1) })
+          save()
+          closeModal()
+          renderTrack()
+          toast('目标已更新')
+        })
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+      }
+
+      /* ---------- task helpers ---------- */
+
+      function keyOf(row, kind) {
+        let key = row.getAttribute('data-key')
+        if (!key) {
+          const title = row.querySelector('.task-title, .focus-title, .next-title, .ni-title')
+          key = (kind || 't') + ':' + encodeURIComponent(title ? title.textContent.trim() : '')
+          row.setAttribute('data-key', key)
+        }
+        return key
+      }
+
+      function titleOfTaskRow(row) {
+        const t = row.querySelector('.task-title, .focus-title, .next-title')
+        return t ? t.textContent.trim() : ''
+      }
+
+      function isDoneKey(key, title) {
+        return !!(st.done[key] || (title && st.done[title]))
+      }
+
+      function setDoneKey(key, title, on) {
+        if (on) st.done[key] = true
+        else delete st.done[key]
+        if (title) delete st.done[title]
+      }
+
+      function groupKeyFromTitle(text) {
+        if (text.indexOf('已逾期') >= 0) return 'over'
+        if (text.indexOf('今天') >= 0) return 'today'
+        if (text.indexOf('明天') >= 0) return 'tomorrow'
+        if (text.indexOf('本周剩余') >= 0) return 'week'
+        return 'later'
+      }
+
+      function groupOfRow(row) {
+        const g = row.closest('.task-group')
+        const t = g && g.querySelector('.group-title')
+        return groupKeyFromTitle(t ? t.textContent : '')
+      }
+
+      function applyTaskOverlays() {
+        qa('.task-row').forEach(row => {
+          const key = keyOf(row)
+          const ov = st.taskOv[key]
+          if (!ov) return
+          if (ov.removed) row.classList.add('is-removed')
+          const title = row.querySelector('.task-title')
+          if (ov.title && title) title.textContent = ov.title
+          if (ov.proj) {
+            const dot = row.querySelector('.proj-dot')
+            if (dot) dot.setAttribute('data-proj', ov.proj)
+            const span = row.querySelector('.task-meta .proj')
+            if (span) span.innerHTML = '<i class="proj-dot" data-proj="' + esc(ov.proj) + '"></i>' + esc(PROJECTS[ov.proj] || '工作日常')
+          }
+          if (ov.prio) {
+            const p = row.querySelector('.prio')
+            if (p) { p.className = 'prio prio-' + ov.prio; p.textContent = 'P' + ov.prio }
+          }
+          if (ov.due) {
+            const d = row.querySelector('.task-due')
+            if (d) d.textContent = ov.due
+          }
+          if (ov.note != null) {
+            const meta = row.querySelector('.task-meta')
+            const spans = meta ? meta.querySelectorAll('span') : []
+            if (spans[1]) spans[1].textContent = ov.note
+          }
+        })
+        qa('.focus-item, .next-item').forEach(row => {
+          const key = keyOf(row)
+          const ov = st.taskOv[key]
+          if (!ov) return
+          if (ov.removed) row.classList.add('is-removed')
+          if (ov.title) {
+            const t = row.querySelector('.focus-title, .next-title')
+            if (t) t.textContent = ov.title
+          }
         })
       }
+
+      function taskInfoRows() {
+        return qa('.task-row').filter(r => !r.classList.contains('is-removed'))
+      }
+
+      function refreshTaskCounts() {
+        if (view !== 'tasks') return
+        const rows = taskInfoRows()
+        const active = rows.filter(r => !r.classList.contains('is-done'))
+        const done = rows.length - active.length
+        const total = active.length
+        const over = active.filter(r => groupOfRow(r) === 'over').length
+        const today = active.filter(r => groupOfRow(r) === 'today').length
+        const week = active.filter(r => ['today', 'tomorrow', 'week'].indexOf(groupOfRow(r)) >= 0).length
+        const title = q('.page-title')
+        if (title) title.textContent = total + ' 件事在手，' + (over ? over + ' 件已经逾期。' : '今天做 ' + today + ' 件。')
+        const eyebrow = q('.eyebrow')
+        if (eyebrow) eyebrow.textContent = '任务 · ' + Object.keys(PROJECTS).length + ' 个项目 · ' + total + ' 件在进行'
+        const nums = qa('.filters .chip .num, .filters .chip span')
+        if (nums[0]) nums[0].textContent = total
+        if (nums[1]) nums[1].textContent = today
+        if (nums[2]) nums[2].textContent = week
+        if (nums[3]) nums[3].textContent = over
+        qa('.task-group').forEach(group => {
+          const titleEl = group.querySelector('.group-title')
+          const key = groupKeyFromTitle(titleEl ? titleEl.textContent : '')
+          const inGroup = rows.filter(r => groupOfRow(r) === key)
+          const count = inGroup.filter(r => r.classList.contains('is-done')).length
+          const countEl = group.querySelector('.group-count')
+          if (countEl) countEl.textContent = inGroup.length + ' 件' + (count ? ' · ' + count + ' 件已完成' : '')
+        })
+        const nav = q('.nav-tasks .nav-count')
+        if (nav) nav.textContent = total
+        qa('.project').forEach(row => {
+          const dot = row.querySelector('.proj-dot')
+          const proj = dot ? dot.getAttribute('data-proj') : ''
+          const countEl = row.querySelector('.project-count')
+          if (countEl) countEl.textContent = active.filter(r => {
+            const d = r.querySelector('.proj-dot')
+            return d && d.getAttribute('data-proj') === proj
+          }).length
+          row.classList.toggle('is-on', row === q('.project.is-on') || !!(proj && proj === st.advFilter.project))
+        })
+      }
+
+      function refreshToday() {
+        if (view !== 'today') return
+        const focus = qa('.focus-item').filter(r => !r.classList.contains('is-removed'))
+        const done = focus.filter(r => r.classList.contains('is-done')).length
+        const pill = q('.today-col .count-pill')
+        if (pill) pill.textContent = done + ' / ' + focus.length
+        const strong = q('.wm-bottom strong')
+        if (strong) strong.textContent = st.weekDone
+        const bar = q('.wm-bar i')
+        if (bar) bar.style.width = Math.round((st.weekDone / 26) * 100) + '%'
+        const foot = q('.page-foot')
+        if (foot) foot.textContent = (26 + st.tasks.length) + ' 件任务 · 本周完成 ' + st.weekDone + ' 件 · 数据只存在这台设备上'
+        const nav = q('.nav-today .nav-count')
+        if (nav) nav.textContent = focus.length - done
+        let empty = q('.focus-list .antou-empty')
+        if (!focus.length) {
+          if (!empty) {
+            empty = document.createElement('li')
+            empty.className = 'antou-empty'
+            empty.textContent = '今天没有焦点任务，去任务里挑三件。'
+            const list = q('.focus-list')
+            if (list) list.appendChild(empty)
+          }
+        } else if (empty) empty.remove()
+      }
+
+      function applyTaskFilter() {
+        const chips = qa('.filters .chip')
+        const mode = ['all', 'today', 'week', 'over'].indexOf(taskFilter) >= 0 ? taskFilter : 'all'
+        const adv = st.advFilter || { project: 'all', prio: 'all', undone: false }
+        let shown = 0
+        qa('.task-group').forEach(group => {
+          const titleEl = group.querySelector('.group-title')
+          const key = groupKeyFromTitle(titleEl ? titleEl.textContent : '')
+          let chipShow = mode === 'all' || (mode === 'today' && key === 'today') || (mode === 'week' && ['today', 'tomorrow', 'week'].indexOf(key) >= 0) || (mode === 'over' && key === 'over')
+          let any = false
+          group.querySelectorAll('.task-row').forEach(row => {
+            const removed = row.classList.contains('is-removed')
+            const dot = row.querySelector('.proj-dot')
+            const proj = dot ? dot.getAttribute('data-proj') : 'work'
+            const prioEl = row.querySelector('.prio')
+            const prio = prioEl ? prioEl.textContent.replace(/\D/g, '') : ''
+            const done = row.classList.contains('is-done')
+            let show = chipShow && !removed
+            if (show && adv.project !== 'all') show = proj === adv.project
+            if (show && adv.prio !== 'all') show = prio === String(adv.prio)
+            if (show && adv.undone) show = !done
+            row.classList.toggle('is-filtered', !show)
+            if (show) any = true
+          })
+          group.style.display = any ? '' : 'none'
+          if (any) shown += 1
+        })
+        chips.forEach((chip, index) => chip.classList.toggle('is-on', ['all', 'today', 'week', 'over'][index] === mode))
+        const filterBtn = q('.filters .btn-line')
+        if (filterBtn) filterBtn.classList.toggle('is-on', adv.project !== 'all' || adv.prio !== 'all' || adv.undone)
+        let empty = q('.tasks-col > .antou-empty')
+        if (!shown) {
+          if (!empty) {
+            empty = document.createElement('div')
+            empty.className = 'antou-empty'
+            empty.textContent = '这个筛选下没有任务。换个条件，或者新建一件。'
+            const col = q('.tasks-col')
+            if (col) col.appendChild(empty)
+          }
+        } else if (empty) empty.remove()
+      }
+
+      function applySort() {
+        qa('.task-group').forEach(group => {
+          const ul = group.querySelector('.task-card ul')
+          if (!ul) return
+          const rows = [...ul.querySelectorAll('.task-row')]
+          rows.sort((a, b) => {
+            if (st.sort === 'prio') {
+              const pa = Number((a.querySelector('.prio') || {}).textContent ? a.querySelector('.prio').textContent.replace(/\D/g, '') : 9)
+              const pb = Number((b.querySelector('.prio') || {}).textContent ? b.querySelector('.prio').textContent.replace(/\D/g, '') : 9)
+              return pa - pb
+            }
+            return Number(a.getAttribute('data-order') || 0) - Number(b.getAttribute('data-order') || 0)
+          })
+          rows.forEach(row => ul.appendChild(row))
+        })
+      }
+
+      function applyCompact() {
+        qa('.task-card').forEach(card => card.classList.toggle('is-compact', !!st.compact))
+        const btns = qa('.view-toggle button')
+        btns.forEach((btn, i) => btn.classList.toggle('is-on', st.compact ? i === 1 : i === 0))
+      }
+
+      function refreshTaskUI() {
+        refreshTaskCounts()
+        applyTaskFilter()
+        refreshSidebar()
+        if (view === 'today') refreshToday()
+      }
+
+      function refreshSidebar() {
+        const rows = taskInfoRows()
+        if (rows.length) {
+          const nav = q('.nav-tasks .nav-count')
+          if (nav) nav.textContent = rows.filter(r => !r.classList.contains('is-done')).length
+        }
+        const notes = qa('.note-item').filter(n => !n.classList.contains('is-removed') && n.getAttribute('data-archived') !== '1')
+        if (notes.length) {
+          const nav = q('.nav-notes .nav-count')
+          if (nav) nav.textContent = notes.length
+        }
+      }
+
+      function selectTaskByKey(key, silent) {
+        const row = qa('.task-row').find(r => keyOf(r) === key && !r.classList.contains('is-removed'))
+        if (row) {
+          selectTaskRow(row)
+          if (!silent) row.scrollIntoView({ block: 'nearest' })
+          return true
+        }
+        return false
+      }
+
+      function renameTask(key, value) {
+        const title = String(value || '').trim()
+        const oldRow = qa('.task-row').find(r => keyOf(r) === key)
+        const oldTitle = oldRow ? titleOfTaskRow(oldRow) : ''
+        if (!title) { if (oldRow) selectTaskRow(oldRow); return }
+        const ov = Object.assign({}, st.taskOv[key] || {}, { title })
+        st.taskOv[key] = ov
+        save()
+        qa('.task-row, .focus-item, .next-item').forEach(row => {
+          if (keyOf(row) === key) {
+            const t = row.querySelector('.task-title, .focus-title, .next-title')
+            if (t) t.textContent = title
+          }
+        })
+        if (view === 'tasks') {
+          const detail = q('.detail .dt-title')
+          if (detail && selectedTask === key) detail.textContent = title
+        }
+        if (view === 'today') refreshToday()
+        toast('已改名')
+      }
+
+      function deleteTask(key) {
+        const row = qa('.task-row').find(r => keyOf(r) === key)
+        const title = row ? titleOfTaskRow(row) : ''
+        const ov = Object.assign({}, st.taskOv[key] || {}, { removed: true })
+        st.taskOv[key] = ov
+        if (st.done[key]) { delete st.done[key]; st.weekDone = Math.max(0, st.weekDone - 1) }
+        save()
+        qa('.task-row, .focus-item, .next-item').forEach(r => { if (keyOf(r) === key) r.classList.add('is-removed') })
+        if (selectedTask === key) {
+          const next = taskInfoRows().find(r => !r.classList.contains('is-done'))
+          if (next) selectTaskRow(next)
+        }
+        refreshTaskUI()
+        toast('已删除「' + title + '」', '撤销', () => {
+          const back = Object.assign({}, st.taskOv[key] || {})
+          delete back.removed
+          if (Object.keys(back).length) st.taskOv[key] = back
+          else delete st.taskOv[key]
+          save()
+          qa('.task-row, .focus-item, .next-item').forEach(r => { if (keyOf(r) === key) r.classList.remove('is-removed') })
+          refreshTaskUI()
+        })
+      }
+
+      function setAdvFilter(patch) {
+        st.advFilter = Object.assign({ project: 'all', prio: 'all', undone: false }, st.advFilter || {}, patch)
+        save()
+        applyTaskFilter()
+        refreshTaskCounts()
+      }
+
+      /* ---------- filters ---------- */
 
       function applyNoteFilter() {
         qa('.note-item').forEach(item => {
@@ -238,27 +944,15 @@ window.__ModuleLoader__.load({
       /* ---------- tasks ---------- */
 
       function syncTaskCounts() {
-        if (view !== 'tasks') return
-        const total = 26 + st.tasks.length
-        const title = q('.page-title')
-        if (title) title.textContent = total + ' 件事在手，2 件已经逾期。'
-        const eyebrow = q('.eyebrow')
-        if (eyebrow) eyebrow.textContent = '任务 · 4 个项目 · ' + total + ' 件在进行'
-        const nums = qa('.filters .chip span')
-        if (nums[0]) nums[0].textContent = total
-        if (nums[1]) nums[1].textContent = 6 + st.tasks.length
-        if (nums[2]) nums[2].textContent = 13 + st.tasks.length
-        const groups = qa('.task-group')
-        if (groups[1]) {
-          const count = groups[1].querySelector('.group-count')
-          if (count) count.textContent = (6 + st.tasks.length) + ' 件 · 1 件已完成'
-        }
+        refreshTaskCounts()
       }
 
-      function taskRow(task) {
+      function taskRow(task, index) {
         const li = document.createElement('li')
         li.className = 'task-row'
+        li.setAttribute('data-key', task.key || uid('c:'))
         li.setAttribute('data-custom', '1')
+        li.setAttribute('data-order', String(1000 + (index || 0)))
         li.innerHTML =
           '<label class="check"><input type="checkbox"><span class="box"><svg class="i i-14"><use href="#check"/></svg></span></label>' +
           '<div class="task-main"><p class="task-title">' + esc(task.title) + '</p>' +
@@ -270,50 +964,97 @@ window.__ModuleLoader__.load({
       }
 
       function injectTasks() {
-        const groups = qa('.task-group')
-        const today = groups.find(g => (g.querySelector('.group-title') || {}).textContent && g.querySelector('.group-title').textContent.indexOf('今天') >= 0)
-        const list = today && today.querySelector('.task-card ul')
-        if (!list) return
-        st.tasks.forEach(task => list.appendChild(taskRow(task)))
+        st.tasks.forEach((task, index) => {
+          if (!task.key) { task.key = uid('c:'); }
+          if (!task.group) task.group = 'today'
+          const group = qa('.task-group').find(g => {
+            const t = g.querySelector('.group-title')
+            return groupKeyFromTitle(t ? t.textContent : '') === task.group
+          }) || qa('.task-group')[0]
+          const list = group && group.querySelector('.task-card ul')
+          if (list) list.appendChild(taskRow(task, index))
+        })
+        save()
+      }
+
+      function detailBlocks(title) {
+        const show = title === '完成「首页改版」的交互走查'
+        qa('.detail .dt-block').forEach(block => { block.style.display = show ? '' : 'none' })
+      }
+
+      function bindDetailTitle(key) {
+        const el = q('.detail .dt-title')
+        if (!el) return
+        el.setAttribute('contenteditable', 'plaintext-only')
+        el.setAttribute('title', '点击可以改标题')
+        el.onkeydown = (event) => {
+          if (event.key === 'Enter') { event.preventDefault(); el.blur() }
+          if (event.key === 'Escape') { el.textContent = (qa('.task-row').find(r => keyOf(r) === key) ? titleOfTaskRow(qa('.task-row').find(r => keyOf(r) === key)) : el.textContent); el.blur() }
+        }
+        el.onblur = () => renameTask(key, el.textContent)
       }
 
       function selectTaskRow(row) {
         qa('.task-row').forEach(r => r.classList.toggle('is-active', r === row))
         const titleEl = row.querySelector('.task-title')
         if (!titleEl) return
-        selectedTask = titleEl.textContent.trim()
+        const key = keyOf(row)
+        const title = titleOfRowText(row)
+        selectedTask = key
         const detail = q('.detail')
         if (!detail) return
+        detail.setAttribute('data-key', key)
         const prio = row.querySelector('.prio')
         const due = row.querySelector('.task-due')
         const meta = row.querySelector('.task-meta')
         const dtTitle = detail.querySelector('.dt-title')
-        if (dtTitle) dtTitle.textContent = selectedTask
+        if (dtTitle) dtTitle.textContent = title
         const tags = detail.querySelectorAll('.dt-tags .tag')
         if (tags[0] && prio) tags[0].textContent = prio.textContent.trim()
-        if (tags[1]) tags[1].textContent = st.done[selectedTask] ? '已完成' : '进行中'
+        if (tags[1]) tags[1].textContent = isDoneKey(key, title) ? '已完成' : '进行中'
         const dds = detail.querySelectorAll('.dt-meta dd')
         if (dds[0] && meta) dds[0].innerHTML = meta.innerHTML
         if (dds[1] && due) dds[1].textContent = due.textContent.trim()
         const box = detail.querySelector('.dt-title-row input')
-        if (box) box.checked = !!st.done[selectedTask]
+        if (box) box.checked = isDoneKey(key, title)
+        const ov = st.taskOv[key] || {}
+        let noteEl = detail.querySelector('.dt-note')
+        if (ov.note) {
+          if (!noteEl) {
+            noteEl = document.createElement('p')
+            noteEl.className = 'dt-note'
+            const metaEl = detail.querySelector('.dt-meta')
+            if (metaEl) metaEl.after(noteEl)
+          }
+          noteEl.textContent = ov.note
+        } else if (noteEl) noteEl.remove()
+        detailBlocks(title)
+        bindDetailTitle(key)
+        qa('.dt-block input[type="checkbox"]').forEach((input, i) => {
+          input.checked = !!(st.subs[key] && st.subs[key][i])
+        })
+        const more = detail.querySelector('.card-head .icon-btn')
+        if (more) more.classList.add('dt-more')
+      }
+
+      function titleOfRowText(row) {
+        const t = row.querySelector('.task-title')
+        return t ? t.textContent.trim() : ''
       }
 
       function toggleSelectedTask() {
         if (!selectedTask) return
-        const next = !st.done[selectedTask]
-        st.done[selectedTask] = next
-        if (!next) delete st.done[selectedTask]
+        const row = qa('.task-row').find(r => keyOf(r) === selectedTask)
+        if (!row) return
+        const title = titleOfRowText(row)
+        const next = !isDoneKey(selectedTask, title)
+        setDoneKey(selectedTask, title, next)
+        st.weekDone = Math.max(0, st.weekDone + (next ? 1 : -1))
         save()
-        qa('.task-row').forEach(row => {
-          const t = row.querySelector('.task-title')
-          if (!t || t.textContent.trim() !== selectedTask) return
-          row.classList.toggle('is-done', next)
-          const input = row.querySelector('input[type="checkbox"]')
-          if (input) input.checked = next
-        })
+        applyDone()
         const box = q('.detail .dt-title-row input')
         if (box) box.checked = next
+        refreshTaskUI()
         toast(next ? '已标记完成' : '已恢复未完成')
       }
 
@@ -329,15 +1070,17 @@ window.__ModuleLoader__.load({
           Object.keys(PROJECTS).map(k => '<option value="' + k + '">' + PROJECTS[k] + '</option>').join('') +
           '</select></label>' +
           '<label>优先级<select class="am-prio"><option value="1">P1 · 今天必须做完</option><option value="2" selected>P2 · 这周要做</option><option value="3">P3 · 有空再说</option></select></label>' +
-          '<label>截止<select class="am-due"><option selected>今天</option><option>明天</option><option>周六</option><option>12.15</option><option>12.20</option></select></label>' +
+          '<label>截止<select class="am-due"><option value="today" selected>今天</option><option value="tomorrow">明天</option><option value="week">本周内</option><option value="later">以后</option></select></label>' +
           '<div class="am-foot"><button class="antou-btn" data-modal-close>取消</button><button class="antou-btn antou-btn-dark" data-add-task>添加任务</button></div>' +
           '</div>'
         root.appendChild(wrap)
         const input = wrap.querySelector('.am-title')
-        if (input) input.focus()
+        if (input) { input.focus(); input.addEventListener('keydown', e => { if (e.key === 'Enter') addTaskFrom(wrap) }) }
         wrap.querySelector('[data-add-task]').addEventListener('click', () => addTaskFrom(wrap))
         wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
       }
+
+      const DUE_LABEL = { today: '今天', tomorrow: '明天', week: '本周内', later: '以后' }
 
       function addTaskFrom(wrap) {
         const input = wrap.querySelector('.am-title')
@@ -345,24 +1088,258 @@ window.__ModuleLoader__.load({
         if (!title) { toast('先给任务起个名字'); return }
         const proj = wrap.querySelector('.am-proj').value
         const prio = wrap.querySelector('.am-prio').value
-        const due = wrap.querySelector('.am-due').value
-        const task = { title, proj, prio, due, note: due === '今天' ? '今天' : due }
+        const dueKey = wrap.querySelector('.am-due').value
+        const due = DUE_LABEL[dueKey] || '今天'
+        const task = { key: uid('c:'), title, proj, prio, due, note: due, group: dueKey }
         st.tasks.push(task)
         save()
         closeModal()
-        const groups = qa('.task-group')
-        const today = groups.find(g => g.querySelector('.group-title') && g.querySelector('.group-title').textContent.indexOf('今天') >= 0)
-        const list = today && today.querySelector('.task-card ul')
+        const group = qa('.task-group').find(g => {
+          const t = g.querySelector('.group-title')
+          return groupKeyFromTitle(t ? t.textContent : '') === dueKey
+        }) || qa('.task-group')[0]
+        const list = group && group.querySelector('.task-card ul')
         if (list) {
-          const row = taskRow(task)
+          const row = taskRow(task, st.tasks.length)
           list.appendChild(row)
+          applySort()
           applyDone()
           selectTaskRow(row)
           row.scrollIntoView({ block: 'nearest' })
         }
-        syncTaskCounts()
-        toast('已加到今天')
+        refreshTaskUI()
+        toast('已加到「' + (group ? (group.querySelector('.group-title') || {}).textContent.split('·')[0].trim() : '今天') + '」')
       }
+
+      /* ---------- notes helpers ---------- */
+
+      function noteKey(item) {
+        let key = item.getAttribute('data-key')
+        if (!key) {
+          const t = item.querySelector('.ni-title')
+          key = 'n:' + encodeURIComponent(t ? t.textContent.trim() : '')
+          item.setAttribute('data-key', key)
+        }
+        return key
+      }
+
+      function noteIsArchived(item) { return item.getAttribute('data-archived') === '1' }
+      function noteIsRemoved(item) { return item.classList.contains('is-removed') }
+
+      function applyNoteOverlays() {
+        qa('.note-item').forEach(item => {
+          const ov = st.noteOv[noteKey(item)]
+          if (!ov) return
+          if (ov.removed) item.classList.add('is-removed')
+          if (ov.archived) item.setAttribute('data-archived', '1')
+          const t = item.querySelector('.ni-title')
+          if (ov.title && t) t.textContent = ov.title
+        })
+      }
+
+      function refreshNoteCounts() {
+        if (view !== 'notes') return
+        const items = qa('.note-item')
+        const visible = items.filter(i => !noteIsRemoved(i) && !noteIsArchived(i))
+        const archived = items.filter(i => !noteIsRemoved(i) && noteIsArchived(i))
+        const counts = { all: visible.length }
+        TAGS.forEach(tag => { counts[tag] = visible.filter(i => {
+          const el = i.querySelector('.tag')
+          return el && el.textContent.trim() === tag
+        }).length })
+        qa('.notes-chips .nchip').forEach(chip => {
+          const label = chip.textContent.replace(/\d+/g, '').trim()
+          const num = chip.querySelector('span')
+          if (label === '全部' && num) num.textContent = counts.all
+          else if (TAGS.indexOf(label) >= 0 && num) num.textContent = counts[label]
+        })
+        let archChip = q(`.notes-chips .nchip[data-archived-chip]`)
+        if (archived.length) {
+          if (!archChip) {
+            archChip = document.createElement('button')
+            archChip.type = 'button'
+            archChip.className = 'nchip'
+            archChip.setAttribute('data-archived-chip', '1')
+            const box = q('.notes-chips')
+            if (box) box.appendChild(archChip)
+          }
+          archChip.innerHTML = '已归档 <span>' + archived.length + '</span>'
+          archChip.classList.toggle('is-on', noteFilter === '已归档')
+        } else if (archChip) archChip.remove()
+        const eyebrow = q('.eyebrow')
+        if (eyebrow) eyebrow.textContent = '备忘 · ' + visible.length + ' 条 · 上次整理 12.08'
+        const nav = q('.nav-notes .nav-count')
+        if (nav) nav.textContent = visible.length
+        const sub = q('.page-sub')
+        if (sub && visible.length) sub.textContent = '每周五花 10 分钟整理一次。能被行动的，就转成任务；不能的，就留在这里慢慢长。'
+      }
+
+      function noteFilterApply(item) {
+        if (noteFilter === '已归档') return noteIsArchived(item)
+        if (noteFilter !== 'all') {
+          const tag = item.querySelector('.ni-top .tag, .ni-tag')
+          return !!tag && tag.textContent.trim() === noteFilter
+        }
+        return !noteIsArchived(item)
+      }
+
+      function applyNoteFilter() {
+        const items = qa('.note-item')
+        let shown = 0
+        items.forEach(item => {
+          if (noteIsRemoved(item)) { item.style.display = 'none'; return }
+          let show = noteFilterApply(item)
+          if (show && st.noteQuery) {
+            const text = item.textContent || ''
+            show = text.toLowerCase().indexOf(String(st.noteQuery).toLowerCase()) >= 0
+          }
+          item.style.display = show ? '' : 'none'
+          if (show) shown += 1
+        })
+        qa('.notes-chips .nchip').forEach(chip => {
+          const label = chip.textContent.replace(/\d+/g, '').trim()
+          chip.classList.toggle('is-on', (label === '全部' && noteFilter === 'all') || label === noteFilter)
+        })
+        let empty = q('.note-list + .antou-empty, .note-list .antou-empty')
+        if (!shown) {
+          if (!empty) {
+            empty = document.createElement('div')
+            empty.className = 'antou-empty'
+            empty.textContent = noteFilter === '已归档' ? '还没有归档的备忘。' : '没有匹配的备忘，换个词试试。'
+            const list = q('.note-list')
+            if (list) list.after(empty)
+          }
+        } else if (empty) empty.remove()
+      }
+
+      function archiveCurrentNote(toArchived) {
+        const article = q('.ed-doc') || q('.ed:not(.ed-new)')
+        if (!article) return
+        const title = article.getAttribute('data-note')
+        if (!title) return
+        const item = qa('.note-item').find(i => (i.querySelector('.ni-title') || {}).textContent === title)
+        if (!item) return
+        const key = noteKey(item)
+        const ov = Object.assign({}, st.noteOv[key] || {})
+        if (toArchived) ov.archived = true
+        else delete ov.archived
+        st.noteOv[key] = ov
+        save()
+        if (toArchived) item.setAttribute('data-archived', '1')
+        else item.removeAttribute('data-archived')
+        refreshNoteCounts()
+        applyNoteFilter()
+        toast(toArchived ? '已归档「' + title + '」' : '已恢复「' + title + '」')
+        if (toArchived) {
+          const next = qa('.note-item').find(i => !noteIsRemoved(i) && !noteIsArchived(i))
+          if (next) selectPaper((next.querySelector('.ni-title') || {}).textContent.trim())
+        }
+      }
+
+      function deleteCurrentNote() {
+        const article = q('.ed-doc') || q('.ed:not(.ed-new)')
+        if (!article) return
+        const title = article.getAttribute('data-note')
+        if (!title) return
+        openConfirm('删除备忘', '「' + title + '」会被删除，可以撤销。', '删除', () => {
+          const item = qa('.note-item').find(i => (i.querySelector('.ni-title') || {}).textContent === title)
+          if (!item) return
+          const key = noteKey(item)
+          st.noteOv[key] = Object.assign({}, st.noteOv[key] || {}, { removed: true })
+          save()
+          item.classList.add('is-removed')
+          refreshNoteCounts()
+          applyNoteFilter()
+          const next = qa('.note-item').find(i => !noteIsRemoved(i) && !noteIsArchived(i))
+          if (next) selectPaper((next.querySelector('.ni-title') || {}).textContent.trim())
+          toast('已删除「' + title + '」', '撤销', () => {
+            const ov = Object.assign({}, st.noteOv[key] || {})
+            delete ov.removed
+            if (Object.keys(ov).length) st.noteOv[key] = ov
+            else delete st.noteOv[key]
+            save()
+            item.classList.remove('is-removed')
+            refreshNoteCounts()
+            applyNoteFilter()
+          })
+        })
+      }
+
+      function applyMemoOverlays() {
+        qa('.memo-item').forEach(item => {
+          const key = memoKey(item)
+          const ov = st.memoOv[key]
+          if (!ov) return
+          if (ov.removed) item.classList.add('is-removed')
+          const text = item.querySelector('.memo-text')
+          if (ov.text && text) text.textContent = ov.text
+          const tag = item.querySelector('.tag')
+          if (ov.tag && tag) tag.textContent = ov.tag
+        })
+      }
+
+      function memoKey(item) {
+        let key = item.getAttribute('data-key')
+        if (!key) {
+          const text = item.querySelector('.memo-text')
+          key = 'm:' + encodeURIComponent(text ? text.textContent.trim() : '')
+          item.setAttribute('data-key', key)
+        }
+        return key
+      }
+
+      function openMemoDetail(item) {
+        const key = memoKey(item)
+        const text = (item.querySelector('.memo-text') || {}).textContent || ''
+        const tag = (item.querySelector('.tag') || {}).textContent || '灵感'
+        closeModal()
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
+          '<h3>这条速记</h3>' +
+          '<label>内容<textarea class="am-memo" rows="4" maxlength="280">' + esc(text) + '</textarea></label>' +
+          '<label>标签<select class="am-tag">' + TAGS.map(t => '<option' + (t === tag ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label>' +
+          '<div class="am-foot am-foot-wrap"><button class="antou-btn" data-memo-del>删除</button><button class="antou-btn" data-memo-to-note>转成备忘</button><button class="antou-btn antou-btn-dark" data-memo-save>保存</button></div></div>'
+        root.appendChild(wrap)
+        wrap.querySelector('[data-memo-save]').addEventListener('click', () => {
+          const nextText = wrap.querySelector('.am-memo').value.trim()
+          if (!nextText) { toast('内容不能为空'); return }
+          st.memoOv[key] = Object.assign({}, st.memoOv[key] || {}, { text: nextText, tag: wrap.querySelector('.am-tag').value })
+          save()
+          closeModal()
+          render('today', { keepScroll: true })
+          toast('已更新速记')
+        })
+        wrap.querySelector('[data-memo-del]').addEventListener('click', () => {
+          st.memoOv[key] = Object.assign({}, st.memoOv[key] || {}, { removed: true })
+          save()
+          closeModal()
+          render('today', { keepScroll: true })
+          toast('已删除速记', '撤销', () => {
+            const ov = Object.assign({}, st.memoOv[key] || {})
+            delete ov.removed
+            if (Object.keys(ov).length) st.memoOv[key] = ov
+            else delete st.memoOv[key]
+            save()
+            render('today', { keepScroll: true })
+          })
+        })
+        wrap.querySelector('[data-memo-to-note]').addEventListener('click', () => {
+          const bodyText = wrap.querySelector('.am-memo').value.trim()
+          if (!bodyText) { toast('内容不能为空'); return }
+          const title = bodyText.slice(0, 18) + (bodyText.length > 18 ? '…' : '')
+          const note = { id: uid('n:'), title, tag: wrap.querySelector('.am-tag').value, time: '刚刚', preview: bodyText.slice(0, 44) }
+          st.customNotes.unshift(note)
+          st.notes[title] = '<p>' + esc(bodyText) + '</p>'
+          st.selectedNote = title
+          save()
+          closeModal()
+          toast('已转成备忘', '去查看', () => { navigate('notes.html'); selectedNote = title })
+        })
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+      }
+
+      function hydrateTrack() { renderTrack() }
 
       /* ---------- notes ---------- */
 
@@ -384,6 +1361,7 @@ window.__ModuleLoader__.load({
           const a = document.createElement('a')
           a.className = 'note-item'
           a.href = 'notes.html'
+          a.setAttribute('data-key', note.id || ('n:' + encodeURIComponent(note.title)))
           a.innerHTML =
             '<div class="ni-top"><span class="tag tag-line">' + esc(note.tag) + '</span><time class="ni-time">' + esc(note.time) + '</time></div>' +
             '<p class="ni-title">' + esc(note.title) + '</p>' +
@@ -450,6 +1428,8 @@ window.__ModuleLoader__.load({
           const relCount = article.querySelectorAll('.ed-rel .rel-chip').length
           meta.textContent = note.time + ' · ' + charCount(st.notes[note.title]) + ' 字' + (relCount ? ' · 关联 ' + relCount + ' 件任务' : '')
         }
+        const archBtn = article.querySelector('.ed-foot-actions .btn-ghost')
+        if (archBtn) archBtn.textContent = noteIsArchived(note.el) ? '恢复' : '归档'
       }
 
       function setupNewNote() {
@@ -467,6 +1447,7 @@ window.__ModuleLoader__.load({
           setTimeout(() => area.focus(), 60)
         }
         if (title) title.setAttribute('contenteditable', 'true')
+        qa('.ed-tags .tag-line').forEach((t, i) => t.classList.toggle('is-on', i === 0))
       }
 
       function saveNewNote() {
@@ -478,7 +1459,9 @@ window.__ModuleLoader__.load({
         const html = area ? area.innerHTML.trim() : ''
         const text = area ? area.textContent.trim() : ''
         if (!text) { toast('先写点什么再保存'); return }
-        const note = { title, tag: '灵感', time: '刚刚', preview: text.slice(0, 44) }
+        const activeTag = q('.ed-tags .tag-line.is-on')
+        const tag = activeTag ? activeTag.textContent.trim() : '灵感'
+        const note = { id: uid('n:'), title, tag, time: '刚刚', preview: text.slice(0, 44) }
         st.customNotes.unshift(note)
         st.notes[title] = html
         st.selectedNote = title
@@ -499,7 +1482,7 @@ window.__ModuleLoader__.load({
           const memo = st.memos[i]
           const li = document.createElement('li')
           li.innerHTML =
-            '<a class="memo-item" href="notes.html"><span class="tag tag-line">' + esc(memo.tag) + '</span>' +
+            '<a class="memo-item" href="notes.html" data-key="' + esc(memo.id || ('m:' + encodeURIComponent(memo.text))) + '"><span class="tag tag-line">' + esc(memo.tag) + '</span>' +
             '<span class="memo-text">' + esc(memo.text) + '</span><span class="memo-when">刚刚</span></a>'
           list.insertBefore(li, list.firstChild)
         }
@@ -523,10 +1506,10 @@ window.__ModuleLoader__.load({
           const text = area.value.trim()
           if (!text) { toast('还没有内容'); return }
           const tag = wrap.querySelector('.am-tag').value
-          st.memos.unshift({ text, tag })
+          st.memos.unshift({ id: uid('m:'), text, tag })
           save()
           closeModal()
-          injectMemos()
+          render('today', { keepScroll: true })
           toast('已存到速记')
         })
         wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
@@ -562,6 +1545,113 @@ window.__ModuleLoader__.load({
 
       /* ---------- generic ---------- */
 
+      function openMenu(title, items) {
+        closeModal()
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+          '<h3>' + esc(title) + '</h3><div class="am-menu"></div></div>'
+        const list = wrap.querySelector('.am-menu')
+        items.forEach(item => {
+          const btn = document.createElement('button')
+          btn.type = 'button'
+          btn.className = 'am-menu-item' + (item.danger ? ' is-danger' : '')
+          btn.textContent = item.label
+          btn.addEventListener('click', () => { closeModal(); if (item.action) item.action() })
+          list.appendChild(btn)
+        })
+        root.appendChild(wrap)
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+      }
+
+      function openConfirm(title, message, okLabel, onOk) {
+        closeModal()
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
+          '<h3>' + esc(title) + '</h3><p class="am-message">' + esc(message) + '</p>' +
+          '<div class="am-foot"><button class="antou-btn" data-modal-close>取消</button>' +
+          '<button class="antou-btn antou-btn-danger" data-confirm-ok>' + esc(okLabel) + '</button></div></div>'
+        root.appendChild(wrap)
+        wrap.querySelector('[data-confirm-ok]').addEventListener('click', () => { closeModal(); onOk() })
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+      }
+
+      function openSortMenu() {
+        openMenu('排序方式', [
+          { label: '按截止日期', action: () => { st.sort = 'due'; save(); applySort(); toast('已按截止日期排序') } },
+          { label: '按优先级', action: () => { st.sort = 'prio'; save(); applySort(); toast('已按优先级排序') } },
+        ])
+      }
+
+      function openFilterModal() {
+        const adv = st.advFilter || {}
+        closeModal()
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
+          '<h3>筛选任务</h3>' +
+          '<label>项目<select class="am-fproj"><option value="all">全部项目</option>' +
+          Object.keys(PROJECTS).map(k => '<option value="' + k + '">' + esc(PROJECTS[k]) + '</option>').join('') + '</select></label>' +
+          '<label>优先级<select class="am-fprio"><option value="all">全部优先级</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option></select></label>' +
+          '<label class="am-check"><input type="checkbox" class="am-fundone"> 只看未完成</label>' +
+          '<div class="am-foot"><button class="antou-btn" data-clear-filter>清除</button><button class="antou-btn antou-btn-dark" data-apply-filter>应用</button></div></div>'
+        root.appendChild(wrap)
+        wrap.querySelector('.am-fproj').value = adv.project || 'all'
+        wrap.querySelector('.am-fprio').value = adv.prio || 'all'
+        wrap.querySelector('.am-fundone').checked = !!adv.undone
+        wrap.querySelector('[data-apply-filter]').addEventListener('click', () => {
+          setAdvFilter({
+            project: wrap.querySelector('.am-fproj').value,
+            prio: wrap.querySelector('.am-fprio').value,
+            undone: wrap.querySelector('.am-fundone').checked,
+          })
+          closeModal()
+          toast('筛选已应用')
+        })
+        wrap.querySelector('[data-clear-filter]').addEventListener('click', () => {
+          setAdvFilter({ project: 'all', prio: 'all', undone: false })
+          closeModal()
+          toast('筛选已清除')
+        })
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+      }
+
+      function openTaskMore() {
+        if (!selectedTask) return
+        const row = qa('.task-row').find(r => keyOf(r) === selectedTask)
+        const title = row ? titleOfRowText(row) : ''
+        openMenu('任务操作', [
+          { label: '编辑备注', action: () => openTaskNoteEditor(selectedTask, title) },
+          { label: '删除任务', danger: true, action: () => openConfirm('删除任务', '「' + title + '」会被删除，可以撤销。', '删除', () => deleteTask(selectedTask)) },
+        ])
+      }
+
+      function openTaskNoteEditor(key, title) {
+        const ov = st.taskOv[key] || {}
+        closeModal()
+        const wrap = document.createElement('div')
+        wrap.className = 'antou-modal'
+        wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true"><h3>备注 · ' + esc(title) + '</h3>' +
+          '<label>只给自己看的备注<textarea class="am-note" rows="4" maxlength="500" placeholder="下一步、卡点、联系人……">' + esc(ov.note || '') + '</textarea></label>' +
+          '<div class="am-foot am-foot-wrap"><button class="antou-btn" data-cancel>取消</button><button class="antou-btn antou-btn-dark" data-save-note>保存备注</button></div></div>'
+        root.appendChild(wrap)
+        wrap.querySelector('[data-cancel]').addEventListener('click', closeModal)
+        wrap.querySelector('[data-save-note]').addEventListener('click', () => {
+          const note = wrap.querySelector('.am-note').value.trim()
+          const next = Object.assign({}, st.taskOv[key] || {})
+          if (note) next.note = note
+          else delete next.note
+          if (Object.keys(next).length) st.taskOv[key] = next
+          else delete st.taskOv[key]
+          save()
+          closeModal()
+          selectTaskByKey(key, true)
+          toast(note ? '备注已保存' : '备注已清空')
+        })
+        wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+      }
+
       function closeModal() {
         const modal = q('.antou-modal')
         if (modal) modal.remove()
@@ -579,11 +1669,130 @@ window.__ModuleLoader__.load({
         }
         if (event.target.closest('[data-modal-close]')) { closeModal(); return }
 
+        const projLink = event.target.closest('aside .project')
+        if (projLink) {
+          event.preventDefault()
+          const dot = projLink.querySelector('.proj-dot')
+          const proj = dot ? dot.getAttribute('data-proj') : 'all'
+          const next = (st.advFilter && st.advFilter.project) === proj ? 'all' : proj
+          setAdvFilter({ project: next })
+          qa('aside .project').forEach(p => p.classList.remove('is-on'))
+          if (next !== 'all') projLink.classList.add('is-on')
+          if (view !== 'tasks') navigate('tasks.html')
+          toast(next === 'all' ? '已显示全部项目' : '只看「' + (PROJECTS[next] || '') + '」')
+          return
+        }
+
+        if (event.target.closest('.detail .dt-more')) { openTaskMore(); return }
+        if (event.target.closest('.sort-btn')) { openSortMenu(); return }
+        if (view === 'tasks' && event.target.closest('.head-actions .btn-line')) { openFilterModal(); return }
+        const viewBtn = event.target.closest('.view-toggle button')
+        if (viewBtn) {
+          const btns = qa('.view-toggle button')
+          st.compact = btns.indexOf(viewBtn) === 1
+          save()
+          applyCompact()
+          toast(st.compact ? '紧凑视图' : '舒适视图')
+          return
+        }
+        const nextItem = event.target.closest('.next-item')
+        if (nextItem) {
+          event.preventDefault()
+          const key = keyOf(nextItem)
+          navigate('tasks.html')
+          setTimeout(() => selectTaskByKey(key), 0)
+          return
+        }
+        const focusItem = event.target.closest('.focus-item')
+        if (focusItem && !event.target.closest('.check')) {
+          const key = keyOf(focusItem)
+          navigate('tasks.html')
+          setTimeout(() => selectTaskByKey(key), 0)
+          return
+        }
         const noteItem = event.target.closest('.note-item')
         if (noteItem && view === 'notes') {
           event.preventDefault()
           const title = noteItem.querySelector('.ni-title')
           if (title) selectPaper(title.textContent.trim())
+          return
+        }
+
+        if (event.target.closest('.bell')) {
+          event.preventDefault()
+          const rows = qa('.task-row')
+          const overdue = rows.filter(r => { const d = r.querySelector('.task-due'); return d && /逾期/.test(d.textContent) }).length
+          openMenu('通知', [
+            { label: overdue ? overdue + ' 件已逾期' : '没有逾期任务', action: () => { if (overdue) { st.taskFilter = 'over'; taskFilter = 'over'; render('tasks') } } },
+            { label: '今天还有 6 件', action: () => render('tasks') },
+          ])
+          return
+        }
+        if (event.target.closest('.project')) {
+          event.preventDefault()
+          const dot = event.target.closest('.project').querySelector('.proj-dot')
+          const proj = dot ? dot.getAttribute('data-proj') : ''
+          if (proj) {
+            st.advFilter = Object.assign({}, st.advFilter, { project: proj })
+            save()
+          }
+          render('tasks')
+          toast('只看「' + (PROJECTS[proj] || proj) + '」')
+          return
+        }
+        if (event.target.closest('.more-row')) {
+          toast('还有 11 件排在 12 月 20 日之后')
+          return
+        }
+
+        if (event.target.closest('.topbar .search, .list-search')) {
+          event.preventDefault()
+          openSearch()
+          return
+        }
+        if (event.target.closest('.user-more')) {
+          event.preventDefault()
+          openSettings()
+          return
+        }
+        if (event.target.closest('[data-export]')) {
+          event.preventDefault()
+          exportData()
+          return
+        }
+        if (view === 'track' && event.target.closest('.goals-card .btn-ghost')) {
+          openGoalEditor()
+          return
+        }
+
+        const memoItem = event.target.closest('.memo-item')
+        if (memoItem) {
+          event.preventDefault()
+          openMemoDetail(memoItem)
+          return
+        }
+
+        if (view === 'notes' && event.target.closest('.ed-head .icon-btn')) {
+          openMenu('备忘操作', [
+            { label: '归档 / 恢复', action: () => {
+              const article = q('.ed-doc')
+              const title = article ? article.getAttribute('data-note') : ''
+              const item = qa('.note-item').find(i => (i.querySelector('.ni-title') || {}).textContent === title)
+              if (item) archiveCurrentNote(!noteIsArchived(item))
+            } },
+            { label: '删除', danger: true, action: deleteCurrentNote },
+          ])
+          return
+        }
+        if (view === 'notes' && event.target.closest('.head-actions .btn-line')) {
+          noteFilter = '待整理'
+          applyNoteFilter()
+          toast('只看「待整理」')
+          return
+        }
+        if (view === 'notes' && event.target.closest('.list-filter')) {
+          noteFilter = noteFilter === '已归档' ? 'all' : '已归档'
+          applyNoteFilter()
           return
         }
 
@@ -600,7 +1809,7 @@ window.__ModuleLoader__.load({
         if (event.target.closest('.dt-focus')) { startFocus(); return }
         if (event.target.closest('.detail-foot .btn-line')) { toggleSelectedTask(); return }
         if (event.target.closest('.ed-new .btn-dark')) { saveNewNote(); return }
-        if (event.target.closest('.head-actions .btn-dark')) { openTaskModal(); return }
+        if (view === 'tasks' && event.target.closest('.head-actions .btn-dark')) { openTaskModal(); return }
 
         const link = event.target.closest('a[href]')
         if (link) {
@@ -615,6 +1824,13 @@ window.__ModuleLoader__.load({
           applyTaskFilter()
           return
         }
+        const newTag = event.target.closest('.ed-tags .tag-line')
+        if (newTag) {
+          qa('.ed-tags .tag-line').forEach(t => t.classList.remove('is-on'))
+          newTag.classList.add('is-on')
+          return
+        }
+
         const noteChip = event.target.closest('.notes-chips .nchip')
         if (noteChip && view === 'notes') {
           const label = noteChip.textContent.replace(/\d+/g, '').trim()
@@ -623,40 +1839,75 @@ window.__ModuleLoader__.load({
           return
         }
         if (event.target.closest('.ed-foot-actions .btn-line')) { convertNoteToTask(); return }
-        if (event.target.closest('.ed-foot-actions .btn-ghost')) { toast('归档下一版开放'); return }
+        if (event.target.closest('.ed-foot-actions .btn-ghost')) {
+          const article = q('.ed-doc')
+          const title = article && article.getAttribute('data-note')
+          const item = qa('.note-item').find(i => (i.querySelector('.ni-title') || {}).textContent === title)
+          archiveCurrentNote(item ? !noteIsArchived(item) : true)
+          return
+        }
         if (event.target.closest('.list-search') || event.target.closest('.search') || event.target.closest('.bell') || event.target.closest('.icon-btn') || event.target.closest('.filter-right') || event.target.closest('.head-actions .btn-line')) {
           toast('这个入口下一版开放')
         }
       }
 
       function onChange(event) {
-        const input = event.target.closest('.check input')
+        const input = event.target.closest('input[type="checkbox"]')
         if (!input) return
-        const row = input.closest('.task-row, .focus-item')
-        if (row) {
-          const title = row.querySelector('.task-title, .focus-title')
-          if (!title) return
-          const key = title.textContent.trim()
-          if (input.checked) st.done[key] = true
-          else delete st.done[key]
-          row.classList.toggle('is-done', input.checked)
+        if (input.closest('.dt-block')) {
+          if (!selectedTask) return
+          const boxes = qa('.dt-block input[type="checkbox"]')
+          st.subs[selectedTask] = boxes.map(b => !!b.checked)
           save()
-          if (view === 'tasks' && selectedTask === key) {
-            const box = q('.detail .dt-title-row input')
-            if (box) box.checked = input.checked
-          }
           return
         }
-        const detailRow = input.closest('.dt-title-row')
-        if (detailRow && selectedTask) {
-          if (input.checked) st.done[selectedTask] = true
-          else delete st.done[selectedTask]
+        if (input.closest('.dt-title-row')) {
+          if (!selectedTask) return
+          const row = qa('.task-row').find(r => keyOf(r) === selectedTask)
+          const title = row ? titleOfRowText(row) : ''
+          const next = !!input.checked
+          setDoneKey(selectedTask, title, next)
+          st.weekDone = Math.max(0, st.weekDone + (next ? 1 : -1))
+          bumpHistory(next ? 1 : -1)
           save()
-          qa('.task-row').forEach(r => {
-            const t = r.querySelector('.task-title')
-            if (!t || t.textContent.trim() !== selectedTask) return
-            r.classList.toggle('is-done', input.checked)
-          })
+          applyDone()
+          refreshTaskUI()
+          const box = q('.detail .dt-title-row input')
+          if (box) box.checked = next
+          return
+        }
+        const row = input.closest('.task-row, .focus-item, .next-item')
+        if (!row) return
+        const key = keyOf(row)
+        const title = titleOfTaskRow(row)
+        const next = !!input.checked
+        setDoneKey(key, title, next)
+        st.weekDone = Math.max(0, st.weekDone + (next ? 1 : -1))
+        bumpHistory(next ? 1 : -1)
+        save()
+        row.classList.toggle('is-done', next)
+        if (view === 'tasks' && selectedTask === key) {
+          const box = q('.detail .dt-title-row input')
+          if (box) box.checked = next
+          const status = qa('.detail .dt-tags .tag')[1]
+          if (status) status.textContent = next ? '已完成' : '进行中'
+        }
+        refreshTaskUI()
+      }
+
+      function onKeydown(event) {
+        if ((event.metaKey || event.ctrlKey) && String(event.key).toLowerCase() === 'k') {
+          event.preventDefault()
+          openSearch()
+          return
+        }
+        if (event.key === 'Escape') closeModal()
+        const memoInput = event.target.closest('.memo-input textarea, .composer textarea')
+        if (memoInput && event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault()
+          const send = memoInput.closest('.memo-input, .composer')
+          const btn = send && send.querySelector('.cm-send, .memo-send')
+          if (btn) btn.click()
         }
       }
 
@@ -679,6 +1930,7 @@ window.__ModuleLoader__.load({
       shadow.addEventListener('click', onClick)
       shadow.addEventListener('change', onChange)
       shadow.addEventListener('input', onInput)
+      shadow.addEventListener('keydown', onKeydown)
 
       render('today')
     }
