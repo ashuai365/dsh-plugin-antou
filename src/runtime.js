@@ -55,6 +55,13 @@ function defaultState() {
     customProjects: [],
     removedTaskTitles: [],
     removedNoteTitles: [],
+    projectMeta: {},
+    customTags: [],
+    subDue: {},
+    attachments: {},
+    reminders: {},
+    repeats: {},
+    firedReminders: {},
   }
 }
 
@@ -76,6 +83,13 @@ function loadState() {
   if (!Array.isArray(merged.customProjects)) merged.customProjects = []
   if (!Array.isArray(merged.removedTaskTitles)) merged.removedTaskTitles = []
   if (!Array.isArray(merged.removedNoteTitles)) merged.removedNoteTitles = []
+  if (!merged.projectMeta || typeof merged.projectMeta !== 'object') merged.projectMeta = {}
+  if (!Array.isArray(merged.customTags)) merged.customTags = []
+  if (!merged.subDue || typeof merged.subDue !== 'object') merged.subDue = {}
+  if (!merged.attachments || typeof merged.attachments !== 'object') merged.attachments = {}
+  if (!merged.reminders || typeof merged.reminders !== 'object') merged.reminders = {}
+  if (!merged.repeats || typeof merged.repeats !== 'object') merged.repeats = {}
+  if (!merged.firedReminders || typeof merged.firedReminders !== 'object') merged.firedReminders = {}
   if (!merged.subNames || typeof merged.subNames !== 'object') merged.subNames = {}
   return merged
 }
@@ -131,6 +145,7 @@ function mount(host) {
   let toastTimer = null
   let saveTimer = null
   let focusTimer = null
+  let reminderTimer = null
   let taskFilter = 'all'
   let noteFilter = 'all'
 
@@ -139,7 +154,7 @@ function mount(host) {
   host.setAttribute('data-state', 'default')
 
   const q = sel => root.querySelector(sel)
-  const qa = sel => [...root.querySelectorAll(sel)]
+  const qa = (sel, ctx) => [...(ctx || root).querySelectorAll(sel)]
 
   function save() { saveState(st) }
 
@@ -160,6 +175,7 @@ function mount(host) {
   function hydrate() {
     paintThemeDots()
     syncProjectNav()
+    paintProjectDots()
     applyRelationOverlays()
     renderProfile()
     if (view === 'today') {
@@ -456,7 +472,7 @@ function mount(host) {
       '<button class="am-menu-item" type="button" data-set="reset">恢复示例数据<span class="am-menu-desc">清空这台设备上的改动</span></button>' +
       '<button class="am-menu-item" type="button" data-set="profile">编辑资料<span class="am-menu-desc">名字、角色和头像</span></button>' +
       '<button class="am-menu-item" type="button" data-set="projects">项目管理<span class="am-menu-desc">新建、删除、转移任务</span></button>' +
-      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.3.0 · 案头</span></button>' +
+      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.4.0 · 案头</span></button>' +
       '</div></div>'
     root.appendChild(wrap)
     const fileInput = document.createElement('input')
@@ -485,7 +501,7 @@ function mount(host) {
     wrap.querySelector('[data-set="projects"]').addEventListener('click', openProjectManager)
     wrap.querySelector('[data-set="about"]').addEventListener('click', () => {
       closeModal()
-      toast('案头 0.3.0 · 本地优先的个人工作台')
+      toast('案头 0.4.0 · 本地优先的个人工作台')
     })
     wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
@@ -754,11 +770,88 @@ function mount(host) {
   }
 
   const PROJECT_LABELS = { work: '澜图 3.0 改版', spec: '设计规范手册', side: '花间茶事', life: '学习与生活', none: '未分类' }
+  const PROJECT_COLORS = { work: '#18181b', spec: '#71717a', side: '#2563eb', life: '#a1a1aa', none: '#a1a1aa' }
+  const PROJECT_BASE_ORDER = { work: 10, spec: 20, side: 30, life: 40 }
+  const PROJECT_PALETTE = ['#18181b', '#71717a', '#2563eb', '#0f8f8e', '#9a6a4a', '#c2410c', '#7c3aed', '#be185d', '#4d7c0f', '#a1a1aa']
+
+  function projectMeta(key) { return (st.projectMeta && st.projectMeta[key]) || {} }
 
   function projectLabel(key) {
+    const meta = projectMeta(key)
+    if (meta.label) return meta.label
     if (PROJECT_LABELS[key]) return PROJECT_LABELS[key]
     const custom = (st.customProjects || []).find(p => p.key === key)
     return custom ? custom.label : '工作日常'
+  }
+
+  function projectColor(key) {
+    const meta = projectMeta(key)
+    if (meta.color) return meta.color
+    if (PROJECT_COLORS[key]) return PROJECT_COLORS[key]
+    const custom = (st.customProjects || []).find(p => p.key === key)
+    return (custom && custom.color) || '#2563eb'
+  }
+
+  function projectOrder(key) {
+    const meta = projectMeta(key)
+    if (typeof meta.order === 'number') return meta.order
+    if (PROJECT_BASE_ORDER[key]) return PROJECT_BASE_ORDER[key]
+    if (key === 'none') return 999
+    return 100 + Math.max(0, (st.customProjects || []).findIndex(p => p.key === key))
+  }
+
+  function paintProjectDots() {
+    qa('.proj-dot').forEach(dot => {
+      const key = dot.getAttribute('data-proj')
+      if (key) dot.style.background = projectColor(key)
+    })
+  }
+
+  function refreshProjectLabels() {
+    qa('.task-row, .dt-meta').forEach(row => {
+      const dot = row.querySelector('.proj-dot')
+      const span = row.querySelector('.proj')
+      if (dot && span) span.innerHTML = '<i class="proj-dot" data-proj="' + esc(dot.getAttribute('data-proj')) + '"></i>' + esc(projectLabel(dot.getAttribute('data-proj')))
+    })
+    paintProjectDots()
+  }
+
+  function renameProject(key, label) {
+    st.projectMeta = st.projectMeta || {}
+    st.projectMeta[key] = Object.assign({}, st.projectMeta[key] || {}, { label })
+    const custom = (st.customProjects || []).find(p => p.key === key)
+    if (custom) custom.label = label
+    save()
+    syncProjectNav()
+    refreshProjectLabels()
+    refreshTaskUI()
+  }
+
+  function setProjectColor(key, color) {
+    st.projectMeta = st.projectMeta || {}
+    st.projectMeta[key] = Object.assign({}, st.projectMeta[key] || {}, { color })
+    const custom = (st.customProjects || []).find(p => p.key === key)
+    if (custom) custom.color = color
+    save()
+    syncProjectNav()
+    paintProjectDots()
+  }
+
+  function moveProject(key, delta) {
+    const defs = allProjectDefs().filter(d => d.key !== 'none')
+    const ordered = defs.slice().sort((a, b) => projectOrder(a.key) - projectOrder(b.key))
+    const idx = ordered.findIndex(d => d.key === key)
+    const target = idx + delta
+    if (idx < 0 || target < 0 || target >= ordered.length) return
+    const moved = ordered.splice(idx, 1)[0]
+    ordered.splice(target, 0, moved)
+    st.projectMeta = st.projectMeta || {}
+    ordered.forEach((d, i) => {
+      st.projectMeta[d.key] = Object.assign({}, st.projectMeta[d.key] || {}, { order: 10 + i * 10 })
+    })
+    save()
+    syncProjectNav()
+    refreshProjectLabels()
   }
 
   function rowProjectKey(row) {
@@ -777,12 +870,12 @@ function mount(host) {
     }
   }
 
-  function allProjectDefs() {
-    const defs = Object.keys(PROJECTS).map(k => ({ key: k, label: PROJECTS[k] }))
-    ;(st.customProjects || []).forEach(p => { if (p && p.key) defs.push({ key: p.key, label: p.label || p.key }) })
-    defs.push({ key: 'none', label: '未分类' })
-    const hidden = st.hiddenProjects || []
-    return defs.filter(d => hidden.indexOf(d.key) < 0)
+  function allProjectDefs(includeHidden) {
+    const defs = Object.keys(PROJECTS).map(k => ({ key: k, label: projectLabel(k), color: projectColor(k) }))
+    ;(st.customProjects || []).forEach(p => { if (p && p.key) defs.push({ key: p.key, label: projectLabel(p.key), color: projectColor(p.key) }) })
+    defs.push({ key: 'none', label: projectLabel('none'), color: projectColor('none') })
+    const hidden = includeHidden ? [] : (st.hiddenProjects || [])
+    return defs.filter(d => hidden.indexOf(d.key) < 0).sort((a, b) => projectOrder(a.key) - projectOrder(b.key))
   }
 
   function projectOptionsHtml(selected) {
@@ -790,28 +883,52 @@ function mount(host) {
   }
 
   function projectCount(key) {
-    return qa('.task-row').filter(r => !r.classList.contains('is-removed') && rowProjectKey(r) === key).length
+    const rows = qa('.task-row')
+    if (rows.length) return rows.filter(r => !r.classList.contains('is-removed') && rowProjectKey(r) === key).length
+    const label = projectLabel(key)
+    let count = 0
+    ;(SEARCH_INDEX.tasks || []).forEach(t => {
+      const ov = st.taskOv[t.key]
+      if (ov && ov.removed) return
+      const proj = ov && ov.proj ? ov.proj : t.project
+      if (proj === key || proj === label) count += 1
+    })
+    ;(st.tasks || []).forEach(t => {
+      if (!(st.taskOv[t.key] && st.taskOv[t.key].removed) && t.proj === key) count += 1
+    })
+    return count
   }
 
   function syncProjectNav() {
     const box = q('aside .projects')
     if (!box) return
     qa('aside .project[data-custom="1"]').forEach(n => n.remove())
-    const defs = allProjectDefs().filter(d => d.key !== 'none' || projectCount('none') > 0)
+    const allDefs = allProjectDefs(true)
+    const defs = allDefs.filter(d => d.key !== 'none' || projectCount('none') > 0)
     defs.forEach(d => {
-      const base = qa('aside .project').find(row => rowProjectKey(row) === d.key)
-      if (base) { base.style.display = (st.hiddenProjects || []).indexOf(d.key) >= 0 ? 'none' : ''; return }
-      const a = document.createElement('a')
-      a.className = 'project'
-      a.setAttribute('href', '#')
-      a.setAttribute('data-custom', '1')
-      a.innerHTML = '<i class="proj-dot" data-proj="' + esc(d.key) + '"></i><span>' + esc(d.label) + '</span><span class="project-count">0</span>'
-      box.appendChild(a)
+      let base = qa('aside .project').find(row => rowProjectKey(row) === d.key)
+      if (!base) {
+        base = document.createElement('a')
+        base.className = 'project'
+        base.setAttribute('href', '#')
+        base.setAttribute('data-custom', '1')
+        base.innerHTML = '<i class="proj-dot" data-proj="' + esc(d.key) + '"></i><span></span><span class="project-count">0</span>'
+        box.appendChild(base)
+      }
+      const name = base.querySelector('span')
+      if (name) name.textContent = d.label
+      const count = base.querySelector('.project-count')
+      if (count) count.textContent = String(projectCount(d.key))
+      base.style.display = (st.hiddenProjects || []).indexOf(d.key) >= 0 ? 'none' : ''
     })
     qa('aside .project').forEach(row => {
-      const key = rowProjectKey(row)
-      row.style.display = (st.hiddenProjects || []).indexOf(key) >= 0 ? 'none' : ''
+      if (!defs.some(d => d.key === rowProjectKey(row))) row.style.display = 'none'
     })
+    defs.forEach(d => {
+      const row = qa('aside .project').find(r => rowProjectKey(r) === d.key)
+      if (row) box.appendChild(row)
+    })
+    paintProjectDots()
   }
 
   function openProjectManager() {
@@ -819,12 +936,23 @@ function mount(host) {
     closeModal()
     const wrap = document.createElement('div')
     wrap.className = 'antou-modal'
-    const rows = allProjectDefs().filter(d => d.key !== 'none' || projectCount('none') > 0).map(d =>
-      '<div class="am-proj-row" data-proj-row="' + esc(d.key) + '"><span class="am-proj-name"><i class="proj-dot" data-proj="' + esc(d.key) + '"></i>' + esc(d.label) + '</span>' +
-      '<span class="am-proj-count">' + projectCount(d.key) + ' 件</span>' +
-      '<button class="antou-btn antou-btn-sm am-proj-del" type="button" data-del="' + esc(d.key) + '">删除</button></div>').join('')
-    wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true"><h3>项目管理</h3>' +
-      '<p class="am-message">删除项目不会删除任务：项目下的任务会移到「未分类」，可以撤销。</p>' +
+    const defs = allProjectDefs(true).filter(d => d.key !== 'none' || projectCount('none') > 0)
+    const rows = defs.map(d =>
+      '<div class="am-proj-row" data-proj-row="' + esc(d.key) + '">' +
+        '<div class="am-proj-main">' +
+          '<i class="proj-dot" data-proj="' + esc(d.key) + '"></i>' +
+          '<input class="am-proj-name" maxlength="12" value="' + esc(d.label) + '" aria-label="项目名">' +
+          '<span class="am-proj-count">' + projectCount(d.key) + ' 件</span>' +
+          (d.key === 'none' ? '' : '<button class="antou-btn antou-btn-sm am-proj-del" type="button" data-del="' + esc(d.key) + '">删除</button>') +
+        '</div>' +
+        '<div class="am-proj-tools">' +
+          '<div class="am-swatches">' + PROJECT_PALETTE.map(c =>
+            '<button type="button" class="am-swatch' + (projectColor(d.key) === c ? ' is-on' : '') + '" data-color="' + c + '" style="--c:' + c + '" aria-label="颜色 ' + c + '"></button>').join('') + '</div>' +
+          (d.key === 'none' ? '' : '<span class="am-move"><button type="button" class="am-move-btn" data-move="-1" aria-label="上移">↑</button><button type="button" class="am-move-btn" data-move="1" aria-label="下移">↓</button></span>') +
+        '</div>' +
+      '</div>').join('')
+    wrap.innerHTML = '<div class="antou-sheet am-sheet-sm am-proj-sheet" role="dialog" aria-modal="true"><h3>项目管理</h3>' +
+      '<p class="am-message">改名字、换颜色、调顺序都只影响显示。删除项目不会删任务：任务会移到「未分类」，可以撤销。</p>' +
       '<div class="am-proj-list">' + rows + '</div>' +
       '<label>新建项目<input class="am-new-proj" placeholder="项目名，最多 12 个字" maxlength="12"></label>' +
       '<div class="am-foot"><button class="antou-btn" data-modal-close>关闭</button><button class="antou-btn antou-btn-dark" data-add-proj>新建</button></div></div>'
@@ -836,10 +964,36 @@ function mount(host) {
       if (!name) { toast('先给项目起个名字'); return }
       const key = 'p' + Date.now().toString(36)
       st.customProjects = st.customProjects || []
-      st.customProjects.push({ key, label: name })
+      st.customProjects.push({ key, label: name, color: '#2563eb' })
       save(); syncProjectNav(); openProjectManager(); toast('已新建项目「' + name + '」')
     })
-    qa('.am-proj-del', wrap).forEach(btn => btn.addEventListener('click', () => deleteProject(btn.getAttribute('data-del'))))
+    qa('.am-proj-row', wrap).forEach(row => {
+      const key = row.getAttribute('data-proj-row')
+      const name = row.querySelector('.am-proj-name')
+      const commit = () => {
+        const value = name ? name.value.trim() : ''
+        if (!value) { if (name) name.value = projectLabel(key); toast('项目名不能为空'); return }
+        if (value === projectLabel(key)) return
+        renameProject(key, value)
+        toast('已改名为「' + value + '」')
+      }
+      if (name) {
+        name.addEventListener('blur', commit)
+        name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commit(); name.blur() } })
+      }
+      const del = row.querySelector('.am-proj-del')
+      if (del) del.addEventListener('click', () => deleteProject(key))
+      qa('.am-swatch', row).forEach(btn => btn.addEventListener('click', () => {
+        setProjectColor(key, btn.getAttribute('data-color'))
+        qa('.am-swatch', row).forEach(b => b.classList.toggle('is-on', b === btn))
+        const dot = row.querySelector('.proj-dot')
+        if (dot) dot.style.background = btn.getAttribute('data-color')
+      }))
+      qa('.am-move-btn', row).forEach(btn => btn.addEventListener('click', () => {
+        moveProject(key, Number(btn.getAttribute('data-move')))
+        openProjectManager()
+      }))
+    })
     wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
 
@@ -1114,8 +1268,10 @@ function mount(host) {
     if (title && st.removedTaskTitles.indexOf(title) < 0) st.removedTaskTitles.push(title)
     const subsBefore = st.subs[key] ? st.subs[key].slice() : null
     const subNamesBefore = st.subNames && st.subNames[key] ? st.subNames[key].slice() : null
+    const attachBefore = st.attachments && st.attachments[key] ? st.attachments[key].slice() : null
     delete st.subs[key]
     if (st.subNames) delete st.subNames[key]
+    if (st.attachments) delete st.attachments[key]
     if (focusTimer) stopFocus()
     const relNodes = []
     qa('.rel-list a, .ed-rel .rel-chip').forEach(a => {
@@ -1143,6 +1299,7 @@ function mount(host) {
       else delete st.taskOv[key]
       if (subsBefore) st.subs[key] = subsBefore
       if (subNamesBefore) { st.subNames = st.subNames || {}; st.subNames[key] = subNamesBefore }
+      if (attachBefore) { st.attachments = st.attachments || {}; st.attachments[key] = attachBefore }
       st.removedTaskTitles = (st.removedTaskTitles || []).filter(t => t !== title)
       relNodes.forEach(a => { a.style.display = '' })
       save()
@@ -1159,18 +1316,6 @@ function mount(host) {
   }
 
   /* ---------- filters ---------- */
-
-  function applyNoteFilter() {
-    qa('.note-item').forEach(item => {
-      const tag = item.querySelector('.ni-top .tag, .ni-tag')
-      const label = tag ? tag.textContent.trim() : ''
-      item.style.display = noteFilter === 'all' || label === noteFilter ? '' : 'none'
-    })
-    qa('.notes-chips .nchip').forEach(chip => {
-      const label = chip.textContent.replace(/\d+/g, '').trim()
-      chip.classList.toggle('is-on', (label === '全部' && noteFilter === 'all') || label === noteFilter)
-    })
-  }
 
   function convertNoteToTask() {
     const article = q('.ed:not(.ed-new)')
@@ -1222,7 +1367,11 @@ function mount(host) {
 
   function detailBlocks(title) {
     const show = title === '完成「首页改版」的交互走查'
-    qa('.detail .dt-block').forEach(block => { block.style.display = show ? '' : 'none' })
+    qa('.detail .dt-block').forEach(block => {
+      if (block.classList.contains('dt-attach-block')) { block.style.display = ''; return }
+      const isRel = !!block.querySelector('.rel-list')
+      block.style.display = (!isRel || show) ? '' : 'none'
+    })
   }
 
   function bindDetailTitle(key) {
@@ -1274,6 +1423,8 @@ function mount(host) {
     detailBlocks(title)
     bindDetailTitle(key)
     renderSubtasks(key)
+    renderAttachments(key)
+    renderTaskSchedule(key)
     const more = detail.querySelector('.card-head .icon-btn')
     if (more) more.classList.add('dt-more')
   }
@@ -1320,11 +1471,21 @@ function mount(host) {
     if (!list) return
     const names = st.subNames[key] || []
     const checks = st.subs[key] || []
+    if (!st.subDue[key] || typeof st.subDue[key] !== 'object') st.subDue[key] = {}
+    const today = dateKey(new Date())
     list.innerHTML = names.length
-      ? names.map((name, i) => '<li class="' + (checks[i] ? 'is-done' : '') + '">' +
-          '<label class="check check-sm"><input type="checkbox" ' + (checks[i] ? 'checked' : '') + '><span class="box"><svg class="i i-12"><use href="icons.svg#check"/></svg></span></label>' +
-          '<span>' + esc(name) + '</span><button type="button" class="sub-del" title="删除子任务" aria-label="删除子任务">×</button></li>').join('')
+      ? names.map((name, i) => {
+          const due = st.subDue[key][name] || ''
+          const over = due && due < today && !checks[i]
+          return '<li draggable="true" data-sub-name="' + esc(name) + '" class="' + (checks[i] ? 'is-done' : '') + (over ? ' is-over' : '') + '">' +
+            '<span class="sub-drag" aria-hidden="true">⋮⋮</span>' +
+            '<label class="check check-sm"><input type="checkbox" ' + (checks[i] ? 'checked' : '') + '><span class="box"><svg class="i i-12"><use href="#check"/></svg></span></label>' +
+            '<span class="sub-text">' + esc(name) + '</span>' +
+            '<input type="date" class="sub-due' + (due ? ' has-value' : '') + '" value="' + esc(due) + '" aria-label="子任务截止日期" title="单条截止日期">' +
+            '<button type="button" class="sub-del" title="删除子任务" aria-label="删除子任务">×</button></li>'
+        }).join('')
       : '<li class="sub-empty">还没有子任务</li>'
+    if (st.subDue[key] && !names.length) st.subDue[key] = {}
     let add = q('.sub-add-row')
     if (!add) {
       add = document.createElement('div')
@@ -1333,6 +1494,245 @@ function mount(host) {
       list.after(add)
     }
     updateSubCount(key)
+  }
+
+  function attachmentsOf(key) {
+    if (!st.attachments) st.attachments = {}
+    if (!Array.isArray(st.attachments[key])) st.attachments[key] = []
+    return st.attachments[key]
+  }
+
+  function fmtBytes(n) {
+    n = Number(n) || 0
+    if (n < 1024) return n + ' B'
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB'
+    return (n / 1024 / 1024).toFixed(1) + ' MB'
+  }
+
+  function attachTotal(key) {
+    return attachmentsOf(key).reduce((sum, a) => sum + (Number(a.size) || 0), 0)
+  }
+
+  function renderAttachments(key) {
+    if (view !== 'tasks') return
+    const body = q('.detail-body')
+    if (!body) return
+    let block = q('.dt-attach-block')
+    if (!block) {
+      block = document.createElement('div')
+      block.className = 'dt-block dt-attach-block'
+      const last = body.querySelector('.rel-block') || body.querySelector('.dt-block:last-of-type')
+      if (last && last.parentNode === body) last.after(block)
+      else body.appendChild(block)
+    }
+    const items = attachmentsOf(key)
+    block.innerHTML = '<div class="dt-block-head"><span class="dt-block-title">附件</span><span class="dt-block-count">' +
+      (items.length ? items.length + ' 个 · ' + fmtBytes(attachTotal(key)) : '本机文件，随数据一起保存') + '</span></div>' +
+      '<ul class="attach-list">' + (items.length ? items.map(a =>
+        '<li><a class="attach-link" href="' + esc(a.data) + '" download="' + esc(a.name) + '">' + esc(a.name) + '</a>' +
+        '<span class="attach-size">' + fmtBytes(a.size) + '</span>' +
+        '<button type="button" class="attach-del" data-attach-id="' + esc(a.id) + '" aria-label="移除附件">×</button></li>'
+      ).join('') : '<li class="attach-empty">还没有附件。加一份文件，任务换设备前记得导出备份。</li>') + '</ul>' +
+      '<div class="attach-foot"><button type="button" class="attach-add"><svg class="i i-12"><use href="#plus"/></svg> 添加附件</button>' +
+      '<span class="attach-tip">单个不超过 800 KB，单个任务合计不超过 2 MB</span></div>' +
+      '<input type="file" class="attach-input" hidden>'
+    const input = block.querySelector('.attach-input')
+    block.querySelector('.attach-add').addEventListener('click', () => input.click())
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0]
+      input.value = ''
+      if (!file) return
+      if (file.size > 800 * 1024) { toast('「' + file.name + '」超过 800 KB，换个小一点的'); return }
+      if (attachTotal(key) + file.size > 2 * 1024 * 1024) { toast('这个任务的附件合计不能超过 2 MB'); return }
+      const reader = new FileReader()
+      reader.onload = () => {
+        attachmentsOf(key).push({ id: uid('a:'), name: file.name, size: file.size, type: file.type || '', data: String(reader.result || '') })
+        save()
+        renderAttachments(key)
+        toast('已添加附件「' + file.name + '」')
+      }
+      reader.onerror = () => toast('读取文件失败')
+      reader.readAsDataURL(file)
+    })
+  }
+
+  function removeAttachment(key, id) {
+    const items = attachmentsOf(key)
+    const idx = items.findIndex(a => a.id === id)
+    if (idx < 0) return
+    const before = items.slice()
+    const gone = items[idx]
+    items.splice(idx, 1)
+    save()
+    renderAttachments(key)
+    toast('已移除附件「' + gone.name + '」', '撤销', () => {
+      st.attachments[key] = before
+      save()
+      renderAttachments(key)
+    })
+  }
+
+  const REPEAT_LABEL = { daily: '每天', weekly: '每周', monthly: '每月' }
+
+  function pad2(n) { return String(n).padStart(2, '0') }
+
+  function isoLocal(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())
+  }
+
+  function fmtRemind(v) {
+    if (!v) return ''
+    const d = new Date(v)
+    if (isNaN(d.getTime())) return String(v)
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())
+  }
+
+  function taskTitleByKey(key) {
+    const row = qa('.task-row').find(r => keyOf(r) === key)
+    if (row) return titleOfTaskRow(row)
+    const task = (st.tasks || []).find(t => t.key === key)
+    return task ? task.title : ''
+  }
+
+  function renderTaskSchedule(key) {
+    if (view !== 'tasks') return
+    const body = q('.detail-body')
+    if (!body) return
+    let el = body.querySelector('.dt-sched')
+    const remind = st.reminders && st.reminders[key]
+    const repeat = st.repeats && st.repeats[key]
+    if (!remind && !repeat) { if (el) el.remove(); return }
+    if (!el) {
+      el = document.createElement('p')
+      el.className = 'dt-sched'
+      const note = body.querySelector('.dt-note')
+      const meta = body.querySelector('.dt-meta')
+      if (note) note.after(el)
+      else if (meta) meta.after(el)
+      else body.prepend(el)
+    }
+    const parts = []
+    if (remind) parts.push('提醒 ' + fmtRemind(remind))
+    if (repeat) parts.push(REPEAT_LABEL[repeat] || '重复')
+    el.innerHTML = '<svg class="i i-14"><use href="#bell"/></svg>' + esc(parts.join(' · ')) + '<span class="dt-sched-edit">修改</span>'
+  }
+
+  function openTaskScheduleEditor(key, title) {
+    if (!key) return
+    closeModal()
+    const remind = (st.reminders && st.reminders[key]) || ''
+    const repeat = (st.repeats && st.repeats[key]) || 'none'
+    const wrap = document.createElement('div')
+    wrap.className = 'antou-modal'
+    wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
+      '<h3>提醒与重复 · ' + esc(title || '') + '</h3>' +
+      '<label>提醒时间<input type="datetime-local" class="am-remind-time" value="' + esc(remind) + '"></label>' +
+      '<label>重复<select class="am-repeat-edit">' +
+      '<option value="none"' + (repeat === 'none' ? ' selected' : '') + '>不重复</option>' +
+      '<option value="daily"' + (repeat === 'daily' ? ' selected' : '') + '>每天</option>' +
+      '<option value="weekly"' + (repeat === 'weekly' ? ' selected' : '') + '>每周</option>' +
+      '<option value="monthly"' + (repeat === 'monthly' ? ' selected' : '') + '>每月</option>' +
+      '</select></label>' +
+      '<p class="am-hint">完成带重复的任务时，会自动生成下一次；提醒跟着下一次一起移。</p>' +
+      '<div class="am-foot"><button class="antou-btn" data-cancel>取消</button><button class="antou-btn antou-btn-dark" data-save-schedule>保存</button></div></div>'
+    root.appendChild(wrap)
+    wrap.querySelector('[data-cancel]').addEventListener('click', closeModal)
+    wrap.querySelector('[data-save-schedule]').addEventListener('click', () => {
+      const time = wrap.querySelector('.am-remind-time').value
+      const rep = wrap.querySelector('.am-repeat-edit').value
+      st.reminders = st.reminders || {}
+      st.repeats = st.repeats || {}
+      if (time) st.reminders[key] = time
+      else delete st.reminders[key]
+      if (rep !== 'none') st.repeats[key] = rep
+      else delete st.repeats[key]
+      if (st.firedReminders) delete st.firedReminders[key]
+      save()
+      if (time) setTimeout(checkReminders, 400)
+      closeModal()
+      renderTaskSchedule(key)
+      if (selectedTask === key) selectTaskByKey(key, true)
+      toast(time || rep !== 'none' ? '已保存提醒设置' : '已关闭提醒与重复')
+    })
+    wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+  }
+
+  function checkReminders() {
+    if (!st.reminders) return
+    const now = Date.now()
+    st.firedReminders = st.firedReminders || {}
+    let due = []
+    Object.keys(st.reminders).forEach(key => {
+      if (st.firedReminders[key] || st.done[key]) return
+      const at = new Date(st.reminders[key]).getTime()
+      if (!isFinite(at) || at > now) return
+      st.firedReminders[key] = now
+      due.push(key)
+    })
+    if (!due.length) return
+    save()
+    due.slice(0, 3).forEach(key => {
+      const title = taskTitleByKey(key) || '有一件任务到点了'
+      toast('提醒：' + title, '查看', () => {
+        if (view !== 'tasks') navigate('tasks.html')
+        setTimeout(() => selectTaskByKey(key), 30)
+      })
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          new Notification('案头提醒', { body: title })
+        }
+      } catch (e) {}
+    })
+  }
+
+  function spawnRepeat(key) {
+    const repeat = st.repeats && st.repeats[key]
+    if (!repeat) return
+    const row = qa('.task-row').find(r => keyOf(r) === key)
+    if (!row) return
+    const title = titleOfTaskRow(row)
+    const projDot = row.querySelector('.proj-dot')
+    const proj = projDot ? projDot.getAttribute('data-proj') : 'work'
+    const prioEl = row.querySelector('.prio')
+    const prio = prioEl ? prioEl.textContent.replace(/\D/g, '') : '2'
+    let base = (st.reminders && st.reminders[key]) ? new Date(st.reminders[key]) : new Date()
+    if (isNaN(base.getTime())) base = new Date()
+    const next = new Date(base.getTime())
+    if (repeat === 'daily') next.setDate(next.getDate() + 1)
+    else if (repeat === 'weekly') next.setDate(next.getDate() + 7)
+    else if (repeat === 'monthly') next.setMonth(next.getMonth() + 1)
+    const today = new Date()
+    const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()
+    const d0 = new Date(next.getFullYear(), next.getMonth(), next.getDate()).getTime()
+    const days = Math.round((d0 - t0) / 86400000)
+    const due = days === 0 ? '今天' : days === 1 ? '明天' : (next.getMonth() + 1) + '.' + next.getDate()
+    const task = { key: uid('r:'), title, proj, prio, due, note: REPEAT_LABEL[repeat] + '重复', group: days === 0 ? 'today' : days === 1 ? 'tomorrow' : days <= 7 ? 'week' : 'later' }
+    st.tasks.push(task)
+    if (st.reminders && st.reminders[key]) { st.reminders[task.key] = isoLocal(next) }
+    st.repeats = st.repeats || {}
+    st.repeats[task.key] = repeat
+    save()
+    const group = qa('.task-group').find(g => {
+      const t = g.querySelector('.group-title')
+      return groupKeyFromTitle(t ? t.textContent : '') === task.group
+    }) || qa('.task-group')[0]
+    const list = group && group.querySelector('.task-card ul')
+    if (list) {
+      const clone = row.cloneNode(true)
+      clone.setAttribute('data-key', task.key)
+      clone.setAttribute('data-custom', '1')
+      clone.classList.remove('is-done', 'is-active', 'is-removed')
+      const box = clone.querySelector('input[type="checkbox"]')
+      if (box) box.checked = false
+      const dueEl = clone.querySelector('.task-due')
+      if (dueEl) { dueEl.textContent = due; dueEl.classList.remove('is-over') }
+      const metaEl = clone.querySelector('.task-meta span:last-child')
+      if (metaEl) metaEl.textContent = task.note
+      list.appendChild(clone)
+    }
+    applyDone()
+    refreshTaskUI()
+    toast('已完成「' + title + '」，下一次「' + due + '」已生成', '查看', () => selectTaskByKey(task.key))
   }
 
   function titleOfRowText(row) {
@@ -1369,6 +1769,8 @@ function mount(host) {
       '</select></label>' +
       '<label>优先级<select class="am-prio"><option value="1">P1 · 今天必须做完</option><option value="2" selected>P2 · 这周要做</option><option value="3">P3 · 有空再说</option></select></label>' +
       '<label>截止<select class="am-due"><option value="today" selected>今天</option><option value="tomorrow">明天</option><option value="week">本周内</option><option value="later">以后</option></select></label>' +
+      '<label>提醒<input type="datetime-local" class="am-remind" aria-label="提醒时间（可留空）"></label>' +
+      '<label>重复<select class="am-repeat"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option><option value="monthly">每月</option></select></label>' +
       '<div class="am-foot"><button class="antou-btn" data-modal-close>取消</button><button class="antou-btn antou-btn-dark" data-add-task>添加任务</button></div>' +
       '</div>'
     root.appendChild(wrap)
@@ -1389,8 +1791,13 @@ function mount(host) {
     const dueKey = wrap.querySelector('.am-due').value
     const due = DUE_LABEL[dueKey] || '今天'
     const task = { key: uid('c:'), title, proj, prio, due, note: due, group: dueKey }
+    const remind = wrap.querySelector('.am-remind') ? wrap.querySelector('.am-remind').value : ''
+    const repeat = wrap.querySelector('.am-repeat') ? wrap.querySelector('.am-repeat').value : 'none'
     st.tasks.push(task)
+    if (remind) { st.reminders = st.reminders || {}; st.reminders[task.key] = remind }
+    if (repeat && repeat !== 'none') { st.repeats = st.repeats || {}; st.repeats[task.key] = repeat }
     save()
+    if (remind) setTimeout(checkReminders, 400)
     closeModal()
     const group = qa('.task-group').find(g => {
       const t = g.querySelector('.group-title')
@@ -1435,35 +1842,106 @@ function mount(host) {
     })
   }
 
+  function allTags() {
+    const out = TAGS.slice()
+    ;(st.customTags || []).forEach(t => { if (t && out.indexOf(t) < 0) out.push(t) })
+    return out
+  }
+
+  function noteTags(item) {
+    const key = noteKey(item)
+    const ov = st.noteOv[key]
+    if (ov && Array.isArray(ov.tags)) return ov.tags.filter(Boolean)
+    const tag = item.querySelector('.ni-top .tag, .ni-tag')
+    return tag && tag.textContent.trim() && tag.textContent.trim() !== '未整理' ? [tag.textContent.trim()] : []
+  }
+
+  function articleTags(article) {
+    const key = article.classList.contains('ed-new') ? null : ('n:' + encodeURIComponent(article.getAttribute('data-note') || ''))
+    const ov = key ? st.noteOv[key] : null
+    if (ov && Array.isArray(ov.tags)) return ov.tags.slice()
+    return qa('.ed-tags .tag-line.is-on', article).map(t => t.textContent.trim()).filter(Boolean)
+  }
+
+  function renderEditorTags(article, tags, isNew) {
+    if (!article) return
+    let box = article.querySelector('.ed-tags')
+    if (!box) {
+      box = document.createElement('div')
+      box.className = 'ed-tags ed-tags-read'
+      const meta = article.querySelector('.ed-meta')
+      if (meta) meta.after(box)
+      else article.querySelector('.ed-content').appendChild(box)
+      box.innerHTML = '<span class="ed-tags-label">标签</span>'
+    }
+    const chosen = (tags || []).slice()
+    const chips = allTags().map(t => '<span class="tag tag-line' + (chosen.indexOf(t) >= 0 ? ' is-on' : '') + '" data-tag="' + esc(t) + '">' + esc(t) + '</span>').join('')
+    const add = '<button class="tag tag-dashed ed-tag-add" type="button"><svg class="i i-12"><use href="#plus"/></svg>新标签</button>'
+    box.innerHTML = '<span class="ed-tags-label">标签</span>' + chips + add
+  }
+
+  function currentEditorArticle() {
+    return q('.ed-new') || q('.ed:not(.ed-new)')
+  }
+
+  function persistArticleTags(article, tags) {
+    if (!article || article.classList.contains('ed-new')) return
+    const title = article.getAttribute('data-note') || ''
+    const key = 'n:' + encodeURIComponent(title)
+    const ov = Object.assign({}, st.noteOv[key] || {})
+    if (tags.length) ov.tags = tags
+    else delete ov.tags
+    if (Object.keys(ov).length) st.noteOv[key] = ov
+    else delete st.noteOv[key]
+    const item = qa('.note-item').find(i => (i.querySelector('.ni-title') || {}).textContent === title)
+    if (item) {
+      const tag = item.querySelector('.ni-top .tag, .ni-tag')
+      if (tag) tag.textContent = tags[0] || '未整理'
+    }
+    save()
+    refreshNoteCounts()
+  }
+
+  function addCustomTag(name) {
+    const value = String(name || '').trim().slice(0, 6)
+    if (!value) return ''
+    st.customTags = st.customTags || []
+    if (allTags().indexOf(value) < 0) st.customTags.push(value)
+    save()
+    if (view === 'notes') refreshNoteCounts()
+    return value
+  }
+
   function refreshNoteCounts() {
     if (view !== 'notes') return
     const items = qa('.note-item')
     const visible = items.filter(i => !noteIsRemoved(i) && !noteIsArchived(i))
     const archived = items.filter(i => !noteIsRemoved(i) && noteIsArchived(i))
-    const counts = { all: visible.length }
-    TAGS.forEach(tag => { counts[tag] = visible.filter(i => {
-      const el = i.querySelector('.tag')
-      return el && el.textContent.trim() === tag
-    }).length })
-    qa('.notes-chips .nchip').forEach(chip => {
-      const label = chip.textContent.replace(/\d+/g, '').trim()
-      const num = chip.querySelector('span')
-      if (label === '全部' && num) num.textContent = counts.all
-      else if (TAGS.indexOf(label) >= 0 && num) num.textContent = counts[label]
+    const box = q('.notes-chips')
+    if (!box) return
+    const kept = q('.notes-chips .nchip[data-archived-chip]')
+    box.innerHTML = ''
+    const total = document.createElement('button')
+    total.type = 'button'
+    total.className = 'nchip' + (noteFilter === 'all' ? ' is-on' : '')
+    total.innerHTML = '全部 <span>' + visible.length + '</span>'
+    box.appendChild(total)
+    allTags().forEach(tag => {
+      const n = visible.filter(i => noteTags(i).indexOf(tag) >= 0).length
+      const chip = document.createElement('button')
+      chip.type = 'button'
+      chip.className = 'nchip' + (noteFilter === tag ? ' is-on' : '')
+      chip.innerHTML = esc(tag) + ' <span>' + n + '</span>'
+      box.appendChild(chip)
     })
-    let archChip = q(`.notes-chips .nchip[data-archived-chip]`)
     if (archived.length) {
-      if (!archChip) {
-        archChip = document.createElement('button')
-        archChip.type = 'button'
-        archChip.className = 'nchip'
-        archChip.setAttribute('data-archived-chip', '1')
-        const box = q('.notes-chips')
-        if (box) box.appendChild(archChip)
-      }
-      archChip.innerHTML = '已归档 <span>' + archived.length + '</span>'
-      archChip.classList.toggle('is-on', noteFilter === '已归档')
-    } else if (archChip) archChip.remove()
+      const arch = document.createElement('button')
+      arch.type = 'button'
+      arch.className = 'nchip' + (noteFilter === '已归档' ? ' is-on' : '')
+      arch.setAttribute('data-archived-chip', '1')
+      arch.innerHTML = '已归档 <span>' + archived.length + '</span>'
+      box.appendChild(arch)
+    }
     const eyebrow = q('.eyebrow')
     if (eyebrow) eyebrow.textContent = '备忘 · ' + visible.length + ' 条 · 上次整理 12.08'
     const nav = q('.nav-notes .nav-count')
@@ -1474,10 +1952,7 @@ function mount(host) {
 
   function noteFilterApply(item) {
     if (noteFilter === '已归档') return noteIsArchived(item)
-    if (noteFilter !== 'all') {
-      const tag = item.querySelector('.ni-top .tag, .ni-tag')
-      return !!tag && tag.textContent.trim() === noteFilter
-    }
+    if (noteFilter !== 'all') return noteTags(item).indexOf(noteFilter) >= 0
     return !noteIsArchived(item)
   }
 
@@ -1732,6 +2207,11 @@ function mount(host) {
       const relCount = article.querySelectorAll('.ed-rel .rel-chip').length
       meta.textContent = note.time + ' · ' + charCount(st.notes[note.title]) + ' 字' + (relCount ? ' · 关联 ' + relCount + ' 件任务' : '')
     }
+    const seedTags = (st.noteOv[noteKey(note.el)] && st.noteOv[noteKey(note.el)].tags) || (() => {
+      const tag = note.el.querySelector('.ni-top .tag, .ni-tag')
+      return tag && tag.textContent.trim() && tag.textContent.trim() !== '未整理' ? [tag.textContent.trim()] : []
+    })()
+    renderEditorTags(article, seedTags, false)
     const archBtn = article.querySelector('.ed-foot-actions .ed-archive')
     if (archBtn) archBtn.textContent = noteIsArchived(note.el) ? '恢复' : '归档'
   }
@@ -1751,7 +2231,7 @@ function mount(host) {
       setTimeout(() => area.focus(), 60)
     }
     if (title) title.setAttribute('contenteditable', 'true')
-    qa('.ed-tags .tag-line').forEach((t, i) => t.classList.toggle('is-on', i === 0))
+    renderEditorTags(article, [], true)
   }
 
   function saveNewNote() {
@@ -1763,10 +2243,11 @@ function mount(host) {
     const html = area ? area.innerHTML.trim() : ''
     const text = area ? area.textContent.trim() : ''
     if (!text) { toast('先写点什么再保存'); return }
-    const activeTag = q('.ed-tags .tag-line.is-on')
-    const tag = activeTag ? activeTag.textContent.trim() : '灵感'
-    const note = { id: uid('n:'), title, tag, time: '刚刚', preview: text.slice(0, 44) }
+    const tags = qa('.ed-tags .tag-line.is-on', article).map(t => t.textContent.trim()).filter(Boolean)
+    const tag = tags[0] || '灵感'
+    const note = { id: uid('n:'), title, tag, tags, time: '刚刚', preview: text.slice(0, 44) }
     st.customNotes.unshift(note)
+    st.noteOv['n:' + encodeURIComponent(title)] = Object.assign({}, st.noteOv['n:' + encodeURIComponent(title)] || {}, { tags })
     st.notes[title] = html
     st.selectedNote = title
     selectedNote = title
@@ -1800,7 +2281,7 @@ function mount(host) {
       '<div class="antou-sheet" role="dialog" aria-modal="true" aria-label="记一笔">' +
       '<h3>记一笔</h3>' +
       '<label>内容<textarea class="am-memo" rows="4" maxlength="280" placeholder="先写下来，之后再整理。"></textarea></label>' +
-      '<label>标签<select class="am-tag"><option>灵感</option><option>会议</option><option>读书</option><option>待整理</option></select></label>' +
+      '<label>标签<select class="am-tag">' + allTags().map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>' +
       '<div class="am-foot"><button class="antou-btn" data-modal-close>取消</button><button class="antou-btn antou-btn-dark" data-add-memo>存到速记</button></div>' +
       '</div>'
     root.appendChild(wrap)
@@ -1927,6 +2408,8 @@ function mount(host) {
     const title = row ? titleOfRowText(row) : ''
     openMenu('任务操作', [
       { label: '编辑备注', action: () => openTaskNoteEditor(selectedTask, title) },
+      { label: '添加附件', action: () => { renderAttachments(selectedTask); const add = q('.dt-attach-block .attach-add'); if (add) add.click() } },
+      { label: '提醒与重复', action: () => openTaskScheduleEditor(selectedTask, title) },
       { label: '删除任务', danger: true, action: () => openConfirm('删除任务', '「' + title + '」会被删除，可以撤销。', '删除', () => deleteTask(selectedTask)) },
     ])
   }
@@ -1972,20 +2455,29 @@ function mount(host) {
       return
     }
     if (event.target.closest('[data-modal-close]')) { closeModal(); return }
+    const attachDel = event.target.closest('.attach-del')
+    if (attachDel && selectedTask) {
+      event.preventDefault()
+      removeAttachment(selectedTask, attachDel.getAttribute('data-attach-id'))
+      return
+    }
     if (event.target.closest('.sub-del')) {
       if (!selectedTask) return
       const li = event.target.closest('.sub-list li')
       const list = li && li.parentElement
       const idx = list ? [...list.children].indexOf(li) : -1
       if (idx >= 0) {
-        const before = { names: (st.subNames[selectedTask] || []).slice(), checks: (st.subs[selectedTask] || []).slice() }
+        const removedName = (st.subNames[selectedTask] || [])[idx] || ''
+        const before = { names: (st.subNames[selectedTask] || []).slice(), checks: (st.subs[selectedTask] || []).slice(), due: (st.subDue[selectedTask] || {})[removedName] || '' }
         st.subNames[selectedTask].splice(idx, 1)
         st.subs[selectedTask].splice(idx, 1)
+        if (st.subDue[selectedTask]) delete st.subDue[selectedTask][removedName]
         save()
         renderSubtasks(selectedTask)
         toast('已删除子任务', '撤销', () => {
           st.subNames[selectedTask] = before.names
           st.subs[selectedTask] = before.checks
+          if (before.due) { st.subDue[selectedTask] = st.subDue[selectedTask] || {}; st.subDue[selectedTask][removedName] = before.due }
           save()
           renderSubtasks(selectedTask)
         })
@@ -2003,11 +2495,12 @@ function mount(host) {
       qa('aside .project').forEach(p => p.classList.remove('is-on'))
       if (next !== 'all') projLink.classList.add('is-on')
       if (view !== 'tasks') navigate('tasks.html')
-      toast(next === 'all' ? '已显示全部项目' : '只看「' + (PROJECTS[next] || '') + '」')
+      toast(next === 'all' ? '已显示全部项目' : '只看「' + projectLabel(next) + '」')
       return
     }
 
     if (event.target.closest('.detail .dt-more')) { openTaskMore(); return }
+    if (event.target.closest('.dt-sched') && selectedTask) { openTaskScheduleEditor(selectedTask, taskTitleByKey(selectedTask)); return }
     if (event.target.closest('.sort-btn')) { openSortMenu(); return }
     if (view === 'tasks' && event.target.closest('.head-actions .btn-line')) { openFilterModal(); return }
     const viewBtn = event.target.closest('.view-toggle button')
@@ -2044,12 +2537,21 @@ function mount(host) {
 
     if (event.target.closest('.bell')) {
       event.preventDefault()
-      const rows = qa('.task-row')
-      const overdue = rows.filter(r => { const d = r.querySelector('.task-due'); return d && /逾期/.test(d.textContent) }).length
-      openMenu('通知', [
-        { label: overdue ? overdue + ' 件已逾期' : '没有逾期任务', action: () => { if (overdue) { st.taskFilter = 'over'; taskFilter = 'over'; render('tasks') } } },
-        { label: '今天还有 6 件', action: () => render('tasks') },
-      ])
+      const keys = Object.keys(st.reminders || {}).filter(k => !st.done[k])
+      keys.sort((a, b) => new Date(st.reminders[a]) - new Date(st.reminders[b]))
+      const now = Date.now()
+      const items = keys.slice(0, 5).map(k => {
+        const at = new Date(st.reminders[k]).getTime()
+        return { label: (taskTitleByKey(k) || '一件任务') + ' · ' + (at <= now ? '已到点' : fmtRemind(st.reminders[k])), action: () => { if (view !== 'tasks') navigate('tasks.html'); setTimeout(() => selectTaskByKey(k), 30) } }
+      })
+      if (!items.length) items.push({ label: '还没有设置提醒的任务', action: () => { if (view !== 'tasks') navigate('tasks.html'); toast('在任务操作里设置提醒') } })
+      const canNotify = typeof Notification !== 'undefined'
+      items.push({ label: canNotify && Notification.permission === 'granted' ? '桌面提醒已开启' : '开启桌面提醒', action: () => {
+        if (!canNotify) { toast('这个环境不支持桌面通知'); return }
+        if (Notification.permission === 'granted') { toast('桌面提醒已开启'); return }
+        Notification.requestPermission().then(p => toast(p === 'granted' ? '桌面提醒已开启' : '没有获得通知权限'))
+      } })
+      openMenu('提醒', items)
       return
     }
     if (event.target.closest('.project')) {
@@ -2172,10 +2674,50 @@ function mount(host) {
       applyTaskFilter()
       return
     }
-    const newTag = event.target.closest('.ed-tags .tag-line')
-    if (newTag) {
-      qa('.ed-tags .tag-line').forEach(t => t.classList.remove('is-on'))
-      newTag.classList.add('is-on')
+    const addTagBtn = event.target.closest('.ed-tag-add')
+    if (addTagBtn) {
+      const box = addTagBtn.closest('.ed-tags')
+      if (!box || box.querySelector('.ed-tag-input')) return
+      const input = document.createElement('input')
+      input.className = 'ed-tag-input'
+      input.maxLength = 6
+      input.placeholder = '新标签名'
+      addTagBtn.replaceWith(input)
+      input.focus()
+      const commit = () => {
+        const name = addCustomTag(input.value)
+        if (name) {
+          const article = currentEditorArticle()
+          const tags = articleTags(article)
+          if (tags.indexOf(name) < 0) tags.push(name)
+          renderEditorTags(article, tags, article && article.classList.contains('ed-new'))
+          persistArticleTags(article, tags)
+          if (article && article.classList.contains('ed-new')) {
+            const t = qa('.ed-tags .tag-line').find(x => x.getAttribute('data-tag') === name)
+            if (t) t.classList.add('is-on')
+          }
+          toast('已加标签「' + name + '」')
+        } else {
+          const article = currentEditorArticle()
+          renderEditorTags(article, articleTags(article), article && article.classList.contains('ed-new'))
+        }
+      }
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commit() } else if (e.key === 'Escape') { const article = currentEditorArticle(); renderEditorTags(article, articleTags(article), article && article.classList.contains('ed-new')) } })
+      input.addEventListener('blur', commit, { once: true })
+      return
+    }
+    const tagChip = event.target.closest('.ed-tags .tag-line[data-tag]')
+    if (tagChip) {
+      const article = currentEditorArticle()
+      if (!article) return
+      const isNew = article.classList.contains('ed-new')
+      const tags = articleTags(article)
+      const name = tagChip.getAttribute('data-tag')
+      const idx = tags.indexOf(name)
+      if (idx >= 0) tags.splice(idx, 1)
+      else tags.push(name)
+      renderEditorTags(article, tags, isNew)
+      persistArticleTags(article, tags)
       return
     }
 
@@ -2200,6 +2742,21 @@ function mount(host) {
   }
 
   function onChange(event) {
+    const subDue = event.target.closest('.sub-due')
+    if (subDue && selectedTask) {
+      const li = subDue.closest('li')
+      const name = li ? li.getAttribute('data-sub-name') : ''
+      if (name) {
+        st.subDue[selectedTask] = st.subDue[selectedTask] || {}
+        if (subDue.value) st.subDue[selectedTask][name] = subDue.value
+        else delete st.subDue[selectedTask][name]
+        subDue.classList.toggle('has-value', !!subDue.value)
+        save()
+        const done = li.classList.contains('is-done')
+        li.classList.toggle('is-over', !!subDue.value && subDue.value < dateKey(new Date()) && !done)
+      }
+      return
+    }
     const input = event.target.closest('input[type="checkbox"]')
     if (!input) return
     if (input.closest('.dt-block')) {
@@ -2221,6 +2778,7 @@ function mount(host) {
       save()
       applyDone()
       refreshTaskUI()
+      if (next) spawnRepeat(selectedTask)
       const box = q('.detail .dt-title-row input')
       if (box) box.checked = next
       return
@@ -2235,6 +2793,7 @@ function mount(host) {
     bumpHistory(next ? 1 : -1)
     save()
     row.classList.toggle('is-done', next)
+    if (next) spawnRepeat(key)
     if (view === 'tasks' && selectedTask === key) {
       const box = q('.detail .dt-title-row input')
       if (box) box.checked = next
@@ -2290,12 +2849,60 @@ function mount(host) {
     }, 250)
   }
 
+  let dragSubIndex = -1
+  shadow.addEventListener('dragstart', event => {
+    const li = event.target.closest('.sub-list li[data-sub-name]')
+    if (!li || !selectedTask) return
+    const list = li.parentElement
+    dragSubIndex = [...list.children].indexOf(li)
+    li.classList.add('is-drag')
+    try { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', li.getAttribute('data-sub-name') || '') } catch (e) {}
+  })
+  shadow.addEventListener('dragover', event => {
+    const li = event.target.closest('.sub-list li[data-sub-name]')
+    if (!li || dragSubIndex < 0) return
+    event.preventDefault()
+    qa('.sub-list li').forEach(x => x.classList.remove('is-drop'))
+    li.classList.add('is-drop')
+  })
+  shadow.addEventListener('dragleave', event => {
+    const li = event.target.closest('.sub-list li[data-sub-name]')
+    if (li) li.classList.remove('is-drop')
+  })
+  shadow.addEventListener('drop', event => {
+    const li = event.target.closest('.sub-list li[data-sub-name]')
+    if (!li || dragSubIndex < 0 || !selectedTask) { dragSubIndex = -1; return }
+    event.preventDefault()
+    const list = li.parentElement
+    const targetIndex = [...list.children].indexOf(li)
+    const names = (st.subNames[selectedTask] || []).slice()
+    const checks = (st.subs[selectedTask] || []).slice()
+    if (dragSubIndex !== targetIndex && dragSubIndex >= 0) {
+      const movedName = names.splice(dragSubIndex, 1)[0]
+      const movedCheck = checks.splice(dragSubIndex, 1)[0]
+      names.splice(targetIndex, 0, movedName)
+      checks.splice(targetIndex, 0, movedCheck)
+      st.subNames[selectedTask] = names
+      st.subs[selectedTask] = checks
+      save()
+      renderSubtasks(selectedTask)
+    }
+    dragSubIndex = -1
+    return false
+  })
+  shadow.addEventListener('dragend', () => {
+    dragSubIndex = -1
+    qa('.sub-list li').forEach(x => { x.classList.remove('is-drag'); x.classList.remove('is-drop') })
+  })
   shadow.addEventListener('click', onClick)
   shadow.addEventListener('change', onChange)
   shadow.addEventListener('input', onInput)
   shadow.addEventListener('keydown', onKeydown)
 
   render('today')
+  setTimeout(checkReminders, 1600)
+  reminderTimer = setInterval(checkReminders, 30000)
+  if (typeof window !== 'undefined') window.addEventListener('beforeunload', () => { if (reminderTimer) clearInterval(reminderTimer) })
 }
 
 return {

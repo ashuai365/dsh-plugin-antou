@@ -87,12 +87,13 @@ function check(name, ok, detail = '') {
     await openManager()
     const beforeSide = await run(() => {
       const r = document.querySelector('#app > div').shadowRoot
-      return [...r.querySelectorAll('.am-proj-row')].find(x => x.textContent.includes('花间茶事')).textContent.trim()
+      const row = [...r.querySelectorAll('.am-proj-row')].find(x => { const i = x.querySelector('.am-proj-name'); return i && i.value === '花间茶事' })
+      return row ? row.textContent.trim() : ''
     })
     check('project manager shows task counts', beforeSide.includes('2 件'))
     await run(() => {
       const r = document.querySelector('#app > div').shadowRoot
-      const row = [...r.querySelectorAll('.am-proj-row')].find(x => x.textContent.includes('花间茶事'))
+      const row = [...r.querySelectorAll('.am-proj-row')].find(x => { const i = x.querySelector('.am-proj-name'); return i && i.value === '花间茶事' })
       row.querySelector('.am-proj-del').click()
     })
     await page.waitForTimeout(200)
@@ -100,7 +101,7 @@ function check(name, ok, detail = '') {
     await page.waitForTimeout(300)
     const moved = await run(() => {
       const r = document.querySelector('#app > div').shadowRoot
-      const none = [...r.querySelectorAll('.am-proj-row')].find(x => x.textContent.includes('未分类'))
+      const none = [...r.querySelectorAll('.am-proj-row')].find(x => { const i = x.querySelector('.am-proj-name'); return i && i.value === '未分类' })
       const hidden = [...r.querySelectorAll('aside .project')].find(x => x.textContent.includes('花间茶事'))
       return { noneRow: !!none, hidden: hidden ? hidden.style.display === 'none' : false, toast: !!r.querySelector('.antou-toast') }
     })
@@ -180,6 +181,108 @@ function check(name, ok, detail = '') {
     await page.waitForTimeout(250)
     const goalUndo = await run(() => [...document.querySelector('#app > div').shadowRoot.querySelectorAll('.goal-name')].length)
     check('goal edit can be undone', goalUndo === goalBefore)
+
+    // 22. project manager: rename, recolor and reorder persist
+    await open('tasks')
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; r.querySelector('.user-more').click() })
+    await page.waitForTimeout(150)
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; r.querySelector('[data-set="projects"]').click() })
+    await page.waitForTimeout(200)
+    await run(() => {
+      const r = document.querySelector('#app > div').shadowRoot
+      const first = r.querySelector('.am-proj-row .am-proj-name')
+      first.value = '澜图 4.0'
+      first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    })
+    await page.waitForTimeout(200)
+    let nav = await run(() => [...document.querySelector('#app > div').shadowRoot.querySelectorAll('aside .project')].map(x => x.textContent.trim()))
+    check('project rename reaches the sidebar', nav.some(t => t.includes('澜图 4.0')))
+    st = await state()
+    check('project rename is persisted', (st.projectMeta || {}).work && st.projectMeta.work.label === '澜图 4.0')
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; const m = r.querySelector('.antou-modal'); if (m) m.querySelector('[data-modal-close]')?.click() })
+
+    // 23. subtasks can be dragged and given their own due date
+    await open('tasks')
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; [...r.querySelectorAll('.task-row')].find(x => x.textContent.includes('首页改版')).click() })
+    await page.waitForTimeout(200)
+    const subOrderBefore = await run(() => [...document.querySelector('#app > div').shadowRoot.querySelectorAll('.sub-list li .sub-text')].map(x => x.textContent.trim()))
+    await run(() => {
+      const r = document.querySelector('#app > div').shadowRoot
+      const lis = [...r.querySelectorAll('.sub-list li')]
+      lis[0].dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: new DataTransfer() }))
+      lis[1].dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: new DataTransfer() }))
+      lis[1].dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: new DataTransfer() }))
+      lis[0].dispatchEvent(new DragEvent('dragend', { bubbles: true, dataTransfer: new DataTransfer() }))
+    })
+    await page.waitForTimeout(200)
+    const subOrderAfter = await run(() => [...document.querySelector('#app > div').shadowRoot.querySelectorAll('.sub-list li .sub-text')].map(x => x.textContent.trim()))
+    check('subtask drag changes the order', subOrderAfter[0] === subOrderBefore[1] && subOrderAfter[1] === subOrderBefore[0])
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; const i = r.querySelector('.sub-list .sub-due'); i.value = '2026-12-24'; i.dispatchEvent(new Event('change', { bubbles: true })) })
+    await page.waitForTimeout(200)
+    st = await state()
+    check('subtask due date is saved', Object.values(st.subDue || {}).some(obj => Object.values(obj).includes('2026-12-24')))
+
+    // 24. custom note tags survive save and become filter chips
+    await open('notes')
+    await run(() => {
+      const r = document.querySelector('#app > div').shadowRoot
+      const items = r.querySelectorAll('.note-item')
+      items[0].click()
+    })
+    await page.waitForTimeout(200)
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; const b = r.querySelector('.dt-new') || r.querySelector('.ed-tag-add'); if (b) b.click() })
+    await page.waitForTimeout(100)
+    await run(() => {
+      const r = document.querySelector('#app > div').shadowRoot
+      const input = r.querySelector('.ed-tag-input')
+      if (input) { input.value = '重要'; input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) }
+    })
+    await page.waitForTimeout(200)
+    const tagChips = await run(() => [...document.querySelector('#app > div').shadowRoot.querySelectorAll('.notes-chips .nchip')].map(c => c.textContent))
+    check('custom tag appears as a filter chip', tagChips.some(t => t.includes('重要')))
+
+    // 25. attachments: upload, list and delete with undo
+    await open('tasks')
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; r.querySelector('.head-actions .btn-dark').click() })
+    await page.waitForTimeout(150)
+    await run(() => {
+      const r = document.querySelector('#app > div').shadowRoot
+      r.querySelector('.am-title').value = '附件测试'
+      r.querySelector('[data-add-task]').click()
+    })
+    await page.waitForTimeout(250)
+    const inputHandle = await page.evaluateHandle(() => document.querySelector('#app > div').shadowRoot.querySelector('.attach-input'))
+    await inputHandle.asElement().setInputFiles({ name: 'plan.txt', mimeType: 'text/plain', buffer: Buffer.from('attachment body') })
+    await page.waitForTimeout(400)
+    const att = await run(() => { const r = document.querySelector('#app > div').shadowRoot; return { names: [...r.querySelectorAll('.attach-link')].map(a => a.textContent), count: (r.querySelector('.dt-attach-block .dt-block-count') || {}).textContent } })
+    check('attachment shows in the task detail', att.names.includes('plan.txt'))
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; const b = r.querySelector('.attach-del'); if (b) b.click() })
+    await page.waitForTimeout(150)
+    const attGone = await run(() => [...document.querySelector('#app > div').shadowRoot.querySelectorAll('.attach-link')].length)
+    check('attachment can be removed', attGone === 0)
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; const b = r.querySelector('.antou-toast button'); if (b) b.click() })
+    await page.waitForTimeout(200)
+
+    // 26. reminder + repeat: schedule shows and completing spawns the next task
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; r.querySelector('.head-actions .btn-dark').click() })
+    await page.waitForTimeout(150)
+    const past = new Date(Date.now() - 60000)
+    const pad = n => String(n).padStart(2, '0')
+    const local = past.getFullYear() + '-' + pad(past.getMonth() + 1) + '-' + pad(past.getDate()) + 'T' + pad(past.getHours()) + ':' + pad(past.getMinutes())
+    await run(v => {
+      const r = document.querySelector('#app > div').shadowRoot
+      r.querySelector('.am-title').value = '每周复盘'
+      r.querySelector('.am-remind').value = v
+      r.querySelector('.am-repeat').value = 'weekly'
+      r.querySelector('[data-add-task]').click()
+    }, local)
+    await page.waitForTimeout(400)
+    const schedText = await run(() => { const r = document.querySelector('#app > div').shadowRoot; return (r.querySelector('.dt-sched') || {}).textContent || '' })
+    check('reminder and repeat are shown in the detail', schedText.includes('提醒') && schedText.includes('每周'))
+    await run(() => { const r = document.querySelector('#app > div').shadowRoot; r.querySelector('.dt-title-row input').click() })
+    await page.waitForTimeout(400)
+    const spawned = await run(() => [...document.querySelector('#app > div').shadowRoot.querySelectorAll('.task-row')].filter(r => r.textContent.includes('每周复盘')).map(r => ({ due: (r.querySelector('.task-due') || {}).textContent, note: (r.querySelector('.task-meta') || {}).textContent })))
+    check('completing a repeating task spawns the next one', spawned.length >= 2 && spawned.some(r => (r.note || '').includes('每周重复')))
 
     check('no page errors', errors.length === 0, errors.join(' | '))
   } catch (error) {

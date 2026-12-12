@@ -7,11 +7,11 @@ A personal task workbench that lives inside DeepSeek Harness (DSH). Four surface
 ## What it does
 
 - **Today** — three focus items, today's schedule, one-tap check-off; checking a task updates this week's count, task counters and the heatmap; memos can be written, edited and turned into notes.
-- **Tasks** — grouped by due date with All / Today / This week / Overdue filters; a filter dialog (project, priority, undone only) and comfortable/compact views; add, rename, complete, delete with undo, attach a private note, add/remove subtasks; a 25-minute focus timer.
+- **Tasks** — grouped by due date with All / Today / This week / Overdue filters; a filter dialog (project, priority, undone only) and comfortable/compact views; add, rename, complete, delete with undo, attach a private note, add/remove subtasks (drag to reorder, per-subtask due date); task attachments, reminders and repeating tasks (the next one is created on completion); a 25-minute focus timer.
 - **Notes** — list on the left, editor on the right; tag filters, search, new notes, editable title and body; archive, delete with undo, turn a note into a task.
 - **Track** — yearly progress, longest streak, four long-term goals (edit value and wording), a 12-week heatmap and a monthly review; progress, daily average and the heatmap are computed from real check-offs.
 - **Global search** — search tasks, notes and memos from the top bar or ⌘K; results jump straight to the item.
-- **Settings** — export a JSON backup, import one, restore demo data; **Projects** lets you create projects and delete them (their tasks move to Uncategorized, with undo).
+- **Settings** — export a JSON backup, import one, restore demo data; **Projects** lets you create, rename, recolor and reorder projects; deleting one moves its tasks to Uncategorized, with undo.
 - **Five skins**, switched with one click from the top bar and remembered: Minimal, Tech, Cream, Brutalist, Glass.
 
 ## Delete and undo rules
@@ -29,16 +29,16 @@ Deleting is not just disappearing from a list; the cascade and the undo need a r
 Requires DSH **0.2.2-rc.1** or newer.
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.3.0
+dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.4.0
 ```
 
 Or install the release tarball directly, without git:
 
 ```sh
-dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.3.0/dsh-plugin-antou-0.3.0.tgz
+dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.4.0/dsh-plugin-antou-0.4.0.tgz
 ```
 
-An "Antou" entry appears in the sidebar after install. Change `v0.3.0` to any other tag to pin a different version.
+An "Antou" entry appears in the sidebar after install. Change `v0.4.0` to any other tag to pin a different version.
 
 ## Where the data lives
 
