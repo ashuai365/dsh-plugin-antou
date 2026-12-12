@@ -348,6 +348,34 @@ const OVERRIDES = `
 .ed-tags-read { margin: 14px 0 6px; padding-top: 12px; }
 .ed-tag-input { width: 96px; height: 24px; padding: 0 6px; border: 1px solid var(--color-primary); border-radius: 4px; background: var(--color-surface-solid); color: var(--color-text); font: inherit; font-size: 12px; }
 .ed-tag-input:focus { outline: none; }
+.demo-pill { display: inline-flex; align-items: center; gap: 4px; margin: -6px 16px 10px; padding: 3px 8px; border: 1px dashed var(--color-line-strong); border-radius: 999px; background: transparent; color: var(--color-muted); font: inherit; font-size: 10px; cursor: pointer; }
+.demo-pill:hover { color: var(--color-text); border-color: var(--color-text); }
+.blank-hint { margin: 20px 0 0; padding: 22px 24px; border: 1px dashed var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-surface); }
+.blank-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.blank-text { margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.7; }
+.am-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.am-grid2 label { margin: 0; }
+.am-demo-note { padding: 10px 12px; border-radius: 8px; background: var(--color-surface-2); color: var(--color-muted); font-size: 12px; }
+.antou-root.is-blank .task-row:not([data-custom]),
+.antou-root.is-blank .focus-item,
+.antou-root.is-blank .next-item,
+.antou-root.is-blank .note-item:not([data-custom]),
+.antou-root.is-blank .memo-item:not([data-custom]),
+.antou-root.is-blank .goal,
+.antou-root.is-blank .tl-item,
+.antou-root.is-blank .rev-list li,
+.antou-root.is-blank .ed,
+.antou-root.is-blank .detail-col,
+.antou-root.is-blank .task-group,
+.antou-root.is-blank .more-row,
+.antou-root.is-blank .sched-card,
+.antou-root.is-blank .week-meter { display: none !important; }
+.antou-root.is-blank .review-card,
+.antou-root.is-blank .next-card { display: none !important; }
+.antou-root.is-blank .notes-layout,
+.antou-root.is-blank .filters { display: none !important; }
+.antou-root.is-blank aside .projects,
+.antou-root.is-blank aside .side-label:nth-of-type(2) { display: none !important; }
 `
 
 const icons = read('design/icons.svg').trim()
@@ -378,9 +406,11 @@ const searchIndex = (() => {
   const tasks = [...tasksHtml.matchAll(/<li class="task-row[^"]*"[\s\S]*?<\/li>/g)].map(m => {
     const t = m[0].match(/class="task-title"[^>]*>([\s\S]*?)<\/p>/)
     const p = m[0].match(/class="proj"[^>]*>([\s\S]*?)<\/span>/)
+    const d = m[0].match(/class="task-due[^"]*"[^>]*>([\s\S]*?)<\/span>/)
+    const pr = m[0].match(/class="prio prio-(\d)"/)
     if (!t) return null
     const title = cleanText(t[1])
-    return { key: 't:' + encodeURIComponent(title), title, project: p ? cleanText(p[1]) : '任务' }
+    return { key: 't:' + encodeURIComponent(title), title, project: p ? cleanText(p[1]) : '任务', due: d ? cleanText(d[1]) : '', prio: pr ? Number(pr[1]) : 2 }
   }).filter(Boolean)
   const notes = [...notesHtml.matchAll(/<a class="note-item[^"]*"[\s\S]*?<\/a>/g)].map(m => {
     const t = m[0].match(/class="ni-title"[^>]*>([\s\S]*?)<\/p>/)

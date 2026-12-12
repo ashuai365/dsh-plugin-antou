@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-antou",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": false,
   "description": "DSH 插件：案头 · 个人工作台——待办、备忘与长期追踪放在一页，数据存在本机。",
   "type": "module",
@@ -67,7 +67,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node test/smoke.cjs && node test/closure.cjs"
+    "test": "node test/smoke.cjs && node test/closure.cjs && node test/product.cjs"
   },
   "homepage": "https://github.com/ashuai365/dsh-plugin-antou#readme",
   "bugs": {

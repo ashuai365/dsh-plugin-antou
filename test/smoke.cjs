@@ -20,6 +20,9 @@ function check(name, ok, detail = '') {
   const host = page.locator('#app > div')
   await page.goto(URL_)
   await page.waitForTimeout(500)
+  const demoBtn = page.locator('.antou-modal [data-demo]')
+  if (await demoBtn.count()) await demoBtn.click()
+  await page.waitForTimeout(150)
 
   check('面板默认主题是极简白', (await host.getAttribute('data-theme')) === 'minimal')
   check('默认页是今日', (await page.locator('.page-title').first().textContent())?.includes('今天'))

@@ -126,7 +126,7 @@ npm test
 
 ```sh
 npm run build
-git tag v0.4.0 && git push origin v0.4.0
+git tag v0.5.0 && git push origin v0.5.0
 ```
 
 市场条目在 awesome-dsh-plugin 仓库的 `data/plugins/ashuai365__dsh-plugin-antou.yml`，安装走 git tag。该仓库要求被收录的仓库创建满 1 天，CI 会自动检查。

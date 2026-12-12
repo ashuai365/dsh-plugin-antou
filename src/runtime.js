@@ -62,6 +62,8 @@ function defaultState() {
     reminders: {},
     repeats: {},
     firedReminders: {},
+    onboarded: false,
+    demo: true,
   }
 }
 
@@ -91,6 +93,8 @@ function loadState() {
   if (!merged.repeats || typeof merged.repeats !== 'object') merged.repeats = {}
   if (!merged.firedReminders || typeof merged.firedReminders !== 'object') merged.firedReminders = {}
   if (!merged.subNames || typeof merged.subNames !== 'object') merged.subNames = {}
+  if (typeof merged.onboarded !== 'boolean') merged.onboarded = !!saved
+  if (typeof merged.demo !== 'boolean') merged.demo = true
   return merged
 }
 
@@ -109,7 +113,10 @@ function saveState(st) {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(st))
     localStorage.setItem(THEME_KEY, st.theme)
-  } catch (e) {}
+    return true
+  } catch (e) {
+    return false
+  }
 }
 
 function Panel() {
@@ -156,7 +163,16 @@ function mount(host) {
   const q = sel => root.querySelector(sel)
   const qa = (sel, ctx) => [...(ctx || root).querySelectorAll(sel)]
 
-  function save() { saveState(st) }
+  let saveWarned = false
+  function save() {
+    const ok = saveState(st)
+    if (!ok && !saveWarned) {
+      saveWarned = true
+      try { toast('本地存储空间不足：请先导出备份，再清理附件或旧备忘') } catch (e) {}
+      setTimeout(() => { saveWarned = false }, 8000)
+    }
+    return ok
+  }
 
   function render(next, options) {
     const opts = options || {}
@@ -170,6 +186,26 @@ function mount(host) {
     hydrate()
     const main = q('.main')
     if (main) main.scrollTop = 0
+  }
+
+  function ensureDemoHistory() {
+    if (st.demo === false || st.historySeeded) return
+    const hist = Object.assign({}, st.history || {})
+    for (let i = 0; i < 84; i += 1) {
+      const d = new Date()
+      d.setDate(d.getDate() - (83 - i))
+      const dow = d.getDay()
+      const key = dateKey(d)
+      let level = ((i * 7 + dow * 3) % 5)
+      if (dow === 0 || dow === 6) level = Math.min(level, 2)
+      if ((i * 11 + dow) % 13 < 2) level = 0
+      const count = countForLevel(level)
+      if (count > (hist[key] || 0)) hist[key] = count
+    }
+    st.history = hist
+    st.historySeeded = true
+    if (!st.weekDoneSeeded) { st.weekDone = 3; st.weekDoneSeeded = true }
+    save()
   }
 
   function hydrate() {
@@ -187,6 +223,7 @@ function mount(host) {
     }
     if (view === 'tasks') {
       applyTaskOverlays()
+      applyTaskMetaRowAll()
       addOrderAttr()
       injectTasks()
       applyTaskOverlays()
@@ -206,12 +243,17 @@ function mount(host) {
       applyNoteOverlays()
       if (notesNew) setupNewNote()
       else { setupPaper(); if (selectedNote) selectPaper(selectedNote) }
+      applyNoteTitles()
       applyNoteFilter()
       refreshNoteCounts()
+      const eyebrow = q('.page-head .eyebrow')
+      if (eyebrow && st.demo === false) eyebrow.textContent = '备忘 · 0 条'
     }
     if (view === 'track') hydrateTrack()
     syncCalendar()
     refreshSidebar()
+    paintNavCounts()
+    paintBlank()
   }
 
   function addOrderAttr() {
@@ -251,7 +293,8 @@ function mount(host) {
       el.classList.toggle('is-done', i < index)
     })
     const note = q('.wb-note')
-    if (note) note.textContent = '本周记录 ' + index + ' 天 · 连续 27 天'
+    const hs = historyStats()
+    if (note) note.textContent = '本周记录 ' + hs.weekDays + ' 天 · 最长连续 ' + hs.max + ' 天'
   }
 
   function paintThemeDots() {
@@ -362,7 +405,6 @@ function mount(host) {
       const ov = st.memoOv[key]
       if (ov && ov.removed) return
       push('速记', key, (ov && ov.text) || m.text, m.tag, () => {
-        render('today')
         const item = qa('.memo-item').find(i => memoKey(i) === key) || qa('.memo-item').find(i => (i.querySelector('.memo-text') || {}).textContent.trim() === ((ov && ov.text) || m.text))
         if (item) openMemoDetail(item)
       })
@@ -455,24 +497,85 @@ function mount(host) {
     reader.readAsText(file)
   }
 
+  function openWelcome() {
+    closeModal()
+    const wrap = document.createElement('div')
+    wrap.className = 'antou-modal'
+    wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="welcome-title">' +
+      '<h3 id="welcome-title">欢迎用案头</h3>' +
+      '<p class="am-message">一个只属于你的个人工作台：待办、备忘、长期追踪。数据只保存在这台设备上，不上传。</p>' +
+      '<p class="am-message am-demo-note">第一次打开可以先看示例数据，也可以直接从空白开始。示例数据随时能清空。</p>' +
+      '<div class="am-foot am-foot-wrap"><button class="antou-btn" type="button" data-demo>先用示例看看</button>' +
+      '<button class="antou-btn antou-btn-dark" type="button" data-blank>从空白开始</button></div></div>'
+    root.appendChild(wrap)
+    wrap.querySelector('[data-demo]').addEventListener('click', () => {
+      st.demo = true
+      st.onboarded = true
+      save()
+      closeModal()
+      paintBlank()
+      toast('这是示例数据，随时可以在设置里清空')
+    })
+    wrap.querySelector('[data-blank]').addEventListener('click', startBlank)
+    wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
+  }
+
+  function startBlank() {
+    st.demo = false
+    st.onboarded = true
+    st.tasks = []
+    st.customNotes = []
+    st.memos = []
+    st.memoOv = {}
+    st.done = {}
+    st.weekDone = 0
+    st.history = {}
+    st.historySeeded = true
+    st.goals = []
+    st.attachments = {}
+    st.reminders = {}
+    st.repeats = {}
+    st.taskOv = {}
+    st.noteOv = {}
+    st.taskMeta = {}
+    st.removedTaskTitles = []
+    st.removedNoteTitles = []
+    st.subs = {}
+    st.subNames = {}
+    st.profile = { name: '我', role: '个人', color: '#18181b' }
+    st.selectedNote = null
+    selectedTask = null
+    selectedNote = null
+    notesNew = false
+    save()
+    closeModal()
+    render(view)
+    toast('已清空示例数据，从空白开始')
+  }
+
   function openSettings() {
     closeModal()
-    const taskCount = qa('.task-row').length || (SEARCH_INDEX.tasks.length + st.tasks.length)
-    const noteCount = Object.keys(st.notes || {}).length + st.customNotes.length
-    const memoCount = qa('.memo-item').length || (2 + st.memos.length)
-    const days = Object.keys(st.history || {}).length
+    const counts = computeCounts()
+    const taskCount = counts.tasks
+    const noteCount = counts.notes
+    const memoCount = (st.memos || []).length
+    const days = Object.keys(st.history || {}).filter(k => st.history[k]).length
+    let bytes = 0
+    try { bytes = new Blob([JSON.stringify(st)]).size } catch (e) {}
+    const kb = Math.max(1, Math.round(bytes / 1024))
     const wrap = document.createElement('div')
     wrap.className = 'antou-modal'
     wrap.innerHTML = '<div class="antou-sheet am-sheet-sm" role="dialog" aria-modal="true">' +
-      '<h3>杨舒 · 案头</h3>' +
-      '<p class="am-message">' + taskCount + ' 件任务 · ' + noteCount + ' 条备忘 · ' + memoCount + ' 条速记' + (days ? ' · ' + days + ' 天记录' : '') + '。数据只存在这台设备上，不上传。</p>' +
+      '<h3>' + esc(st.profile.name) + ' · 案头</h3>' +
+      '<p class="am-message">' + taskCount + ' 件任务 · ' + noteCount + ' 条备忘 · ' + memoCount + ' 条速记' + (days ? ' · ' + days + ' 天记录' : '') + '。数据只存在这台设备上，不上传。本机约占用 ' + kb + ' KB。</p>' +
       '<div class="am-menu" style="margin-top:0">' +
+      (st.demo ? '<button class="am-menu-item" type="button" data-set="blank">清空示例数据<span class="am-menu-desc">从空白开始</span></button>' : '') +
       '<button class="am-menu-item" type="button" data-set="export">导出全部数据<span class="am-menu-desc">JSON 备份</span></button>' +
       '<button class="am-menu-item" type="button" data-set="import">导入数据<span class="am-menu-desc">从备份恢复</span></button>' +
       '<button class="am-menu-item" type="button" data-set="reset">恢复示例数据<span class="am-menu-desc">清空这台设备上的改动</span></button>' +
       '<button class="am-menu-item" type="button" data-set="profile">编辑资料<span class="am-menu-desc">名字、角色和头像</span></button>' +
       '<button class="am-menu-item" type="button" data-set="projects">项目管理<span class="am-menu-desc">新建、删除、转移任务</span></button>' +
-      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 0.4.0 · 案头</span></button>' +
+      '<button class="am-menu-item" type="button" data-set="about">关于<span class="am-menu-desc">版本 ' + VERSION + ' · 案头</span></button>' +
       '</div></div>'
     root.appendChild(wrap)
     const fileInput = document.createElement('input')
@@ -481,6 +584,8 @@ function mount(host) {
     fileInput.style.display = 'none'
     wrap.appendChild(fileInput)
     fileInput.addEventListener('change', () => { if (fileInput.files && fileInput.files[0]) importData(fileInput.files[0]) })
+    const blankBtn = wrap.querySelector('[data-set="blank"]')
+    if (blankBtn) blankBtn.addEventListener('click', startBlank)
     wrap.querySelector('[data-set="export"]').addEventListener('click', exportData)
     wrap.querySelector('[data-set="import"]').addEventListener('click', () => fileInput.click())
     wrap.querySelector('[data-set="reset"]').addEventListener('click', () => {
@@ -501,7 +606,7 @@ function mount(host) {
     wrap.querySelector('[data-set="projects"]').addEventListener('click', openProjectManager)
     wrap.querySelector('[data-set="about"]').addEventListener('click', () => {
       closeModal()
-      toast('案头 0.4.0 · 本地优先的个人工作台')
+      toast('案头 ' + VERSION + ' · 本地优先的个人工作台')
     })
     wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
@@ -599,7 +704,7 @@ function mount(host) {
       if (s) s.textContent = String(completed)
       if (em) em.textContent = '近 12 周'
     }
-    if (stats[1]) { const s = stats[1].querySelector('strong'); if (s) s.textContent = String(Math.max(streak, maxStreak)); const label = stats[1].lastElementChild; if (label) label.textContent = '天最长连续' }
+    if (stats[1]) { const s = stats[1].querySelector('strong'); if (s) s.textContent = String(maxStreak); const label = stats[1].lastElementChild; if (label) label.textContent = '天最长连续' }
     if (stats[2]) { const s = stats[2].querySelector('strong'); if (s) s.innerHTML = goalPct + '<span class="unit">%</span>'; const label = stats[2].lastElementChild; if (label) label.textContent = '目标平均进度' }
     if (stats[3]) { const s = stats[3].querySelector('strong'); if (s) s.textContent = daily; const label = stats[3].lastElementChild; if (label) label.textContent = '日均完成' }
     const big = q('.year-card .year-v')
@@ -611,7 +716,7 @@ function mount(host) {
     const rev = qa('.rev-list .rev-text')
     if (rev[0]) rev[0].textContent = '最近 12 周完成 ' + completed + ' 件任务'
     if (rev[1]) rev[1].textContent = '记录 ' + values.filter(Boolean).length + ' 天，最长连续 ' + maxStreak + ' 天'
-    if (rev[2]) rev[2].textContent = '4 个目标平均推进 ' + goalPct + '%'
+    if (rev[2]) rev[2].textContent = st.goals.length + ' 个目标平均推进 ' + goalPct + '%'
     const marks = qa('.rev-list .rev-mark')
     if (marks[2]) {
       marks[2].className = 'rev-mark ' + (goalPct >= 60 ? 'is-done' : 'is-miss')
@@ -765,8 +870,88 @@ function mount(host) {
     })
   }
 
+  function paintBlank() {
+    const blank = st.demo === false
+    root.classList.toggle('is-blank', blank)
+    qa('.demo-pill').forEach(el => el.remove())
+    qa('.blank-hint').forEach(el => el.remove())
+    if (!blank) {
+      const brand = q('.sidebar .brand')
+      if (brand) {
+        const pill = document.createElement('button')
+        pill.type = 'button'
+        pill.className = 'demo-pill'
+        pill.textContent = '示例数据 · 开始使用'
+        pill.addEventListener('click', openWelcome)
+        brand.insertAdjacentElement('afterend', pill)
+      }
+      return
+    }
+    const page = q('.page')
+    if (!page) return
+    const head = page.querySelector('.page-head')
+    const hints = {
+      today: '还没有任务。点右上角「新建任务」，先写下一件今天要做的事。',
+      tasks: '还没有任务。点右上角「新建任务」，从第一件开始。',
+      notes: '还没有备忘。点右上角「新建备忘」，先把想法放进来。',
+      track: '还没有长期目标。点右上角「调整」，加第一个方向。',
+    }
+    const hint = document.createElement('div')
+    hint.className = 'blank-hint'
+    hint.innerHTML = '<p class="blank-title">从空白开始</p><p class="blank-text">' + esc(hints[view] || '这里还是空的。') + '</p>'
+    if (head) head.insertAdjacentElement('afterend', hint)
+    else page.prepend(hint)
+  }
+
   function taskInfoRows() {
-    return qa('.task-row').filter(r => !r.classList.contains('is-removed'))
+    return qa('.task-row').filter(r => !r.classList.contains('is-removed') && (st.demo !== false || r.getAttribute('data-custom')))
+  }
+
+  function historyStats() {
+    const hist = st.history || {}
+    let current = 0
+    for (let i = 0; i < 366; i += 1) {
+      const d = new Date(); d.setDate(d.getDate() - i)
+      if (hist[dateKey(d)]) current += 1
+      else if (i > 0) break
+    }
+    let max = 0, run = 0
+    Object.keys(hist).sort().forEach(k => { if (hist[k]) { run += 1; max = Math.max(max, run) } else run = 0 })
+    const monday = new Date(); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7))
+    let weekDays = 0
+    for (let i = 0; i < 7; i += 1) { const d = new Date(monday); d.setDate(monday.getDate() + i); if (hist[dateKey(d)]) weekDays += 1 }
+    const activeDays = Object.values(hist).filter(Boolean).length
+    return { current, max, weekDays, activeDays }
+  }
+
+  function computeCounts() {
+    const done = st.done || {}
+    const removed = st.removedTaskTitles || []
+    let tasks = 0, today = 0
+    if (st.demo !== false) {
+      ;(SEARCH_INDEX.tasks || []).forEach(t => {
+        if (removed.indexOf(t.title) >= 0) return
+        if (done[t.key] || done[t.title]) return
+        tasks += 1
+        if (/^今天/.test(t.due || '')) today += 1
+      })
+    }
+    ;(st.tasks || []).forEach(t => {
+      if (t.done || t.removed) return
+      tasks += 1
+      if (/^今天/.test(t.due || '')) today += 1
+    })
+    const notes = st.demo !== false
+      ? Math.max(0, (SEARCH_INDEX.notes || []).length + (st.customNotes || []).length - (st.removedNoteTitles || []).length)
+      : Math.max(0, (st.customNotes || []).length - (st.removedNoteTitles || []).length)
+    const track = Array.isArray(st.goals) ? st.goals.length : (st.demo !== false ? 4 : 0)
+    return { today, tasks, notes, track }
+  }
+
+  function paintNavCounts() {
+    const c = computeCounts()
+    const map = { today: c.today, tasks: c.tasks, notes: c.notes, track: c.track }
+    Object.keys(map).forEach(k => qa('.nav-' + k + ' .nav-count').forEach(el => { el.textContent = String(map[k]) }))
   }
 
   const PROJECT_LABELS = { work: '澜图 3.0 改版', spec: '设计规范手册', side: '花间茶事', life: '学习与生活', none: '未分类' }
@@ -884,8 +1069,9 @@ function mount(host) {
 
   function projectCount(key) {
     const rows = qa('.task-row')
-    if (rows.length) return rows.filter(r => !r.classList.contains('is-removed') && rowProjectKey(r) === key).length
+    if (rows.length) return rows.filter(r => !r.classList.contains('is-removed') && rowProjectKey(r) === key && (st.demo !== false || r.getAttribute('data-custom'))).length
     const label = projectLabel(key)
+    if (st.demo === false) return (st.tasks || []).filter(t => t.proj === key && !(st.taskOv[t.key] && st.taskOv[t.key].removed)).length
     let count = 0
     ;(SEARCH_INDEX.tasks || []).forEach(t => {
       const ov = st.taskOv[t.key]
@@ -1051,7 +1237,9 @@ function mount(host) {
     const today = active.filter(r => groupOfRow(r) === 'today').length
     const week = active.filter(r => ['today', 'tomorrow', 'week'].indexOf(groupOfRow(r)) >= 0).length
     const title = q('.page-title')
-    if (title) title.textContent = total + ' 件事在手，' + (over ? over + ' 件已经逾期。' : '今天做 ' + today + ' 件。')
+    if (title) title.textContent = total ? (total + ' 件事在手，' + (over ? over + ' 件已经逾期。' : '今天做 ' + today + ' 件。')) : '还没有任务。'
+    const tasksSub = q('.page-sub')
+    if (tasksSub && !total && st.demo === false) tasksSub.textContent = '先写下一件要做的事。截止时间、优先级、项目都可以之后补。'
     const eyebrow = q('.eyebrow')
     if (eyebrow) eyebrow.textContent = '任务 · ' + Object.keys(PROJECTS).length + ' 个项目 · ' + total + ' 件在进行'
     const nums = qa('.filters .chip .num, .filters .chip span')
@@ -1083,18 +1271,33 @@ function mount(host) {
 
   function refreshToday() {
     if (view !== 'today') return
-    const focus = qa('.focus-item').filter(r => !r.classList.contains('is-removed'))
+    const focus = qa('.focus-item').filter(r => !r.classList.contains('is-removed') && st.demo !== false)
     const done = focus.filter(r => r.classList.contains('is-done')).length
     const pill = q('.today-col .count-pill')
     if (pill) pill.textContent = done + ' / ' + focus.length
     const strong = q('.wm-bottom strong')
     if (strong) strong.textContent = st.weekDone
+    const nextCount = qa('.next-item').filter(r => !r.classList.contains('is-removed')).length
+    const weekTotal = Math.max(st.weekDone, st.weekDone + (focus.length - done) + nextCount)
+    const total = q('.wm-total')
+    if (total) total.textContent = weekTotal > 0 ? '/ ' + weekTotal : '件'
     const bar = q('.wm-bar i')
-    if (bar) bar.style.width = Math.round((st.weekDone / 26) * 100) + '%'
+    if (bar) bar.style.width = Math.round((st.weekDone / Math.max(1, weekTotal)) * 100) + '%'
+    const hs = historyStats()
+    const streakEl = q('.wm-streak')
+    if (streakEl) streakEl.textContent = '最长连续 ' + hs.max + ' 天'
+    const pageTitle = q('.page-title')
+    const pageSub = q('.page-sub')
+    if (st.demo === false) {
+      if (pageTitle) pageTitle.textContent = '今天，从一件小事开始。'
+      if (pageSub) pageSub.textContent = '还没有安排。新建一件任务，或先记一条备忘。'
+    } else if (!focus.length) {
+      if (pageTitle) pageTitle.textContent = '今天，先留一点空白。'
+      if (pageSub) pageSub.textContent = '还没有焦点任务。去任务里挑三件，或先记一条备忘。'
+    }
+    const counts = computeCounts()
     const foot = q('.page-foot')
-    if (foot) foot.textContent = (26 + st.tasks.length) + ' 件任务 · 本周完成 ' + st.weekDone + ' 件 · 数据只存在这台设备上'
-    const nav = q('.nav-today .nav-count')
-    if (nav) nav.textContent = focus.length - done
+    if (foot) foot.textContent = counts.tasks + ' 件任务 · 本周完成 ' + st.weekDone + ' 件 · 数据只存在这台设备上'
     let empty = q('.focus-list .antou-empty')
     if (!focus.length) {
       if (!empty) {
@@ -1407,6 +1610,14 @@ function mount(host) {
     const dds = detail.querySelectorAll('.dt-meta dd')
     if (dds[0] && meta) dds[0].innerHTML = meta.innerHTML
     if (dds[1] && due) dds[1].textContent = due.textContent.trim()
+    const tm = (st.taskMeta || {})[key]
+    if (tm) {
+      if (dds[0] && tm.project) dds[0].innerHTML = '<span class="proj"><i class="proj-dot" data-proj="' + esc(tm.project) + '"></i>' + esc(projectLabel(tm.project)) + '</span>'
+      if (dds[1] && tm.due) dds[1].textContent = tm.due
+      if (dds[2] && tm.estimate) dds[2].textContent = tm.estimate
+      if (tm.prio && tags[0]) tags[0].textContent = 'P' + tm.prio
+      paintProjectDots()
+    }
     const box = detail.querySelector('.dt-title-row input')
     if (box) box.checked = isDoneKey(key, title)
     const ov = st.taskOv[key] || {}
@@ -1534,7 +1745,7 @@ function mount(host) {
         '<button type="button" class="attach-del" data-attach-id="' + esc(a.id) + '" aria-label="移除附件">×</button></li>'
       ).join('') : '<li class="attach-empty">还没有附件。加一份文件，任务换设备前记得导出备份。</li>') + '</ul>' +
       '<div class="attach-foot"><button type="button" class="attach-add"><svg class="i i-12"><use href="#plus"/></svg> 添加附件</button>' +
-      '<span class="attach-tip">单个不超过 800 KB，单个任务合计不超过 2 MB</span></div>' +
+      '<span class="attach-tip">单个不超过 300 KB，单个任务合计不超过 1 MB</span></div>' +
       '<input type="file" class="attach-input" hidden>'
     const input = block.querySelector('.attach-input')
     block.querySelector('.attach-add').addEventListener('click', () => input.click())
@@ -1542,8 +1753,8 @@ function mount(host) {
       const file = input.files && input.files[0]
       input.value = ''
       if (!file) return
-      if (file.size > 800 * 1024) { toast('「' + file.name + '」超过 800 KB，换个小一点的'); return }
-      if (attachTotal(key) + file.size > 2 * 1024 * 1024) { toast('这个任务的附件合计不能超过 2 MB'); return }
+      if (file.size > 300 * 1024) { toast('「' + file.name + '」超过 300 KB，换个小一点的'); return }
+      if (attachTotal(key) + file.size > 1024 * 1024) { toast('这个任务的附件合计不能超过 1 MB'); return }
       const reader = new FileReader()
       reader.onload = () => {
         attachmentsOf(key).push({ id: uid('a:'), name: file.name, size: file.size, type: file.type || '', data: String(reader.result || '') })
@@ -2139,6 +2350,7 @@ function mount(host) {
       const note = st.customNotes[i]
       const a = document.createElement('a')
       a.className = 'note-item'
+      a.setAttribute('data-custom', '1')
       a.href = 'notes.html'
       a.setAttribute('data-key', note.id || ('n:' + encodeURIComponent(note.title)))
       a.innerHTML =
@@ -2180,6 +2392,57 @@ function mount(host) {
     return String(div.textContent || '').replace(/\s/g, '').length
   }
 
+  function noteTitleOf(key, fallback) {
+    const title = st.noteTitles && st.noteTitles[key]
+    return (title && title.trim()) || fallback
+  }
+
+  function applyNoteTitles() {
+    qa('.note-item').forEach(item => {
+      const key = noteKey(item)
+      const title = st.noteTitles && st.noteTitles[key]
+      const titleNode = item.querySelector('.ni-title')
+      if (title && titleNode) titleNode.textContent = title
+    })
+  }
+
+  function renameNote(key, nextTitle, titleEl) {
+    const clean = (nextTitle || '').replace(/\s+/g, ' ').trim().slice(0, 60)
+    const item = qa('.note-item').find(i => noteKey(i) === key)
+    const fallback = item ? (item.querySelector('.ni-title') || {}).textContent : (titleEl ? titleEl.textContent : '')
+    const title = clean || fallback
+    if (!st.noteTitles) st.noteTitles = {}
+    st.noteTitles[key] = title
+    const titleNode = item && item.querySelector('.ni-title')
+    if (titleNode) titleNode.textContent = title
+    const article = q('.ed-doc')
+    if (article) {
+      article.setAttribute('data-note', title)
+      const crumb = article.querySelector('.ed-crumb-now')
+      if (crumb) crumb.textContent = title
+    }
+    selectedNote = title
+    st.selectedNote = title
+    save()
+    toast('标题已更新')
+  }
+
+  function makeNoteTitleEditable(key, titleEl, currentTitle) {
+    titleEl.setAttribute('contenteditable', 'true')
+    titleEl.setAttribute('spellcheck', 'false')
+    titleEl.setAttribute('role', 'textbox')
+    titleEl.setAttribute('aria-label', '备忘标题')
+    titleEl.onkeydown = event => {
+      if (event.key === 'Enter') { event.preventDefault(); titleEl.blur() }
+      if (event.key === 'Escape') { titleEl.textContent = currentTitle; titleEl.blur() }
+    }
+    titleEl.onblur = () => {
+      const next = (titleEl.textContent || '').trim()
+      if (!next) { titleEl.textContent = currentTitle; return }
+      if (next !== currentTitle) renameNote(key, next, titleEl)
+    }
+  }
+
   function selectPaper(title) {
     const items = noteItems()
     const note = items.find(item => item.title === title) || items[0]
@@ -2194,14 +2457,20 @@ function mount(host) {
     if (!st.notes[note.title]) st.notes[note.title] = '<p>' + esc(note.preview) + '</p>'
     if (note.title !== current) body.innerHTML = st.notes[note.title]
     article.setAttribute('data-note', note.title)
+    article.setAttribute('data-key', noteKey(note.el))
     selectedNote = note.title
     st.selectedNote = note.title
     save()
     items.forEach(item => item.el.classList.toggle('is-active', item.el === note.el))
+    const nkey = noteKey(article)
+    const shownTitle = noteTitleOf(nkey, note.title)
     const titleEl = article.querySelector('.ed-title')
-    if (titleEl) titleEl.textContent = note.title
+    if (titleEl) {
+      titleEl.textContent = shownTitle
+      makeNoteTitleEditable(nkey, titleEl, shownTitle)
+    }
     const crumb = article.querySelector('.ed-crumb-now')
-    if (crumb) crumb.textContent = note.title
+    if (crumb) crumb.textContent = shownTitle
     const meta = article.querySelector('.ed-meta')
     if (meta) {
       const relCount = article.querySelectorAll('.ed-rel .rel-chip').length
@@ -2267,7 +2536,7 @@ function mount(host) {
       const memo = st.memos[i]
       const li = document.createElement('li')
       li.innerHTML =
-        '<a class="memo-item" href="notes.html" data-key="' + esc(memo.id || ('m:' + encodeURIComponent(memo.text))) + '"><span class="tag tag-line">' + esc(memo.tag) + '</span>' +
+        '<a class="memo-item" data-custom="1" href="notes.html" data-key="' + esc(memo.id || ('m:' + encodeURIComponent(memo.text))) + '"><span class="tag tag-line">' + esc(memo.tag) + '</span>' +
         '<span class="memo-text">' + esc(memo.text) + '</span><span class="memo-when">刚刚</span></a>'
       list.insertBefore(li, list.firstChild)
     }
@@ -2402,11 +2671,134 @@ function mount(host) {
     wrap.addEventListener('click', event => { if (event.target === wrap) closeModal() })
   }
 
+  function parseDueText(text) {
+    const raw = String(text || '').trim()
+    const time = (raw.match(/(\d{1,2}:\d{2})/) || [])[1] || ''
+    const today = new Date()
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+    if (/^明天/.test(raw)) d.setDate(d.getDate() + 1)
+    else if (/^周([一二三四五六日])/.test(raw)) {
+      const map = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 0 }
+      const target = map[raw.match(/^周([一二三四五六日])/)[1]]
+      let delta = (target - d.getDay() + 7) % 7
+      if (delta === 0) delta = 7
+      d.setDate(d.getDate() + delta)
+    } else {
+      const m = raw.match(/(\d{1,2})\.(\d{1,2})/)
+      if (m) {
+        d.setMonth(Number(m[1]) - 1, Number(m[2]))
+        if (dateKey(d) < dateKey(today)) d.setFullYear(d.getFullYear() + 1)
+      }
+    }
+    return { date: dateKey(d), time }
+  }
+
+  function dueDisplay(dateStr, timeStr) {
+    if (!dateStr) return timeStr || ''
+    const d = new Date(dateStr + 'T00:00:00')
+    const now = new Date()
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    const diff = Math.round((d - start) / 86400000)
+    let label = ''
+    if (diff === 0) label = '今天'
+    else if (diff === 1) label = '明天'
+    else if (diff > 1 && diff < 7) label = '周' + '日一二三四五六'[d.getDay()]
+    else label = (d.getMonth() + 1) + '.' + d.getDate()
+    return label + (timeStr ? ' ' + timeStr : '')
+  }
+
+  function applyTaskMetaRow(row, meta) {
+    if (!row || !meta) return
+    const title = row.querySelector('.task-title')
+    if (title && meta.title) title.textContent = meta.title
+    if (meta.project) {
+      const proj = row.querySelector('.proj')
+      if (proj) {
+        proj.innerHTML = '<i class="proj-dot" data-proj="' + esc(meta.project) + '"></i>' + esc(projectLabel(meta.project))
+        const dot = proj.querySelector('.proj-dot')
+        if (dot) dot.style.background = projectColor(meta.project)
+      }
+    }
+    if (meta.prio) {
+      const prio = row.querySelector('.prio')
+      if (prio) { prio.className = 'prio prio-' + meta.prio; prio.textContent = 'P' + meta.prio }
+    }
+    if (meta.due) {
+      const due = row.querySelector('.task-due')
+      if (due) {
+        due.textContent = meta.due
+        due.classList.toggle('is-over', /^逾期/.test(meta.due) || (meta.dueDate && meta.dueDate < dateKey()))
+      }
+    }
+  }
+
+  function applyTaskMetaRowAll() {
+    qa('.task-row').forEach(row => {
+      const meta = st.taskMeta && st.taskMeta[keyOf(row)]
+      if (meta) applyTaskMetaRow(row, meta)
+    })
+  }
+
+  function openTaskEditor() {
+    if (!selectedTask) return
+    const row = qa('.task-row').find(r => keyOf(r) === selectedTask)
+    if (!row) return
+    const meta = Object.assign({}, (st.taskMeta || {})[selectedTask] || {})
+    const ov = st.taskOv[selectedTask] || {}
+    const title = meta.title || ov.title || titleOfRowText(row)
+    const currentProj = (row.querySelector('.proj-dot') || {}).getAttribute ? row.querySelector('.proj-dot').getAttribute('data-proj') : 'work'
+    const project = meta.project || currentProj || 'work'
+    const prio = meta.prio || Number(((row.querySelector('.prio') || {}).textContent || 'P2').replace('P', '')) || 2
+    const dueText = meta.due || ((row.querySelector('.task-due') || {}).textContent || '')
+    const parts = parseDueText(dueText)
+    const estimate = meta.estimate || ((q('.detail .dt-meta dd:nth-of-type(3)') || {}).textContent || '1 小时').trim()
+    closeModal()
+    const wrap = document.createElement('div')
+    wrap.className = 'antou-modal'
+    wrap.innerHTML = '<div class="antou-sheet" role="dialog" aria-modal="true" aria-labelledby="task-edit-title">' +
+      '<h3 id="task-edit-title">编辑任务</h3>' +
+      '<label>任务<input class="am-task-title" maxlength="80" value="' + esc(title) + '"></label>' +
+      '<label>项目<select class="am-task-proj">' + projectOptionsHtml(project) + '</select></label>' +
+      '<div class="am-grid2"><label>优先级<select class="am-task-prio"><option value="1"' + (prio === 1 ? ' selected' : '') + '>P1 · 今天必须</option><option value="2"' + (prio === 2 ? ' selected' : '') + '>P2 · 本周要做</option><option value="3"' + (prio === 3 ? ' selected' : '') + '>P3 · 有空再说</option></select></label>' +
+      '<label>预计时长<input class="am-task-est" maxlength="12" value="' + esc(estimate) + '" placeholder="如 2 小时"></label></div>' +
+      '<div class="am-grid2"><label>截止日期<input type="date" class="am-task-date" value="' + esc(parts.date) + '"></label>' +
+      '<label>截止时间<input type="time" class="am-task-time" value="' + esc(parts.time) + '"></label></div>' +
+      '<div class="am-foot am-foot-wrap"><button class="antou-btn" type="button" data-cancel>取消</button><button class="antou-btn antou-btn-dark" type="button" data-save-task>保存</button></div></div>'
+    root.appendChild(wrap)
+    const close = () => closeModal()
+    wrap.querySelector('[data-cancel]').addEventListener('click', close)
+    wrap.querySelector('[data-save-task]').addEventListener('click', () => {
+      const nextTitle = wrap.querySelector('.am-task-title').value.trim()
+      if (!nextTitle) { toast('任务名不能为空'); return }
+      const project = wrap.querySelector('.am-task-proj').value
+      const prio = Number(wrap.querySelector('.am-task-prio').value) || 2
+      const estimate = wrap.querySelector('.am-task-est').value.trim() || '1 小时'
+      const date = wrap.querySelector('.am-task-date').value
+      const time = wrap.querySelector('.am-task-time').value
+      const due = dueDisplay(date, time)
+      const nextMeta = { title: nextTitle, project, prio, estimate, due }
+      if (nextTitle !== titleOfRowText(row)) {
+        st.taskOv[selectedTask] = Object.assign({}, st.taskOv[selectedTask] || {}, { title: nextTitle })
+      }
+      st.taskMeta = st.taskMeta || {}
+      st.taskMeta[selectedTask] = nextMeta
+      applyTaskMetaRow(row, nextMeta)
+      save()
+      closeModal()
+      syncProjectNav()
+      paintNavCounts()
+      selectTaskByKey(selectedTask, true)
+      toast('任务已更新')
+    })
+    wrap.addEventListener('click', event => { if (event.target === wrap) close() })
+  }
+
   function openTaskMore() {
     if (!selectedTask) return
     const row = qa('.task-row').find(r => keyOf(r) === selectedTask)
     const title = row ? titleOfRowText(row) : ''
     openMenu('任务操作', [
+      { label: '编辑任务', action: openTaskEditor },
       { label: '编辑备注', action: () => openTaskNoteEditor(selectedTask, title) },
       { label: '添加附件', action: () => { renderAttachments(selectedTask); const add = q('.dt-attach-block .attach-add'); if (add) add.click() } },
       { label: '提醒与重复', action: () => openTaskScheduleEditor(selectedTask, title) },
@@ -2600,6 +2992,7 @@ function mount(host) {
 
     if (view === 'notes' && event.target.closest('.ed-head .icon-btn')) {
       openMenu('备忘操作', [
+        { label: '重命名标题', action: () => { const t = q('.ed-doc .ed-title'); if (t) { t.focus(); window.getSelection().selectAllChildren(t) } } },
         { label: '归档 / 恢复', action: () => {
           const article = q('.ed-doc')
           const title = article ? article.getAttribute('data-note') : ''
@@ -2824,6 +3217,22 @@ function mount(host) {
       return
     }
     if (event.key === 'Escape') closeModal()
+    if (event.key === 'Tab') {
+      const modals = qa('.antou-modal')
+      const modal = modals[modals.length - 1]
+      if (modal) {
+        const focusables = [...modal.querySelectorAll('button, input, textarea, select, a[href], [contenteditable="true"], [tabindex]:not([tabindex="-1"])')]
+          .filter(el => !el.disabled && el.getAttribute('aria-hidden') !== 'true')
+        if (focusables.length) {
+          const first = focusables[0]
+          const last = focusables[focusables.length - 1]
+          const active = modal.getRootNode().activeElement
+          if (!event.shiftKey && active === last) { event.preventDefault(); first.focus() }
+          else if (event.shiftKey && active === first) { event.preventDefault(); last.focus() }
+          else if (!modal.contains(active)) { event.preventDefault(); first.focus() }
+        }
+      }
+    }
     const memoInput = event.target.closest('.memo-input textarea, .composer textarea')
     if (memoInput && event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault()
@@ -2899,7 +3308,9 @@ function mount(host) {
   shadow.addEventListener('input', onInput)
   shadow.addEventListener('keydown', onKeydown)
 
+  ensureDemoHistory()
   render('today')
+  if (!st.onboarded) setTimeout(openWelcome, 250)
   setTimeout(checkReminders, 1600)
   reminderTimer = setInterval(checkReminders, 30000)
   if (typeof window !== 'undefined') window.addEventListener('beforeunload', () => { if (reminderTimer) clearInterval(reminderTimer) })

@@ -29,16 +29,16 @@ Deleting is not just disappearing from a list; the cascade and the undo need a r
 Requires DSH **0.2.2-rc.1** or newer.
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.4.0
+dsh plugin --profile desktop add git+https://github.com/ashuai365/dsh-plugin-antou.git#v0.5.0
 ```
 
 Or install the release tarball directly, without git:
 
 ```sh
-dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.4.0/dsh-plugin-antou-0.4.0.tgz
+dsh plugin --profile desktop add https://github.com/ashuai365/dsh-plugin-antou/releases/download/v0.5.0/dsh-plugin-antou-0.5.0.tgz
 ```
 
-An "Antou" entry appears in the sidebar after install. Change `v0.4.0` to any other tag to pin a different version.
+An "Antou" entry appears in the sidebar after install. Change `v0.5.0` to any other tag to pin a different version.
 
 ## Where the data lives
 
